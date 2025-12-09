@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>검사법 게임 모드 퀴즈 템플릿</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #222b45, #050814);
+      color: #f7f9fc;
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 16px;
+    }
+    .app {
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(8, 10, 26, 0.96);
+      border-radius: 18px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #141e30, #243b55);
+    }
+    header .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header h1 span.badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffdd57;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    header p {
+      font-size: 11px;
+      color: #cbd5f5;
+      opacity: 0.9;
+    }
+    .mode-toggle {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+    .mode-toggle button {
+      border: none;
+      background: transparent;
+      color: #cbd5ff;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-width: 70px;
+      transition: 0.18s ease;
+    }
+    .mode-toggle button.active {
+      background: #ff4f6a;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(255, 79, 106, 0.6);
+    }
+    .layout {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+    .left-pane {
+      flex: 2.2;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .right-pane {
+      flex: 1.2;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: radial-gradient(circle at top left, #111827, #020617);
+    }
+    .panel {
+      background: radial-gradient(circle at top left, #10152d, #050817);
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .panel-header h2 {
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #9ca3ff;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    select,
+    button,
+    input[type="text"] {
+      font-family: inherit;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 255, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 12px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    select {
+      padding-right: 26px;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, #9ca3ff 50%),
+        linear-gradient(135deg, #9ca3ff 50%, transparent 50%);
+      background-position: calc(100% - 12px) 9px, calc(100% - 7px) 9px;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    button {
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    button.primary {
+      background: linear-gradient(135deg, #ff4f6a, #ff914d);
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(248, 113, 113, 0.6);
+    }
+    button.primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 9px 22px rgba(248, 113, 113, 0.8);
+    }
+    button.secondary {
+      border-color: rgba(148, 163, 255, 0.8);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+    }
+    button.secondary:hover {
+      background: rgba(30, 64, 175, 0.7);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+    #questionMeta {
+      font-size: 11px;
+      color: #9ca3ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    #questionText {
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    ul.options {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .option-item {
+      border-radius: 10px;
+      padding: 7px 9px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 255, 0.5);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .option-item.correct {
+      border-color: #4ade80;
+      background: rgba(34, 197, 94, 0.12);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+    }
+    .option-item.wrong {
+      border-color: #fb7185;
+      background: rgba(248, 113, 113, 0.12);
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.4);
+    }
+    .option-label {
+      flex-shrink: 0;
+      font-weight: 600;
+      color: #c7d2fe;
+      min-width: 16px;
+    }
+    .option-text {
+      flex: 1;
+    }
+    .option-item input {
+      margin-top: 3px;
+      accent-color: #ff4f6a;
+    }
+    .answer-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    #recallInput {
+      flex: 1;
+    }
+    #feedback {
+      font-size: 12px;
+      min-height: 18px;
+    }
+    #feedback.correct {
+      color: #4ade80;
+    }
+    #feedback.wrong {
+      color: #fb7185;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .stat-card {
+      background: radial-gradient(circle at top, #020617, #020617);
+      border-radius: 10px;
+      padding: 6px 8px;
+      border: 1px solid rgba(148, 163, 255, 0.4);
+      font-size: 11px;
+    }
+    .stat-label {
+      opacity: 0.7;
+      margin-bottom: 2px;
+    }
+    .stat-value {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 255, 0.4);
+      white-space: nowrap;
+    }
+    .wrong-list {
+      max-height: 250px;
+      overflow-y: auto;
+      margin-top: 6px;
+      padding-right: 4px;
+    }
+    .wrong-item {
+      font-size: 11px;
+      padding: 6px 6px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(248, 113, 113, 0.6);
+    }
+    .wrong-item strong {
+      color: #fecaca;
+    }
+    .mini {
+      font-size: 10px;
+      opacity: 0.7;
+    }
+    @media (max-width: 820px) {
+      .layout {
+        flex-direction: column;
+      }
+      .left-pane {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 16px;
+      }
+      .panel {
+        padding: 10px 11px;
+      }
+      #questionText {
+        font-size: 14px;
+      }
+      .option-item {
+        font-size: 12px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-group">
+        <h1>
+          검사법 문제은행
+          <span class="badge">게임 모드 템플릿</span>
+        </h1>
+        <p>문제 데이터는 직접 채워 넣는 버전</p>
+      </div>
+      <div class="mode-toggle">
+        <button id="modeQuiz" class="active">객관식 퀴즈</button>
+        <button id="modeRecall">암기 모드</button>
+      </div>
+    </header>
+    <div class="layout">
+      <div class="left-pane">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>🎮 문제 영역</h2>
+            <span class="chip" id="categoryChip">검사법</span>
+          </div>
+          <div class="controls-row">
+            <select id="categorySelect">
+              <option value="ALL">검사법 (전체)</option>
+            </select>
+            <button class="secondary" id="shuffleBtn">섞어서 다시 시작</button>
+          </div>
+          <div id="questionMeta">
+            <span id="qIndex">문제 0 / 0</span>
+            <span id="qInfo">난이도 : 국시</span>
+          </div>
+          <div id="questionText">
+            문제 데이터가 없습니다. questionBank에 문제를 추가해 주세요.
+          </div>
+          <ul class="options" id="optionsList"></ul>
+          <div class="answer-row" id="recallRow" style="display:none;">
+            <input
+              type="text"
+              id="recallInput"
+              placeholder="키워드 입력 (정답 전체 말고 핵심어만 써도 인정)"
+            />
+            <button class="secondary" id="recallCheckBtn">체크</button>
+          </div>
+          <div class="controls-row">
+            <button class="primary" id="checkBtn">정답 확인</button>
+            <button class="secondary" id="nextBtn" disabled>다음 문제</button>
+          </div>
+          <div id="feedback"></div>
+        </div>
+      </div>
+      <div class="right-pane">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>📊 진행 상황</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">진행률</div>
+              <div class="stat-value" id="statProgress">0%</div>
+              <div class="mini" id="statCount">0 / 0문제</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">정답률</div>
+              <div class="stat-value" id="statAccuracy">0%</div>
+              <div class="mini" id="statScore">0점</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">연속 정답</div>
+              <div class="stat-value" id="statCombo">0</div>
+              <div class="mini" id="statBestCombo">최고 0연속</div>
+            </div>
+          </div>
+          <div class="tag-row">
+            <span class="tag">국가고시 대비</span>
+            <span class="tag">검사법 전용</span>
+            <span class="tag">오답 자동 저장</span>
+            <span class="tag">암기모드 키워드 인식</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2>📚 오답 노트</h2>
+          </div>
+          <div class="mini">틀린 문제들이 자동으로 쌓입니다. (현재는 문제 없음)</div>
+          <div class="wrong-list" id="wrongList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 검사법 전용 설정 =====
+    const DEFAULT_CATEGORY = "검사법";
+
+    // 🔹 이 배열만 편집하면 됨! (문제 추가 영역)
+   const rawQuestions = [
+  // 1. 고관절·골반(Hip/SI) 검사
+  {
+    question: "Thomas(토마스) 검사의 주된 목적은 무엇인가?",
+    options: [
+      "엉덩관절 벌림근 약화 평가",
+      "넙다리곧은근 파열 평가",
+      "엉덩관절 굽힘근(iliopsoas 등)의 단축 여부 평가",
+      "햄스트링 단축 여부 평가",
+      "요추 불안정성 평가"
+    ],
+    answer: 3,
+    explanation:
+      "Thomas 검사는 한쪽 엉덩관절을 최대 굽힘해 요추 전만을 소실시킨 상태에서 반대쪽 허벅지가 침대에서 뜨거나 무릎이 굽혀져 있으면 엉덩관절 굽힘근 단축을 의미한다.",
+    keywords: ["Thomas", "토마스", "고관절 굽힘근", "단축", "장요근"]
+  },
+  {
+    question:
+      "Thomas 검사에서 검사하지 않는 쪽 다리를 가슴 쪽으로 끌어안았을 때, 반대쪽 허벅지의 뒤쪽이 침대에서 들려 올라왔다. 이 소견이 의미하는 것은?",
+    options: [
+      "햄스트링 단축",
+      "엉덩관절 굽힘근 단축 또는 구축",
+      "장딴지근 단축",
+      "엉덩관절 벌림 구축",
+      "정강뼈 비틀림 증가"
+    ],
+    answer: 2,
+    explanation:
+      "반대쪽 허벅지가 침대에서 뜨는 양성 소견은 엉덩관절 굽힘근(iliopsoas 등)이 짧아져 고정굽힘 변형이 있음을 시사한다.",
+    keywords: ["Thomas", "고관절 굽힘근", "양성 소견", "구축"]
+  },
+  {
+    question: "Staheli(스테헬리) 검사는 주로 무엇을 평가하기 위한 검사인가?",
+    options: [
+      "엉덩관절 굽힘 구축 정도",
+      "햄스트링 단축 정도",
+      "고관절 벌림근 약화",
+      "무릎 굽힘 구축 정도",
+      "요추 신전 제한 정도"
+    ],
+    answer: 1,
+    explanation:
+      "Staheli 검사는 엎드린 자세에서 고관절을 신전시키며 허벅지와 침대가 이루는 각도를 측정하여 엉덩관절 굽힘 구축 정도를 평가한다.",
+    keywords: ["Staheli", "스테헬리", "고관절 굽힘 구축", "엎드린 자세"]
+  },
+  {
+    question: "Craig(크레이그) 테스트에서 평가하는 것은 무엇인가?",
+    options: [
+      "대퇴골 전염각(앞경사, anteversion)",
+      "대퇴골 경사각(inclination)",
+      "정강뼈 비틀림 각",
+      "고관절 내전근 단축",
+      "슬개골의 정렬 이상"
+    ],
+    answer: 1,
+    explanation:
+      "Craig 테스트는 엎드린 자세에서 대전자를 촉진하면서 고관절을 회전시켜 대전자가 가장 가쪽으로 촉지될 때 정강뼈가 수직선과 이루는 각도를 통해 대퇴골 전염각(앞경사)을 추정한다.",
+    keywords: ["Craig", "크레이그", "대퇴골 전염각", "앞경사", "고관절 내·외회전"]
+  },
+  {
+    question:
+      "엎드린 자세에서 고관절 내·외회전 검사를 시행했을 때 안쪽돌림(내회전) 범위가 과도하게 증가하고 가쪽돌림이 감소되어 있다. 가장 적절한 해석은?",
+    options: [
+      "대퇴골 후경사 증가",
+      "대퇴골 전염각 증가",
+      "대퇴골 전염각 감소",
+      "정강뼈 내회전 증가",
+      "정강뼈 외회전 증가"
+    ],
+    answer: 2,
+    explanation:
+      "과도한 고관절 안쪽돌림과 가쪽돌림 감소는 대퇴골 전염각(앞경사)이 증가되었음을 시사한다.",
+    keywords: ["고관절 내회전", "전염각", "앞경사 증가", "Craig"]
+  },
+  {
+    question: "Patrick(FABER) 검사에서 FABER는 어떤 동작의 조합을 의미하는가?",
+    options: [
+      "Flexion, Abduction, External Rotation",
+      "Flexion, Adduction, External Rotation",
+      "Flexion, Abduction, Internal Rotation",
+      "Extension, Adduction, Internal Rotation",
+      "Extension, Abduction, Internal Rotation"
+    ],
+    answer: 1,
+    explanation:
+      "FABER는 Flexion(굽힘), Abduction(벌림), External Rotation(가쪽돌림)의 조합으로, 발목이 반대쪽 무릎 위에 놓이도록 하는 자세이다.",
+    keywords: ["FABER", "Patrick", "Flexion", "Abduction", "External Rotation"]
+  },
+  {
+    question:
+      "Patrick(FABER) 검사에서 검사 측 발목을 반대쪽 무릎 위에 올린 후, 검사자가 무릎을 아래로 눌렀을 때 서혜부(고관절 부위)에 통증이 유발되었다. 이 소견이 가장 잘 시사하는 것은?",
+    options: [
+      "엉치엉덩관절(SI joint) 병변",
+      "엉덩관절(고관절) 병변",
+      "요추 추간판 탈출증",
+      "대퇴사두근 건염",
+      "슬개골연골연화증"
+    ],
+    answer: 2,
+    explanation:
+      "Patrick(FABER) 검사에서 서혜부 통증은 주로 엉덩관절의 병변을 시사하며, 엉치엉덩관절 통증은 주로 둔부 후측에서 나타난다.",
+    keywords: ["FABER", "Patrick", "고관절 통증", "서혜부", "SI joint 감별"]
+  },
+  {
+    question:
+      "FADIR(굽힘-모음-안쪽돌림) 검사에서 엉덩관절 굽힘, 모음, 안쪽돌림 시 서혜부 깊은 통증이 재현되었다. 가장 의심되는 병변은?",
+    options: [
+      "대퇴골두 무혈성 괴사",
+      "고관절 충돌증후군 및 관절순 병변",
+      "엉치엉덩관절 염증",
+      "대퇴사두근 근파열",
+      "장요근 건염"
+    ],
+    answer: 2,
+    explanation:
+      "FADIR 자세에서 통증이 유발되면 대퇴골두와 비구 사이의 충돌(femoroacetabular impingement) 및 관절순(labrum) 병변을 의심한다.",
+    keywords: ["FADIR", "고관절 충돌", "관절순", "서혜부 통증"]
+  },
+  {
+    question: "Trendelenburg 검사에서 양성 소견은 어떻게 나타나는가?",
+    options: [
+      "지지하지 않는 쪽 골반이 상승한다.",
+      "지지하지 않는 쪽 골반이 하강한다.",
+      "지지하는 쪽 골반이 하강한다.",
+      "양측 골반이 모두 상승한다.",
+      "양측 골반이 모두 동일 수준을 유지한다."
+    ],
+    answer: 2,
+    explanation:
+      "Trendelenburg 양성은 한 다리로 섰을 때, 반대쪽(들어 올린 쪽) 골반이 하강하는 것으로, 지지측 중둔근 약화 또는 고관절 불안정성을 의미한다.",
+    keywords: ["Trendelenburg", "중둔근", "골반 하강", "고관절 안정성"]
+  },
+  {
+    question:
+      "Gaenslen(겐슬렌) 검사는 주로 어떤 구조의 병변을 평가하기 위한 검사인가?",
+    options: [
+      "요추 추간판",
+      "엉덩관절 관절순",
+      "엉치엉덩관절(SI joint)",
+      "대퇴사두근 근건 접합부",
+      "햄스트링 기시부"
+    ],
+    answer: 3,
+    explanation:
+      "Gaenslen 검사는 한쪽 고관절을 굽히고 반대쪽 고관절을 침대 밖으로 신전시켜 골반을 비틀면서 SI joint에 스트레스를 가하는 검사로, SI joint 병변을 평가한다.",
+    keywords: ["Gaenslen", "겐슬렌", "SI joint", "골반 비틀기"]
+  },
+
+  // 2. 무릎(Knee) 검사
+  {
+    question: "Lachman(라크만) 검사의 주된 목적은 무엇인가?",
+    options: [
+      "무릎 안쪽곁인대(MCL) 손상 평가",
+      "무릎 앞십자인대(ACL) 손상 평가",
+      "무릎 뒤십자인대(PCL) 손상 평가",
+      "반달연골(meniscus) 손상 평가",
+      "슬개대퇴 관절염 평가"
+    ],
+    answer: 2,
+    explanation:
+      "Lachman 검사는 무릎을 20~30° 굽힌 상태에서 경골을 앞쪽으로 당겨 앞십자인대(ACL)의 안정성을 평가하는 검사이다.",
+    keywords: ["Lachman", "라크만", "ACL", "앞십자인대", "무릎 불안정성"]
+  },
+  {
+    question:
+      "Lachman 검사에서 경골이 정상측에 비해 과도하게 앞쪽으로 이동하고 종말감(end-point)이 거의 느껴지지 않는다. 이 소견이 의미하는 것은?",
+    options: [
+      "앞십자인대의 완전 파열",
+      "뒤십자인대의 완전 파열",
+      "안쪽곁인대의 완전 파열",
+      "가쪽곁인대의 완전 파열",
+      "반달연골의 완전 파열"
+    ],
+    answer: 1,
+    explanation:
+      "경골의 앞방 전위가 크고 단단한 종말감이 없으면 앞십자인대(ACL)의 심한 손상 또는 완전 파열을 의미한다.",
+    keywords: ["Lachman", "ACL 파열", "종말감 소실", "무릎 전방 불안정성"]
+  },
+  {
+    question: "무릎의 Anterior drawer(앞 서랍) 검사의 주된 목적은?",
+    options: [
+      "앞십자인대(ACL) 손상 평가",
+      "뒤십자인대(PCL) 손상 평가",
+      "반달연골 손상 평가",
+      "MCL 손상 평가",
+      "LCL 손상 평가"
+    ],
+    answer: 1,
+    explanation:
+      "무릎 앞 서랍 검사는 무릎을 90° 굽힌 상태에서 경골을 앞쪽으로 당겨 앞십자인대의 안정성을 평가한다.",
+    keywords: ["Anterior drawer", "앞 서랍", "ACL", "무릎 90도 굽힘"]
+  },
+  {
+    question: "무릎의 Posterior drawer(뒤 서랍) 테스트는 어떤 구조를 평가하는가?",
+    options: [
+      "앞십자인대(ACL)",
+      "뒤십자인대(PCL)",
+      "안쪽곁인대(MCL)",
+      "가쪽곁인대(LCL)",
+      "반달연골"
+    ],
+    answer: 2,
+    explanation:
+      "뒤 서랍 검사는 무릎을 90° 굽힌 상태에서 경골을 뒤쪽으로 밀어 뒤십자인대(PCL)의 안정성을 평가한다.",
+    keywords: ["Posterior drawer", "뒤 서랍", "PCL", "무릎 안정성"]
+  },
+  {
+    question:
+      "무릎 90° 굽힘 상태에서 정강뼈 위쪽이 자연스럽게 뒤로 처져 보이는 Posterior sag sign(뒤처짐 징후)은 무엇을 시사하는가?",
+    options: [
+      "앞십자인대 손상",
+      "뒤십자인대 손상",
+      "반달연골 손상",
+      "MCL 손상",
+      "LCL 손상"
+    ],
+    answer: 2,
+    explanation:
+      "Posterior sag sign은 뒤십자인대(PCL) 손상으로 인해 경골이 뒤로 처져 보이는 소견으로, PCL 불안정성을 시사한다.",
+    keywords: ["Posterior sag sign", "PCL", "뒤십자인대", "무릎 뒤방 불안정성"]
+  },
+  {
+    question: "McMurray(맥머리) 검사는 주로 어떤 병변을 평가하는가?",
+    options: [
+      "슬개대퇴 관절염",
+      "무릎 안쪽곁인대(MCL) 손상",
+      "무릎 가쪽곁인대(LCL) 손상",
+      "반달연골(meniscus) 손상",
+      "뒤십자인대 손상"
+    ],
+    answer: 4,
+    explanation:
+      "McMurray 검사는 무릎을 굽혔다가 폄하면서 경골에 회전을 가해 반달연골 손상 시 딸깍하는 소리 또는 통증이 유발되는지 평가한다.",
+    keywords: ["McMurray", "맥머리", "반달연골", "무릎 회전", "양성 소견"]
+  },
+  {
+    question:
+      "Apley 압박(Apley compression) 검사의 양성 소견은 무엇을 시사하는가?",
+    options: [
+      "MCL 손상",
+      "LCL 손상",
+      "반달연골 손상",
+      "ACL 손상",
+      "PCL 손상"
+    ],
+    answer: 3,
+    explanation:
+      "엎드린 자세에서 무릎을 90° 굽힌 상태로 종아리를 축방향으로 압박하면서 회전시켰을 때 관절 깊은 곳 통증이 유발되면 반달연골 손상을 의심한다.",
+    keywords: ["Apley compression", "Apley", "반달연골", "압박", "무릎 검사"]
+  },
+  {
+    question: "Pivot shift(피벗 시프트) 검사는 주로 어떤 이상을 평가하기 위한 검사인가?",
+    options: [
+      "무릎 정측부 인대(MCL, LCL) 불안정성",
+      "무릎 회전 불안정성과 ACL 기능",
+      "반달연골 파열 위치",
+      "슬개골 탈구 경향성",
+      "슬개대퇴 관절염 정도"
+    ],
+    answer: 2,
+    explanation:
+      "Pivot shift 검사는 경골의 회전과 외반력을 동시에 주어 무릎을 굽힘·폄할 때 ACL 손상 시 회전성 전방 불안정성(슬립 현상)을 평가하는 검사이다.",
+    keywords: ["Pivot shift", "ACL", "회전 불안정성", "무릎 검사"]
+  },
+  {
+    question:
+      "무릎에 외반 스트레스를 주어 관절 틈이 벌어지는 정도를 평가하는 검사는 무엇이며, 주로 어떤 구조를 평가하는가?",
+    options: [
+      "Varus stress test / LCL",
+      "Varus stress test / MCL",
+      "Valgus stress test / MCL",
+      "Valgus stress test / LCL",
+      "Pivot shift test / ACL"
+    ],
+    answer: 3,
+    explanation:
+      "무릎에 외반(Valgus) 스트레스를 주어 관절틈이 벌어지는 정도를 보는 Valgus stress test는 주로 안쪽곁인대(MCL)를 평가한다.",
+    keywords: ["Valgus stress", "MCL", "안쪽곁인대", "무릎 외반"]
+  },
+
+  // 3. 발목·발(Ankle/Foot) 검사
+  {
+    question: "Thompson(톰슨) 검사의 주된 목적은 무엇인가?",
+    options: [
+      "발목 가쪽곁인대 손상 평가",
+      "발목 안쪽곁인대 손상 평가",
+      "아킬레스힘줄 파열 여부 평가",
+      "비골신경 마비 평가",
+      "종골 골절 여부 평가"
+    ],
+    answer: 3,
+    explanation:
+      "Thompson 검사는 엎드린 자세에서 종아리(비복근)를 압박했을 때 발의 저측굽힘이 일어나지 않으면 아킬레스힘줄 완전 파열을 의심한다.",
+    keywords: ["Thompson", "톰슨", "아킬레스힘줄", "완전 파열"]
+  },
+  {
+    question:
+      "발목 Anterior drawer(앞 서랍) 검사는 주로 어떤 인대의 불안정성을 평가하는가?",
+    options: [
+      "앞목말종아리인대(ATFL)",
+      "뒤목말종아리인대(PTFL)",
+      "종비인대(CFL)",
+      "삼각인대(Deltoid ligament)",
+      "종골건"
+    ],
+    answer: 1,
+    explanation:
+      "발목 앞 서랍 검사는 경골에 대해 거골이 앞쪽으로 과도하게 이동하는지 확인하여 ATFL(앞목말종아리인대)의 손상을 주로 평가한다.",
+    keywords: ["발목 앞 서랍", "Anterior drawer", "ATFL", "가쪽곁인대"]
+  },
+  {
+    question: "Talar tilt(거골 경사) 검사는 주로 무엇을 평가하는가?",
+    options: [
+      "아킬레스힘줄 파열",
+      "종비인대(CFL) 및 가쪽곁인대 복합 손상",
+      "삼각인대(Deltoid ligament)만의 손상",
+      "경비인대 손상",
+      "종골 골절"
+    ],
+    answer: 2,
+    explanation:
+      "Talar tilt 검사는 발목을 내번 또는 외번시키며 거골의 경사 정도를 보는 검사로, 가쪽곁인대 중 종비인대(CFL) 및 관련 구조의 불안정성을 평가한다.",
+    keywords: ["Talar tilt", "CFL", "가쪽곁인대", "발목 불안정성"]
+  },
+  {
+    question:
+      "Kleiger(외회전 스트레스) 검사는 주로 어떤 손상을 평가하기 위해 사용되는가?",
+    options: [
+      "아킬레스힘줄 파열",
+      "전거비인대(ATFL) 손상",
+      "경비인대(syndesmosis) 손상",
+      "종골건 파열",
+      "삼각인대 파열"
+    ],
+    answer: 3,
+    explanation:
+      "Kleiger 검사는 발을 외회전시키며 경골과 비골 사이의 벌어짐과 통증을 확인하여 경비인대(syndesmosis) 손상을 평가한다.",
+    keywords: ["Kleiger", "외회전 스트레스", "경비인대", "syndesmosis"]
+  },
+  {
+    question: "Windlass(윈드라스) 검사는 주로 어떤 질환 평가에 사용되는가?",
+    options: [
+      "아킬레스힘줄염",
+      "족저근막염(plantar fasciitis)",
+      "경비인대 손상",
+      "종골 피로골절",
+      "발목 삼각인대 손상"
+    ],
+    answer: 2,
+    explanation:
+      "Windlass 검사는 발가락, 특히 제1발가락을 신전시킬 때 발뒤꿈치 부위와 족저근막 부위 통증이 유발되면 족저근막염을 시사한다.",
+    keywords: ["Windlass", "족저근막염", "plantar fasciitis", "발바닥 통증"]
+  },
+
+  // 4. 어깨(Shoulder) 검사
+  {
+    question: "Neer(니어) 충돌 검사의 주된 목적은 무엇인가?",
+    options: [
+      "견봉쇄골 관절염 평가",
+      "회전근개 및 견봉하 공간 충돌 평가",
+      "상완이두근 단두 손상 평가",
+      "관절와순(SLAP) 병변 평가",
+      "어깨 앞방 불안정성 평가"
+    ],
+    answer: 2,
+    explanation:
+      "Neer 검사는 어깨를 수동으로 최대 굽힘시키며 견봉 아래에서 회전근개, 점액낭 등이 충돌되어 통증이 유발되는지 확인하는 검사이다.",
+    keywords: ["Neer", "어깨 충돌", "회전근개", "견봉하 공간"]
+  },
+  {
+    question:
+      "Hawkins-Kennedy(호킨스-케네디) 검사는 어떤 병변을 평가하기 위한 검사인가?",
+    options: [
+      "어깨 충돌증후군",
+      "SLAP 병변",
+      "견봉쇄골 관절염",
+      "어깨 앞방 불안정성",
+      "상완이두근 장두 파열"
+    ],
+    answer: 1,
+    explanation:
+      "Hawkins-Kennedy 검사는 어깨를 90° 굽힌 상태에서 팔꿈치를 굽히고 안쪽돌림을 시켜 견봉 아래에서 회전근개 구조의 충돌에 의한 통증을 확인하는 검사로, 어깨 충돌증후군을 평가한다.",
+    keywords: ["Hawkins-Kennedy", "어깨 충돌", "회전근개", "Impingement"]
+  },
+  {
+    question: "Empty can(Jobe) 검사는 주로 어떤 근육의 기능을 평가하는가?",
+    options: [
+      "극상근(supraspinatus)",
+      "극하근(infraspinatus)",
+      "소원근(teres minor)",
+      "견갑하근(subscapularis)",
+      "삼각근(deltoid)"
+    ],
+    answer: 1,
+    explanation:
+      "Empty can 검사는 어깨를 90° 벌림 후 30° 정도 수평모음하고 엄지를 아래로 향하게 한 상태에서 저항을 주어 테스트하며, 극상근의 기능과 통증 유무를 평가한다.",
+    keywords: ["Empty can", "Jobe", "극상근", "회전근개"]
+  },
+  {
+    question:
+      "Drop arm(팔 내림) 테스트에서 팔을 90° 벌림 후 천천히 내리도록 했을 때 팔을 조절하지 못하고 떨어뜨리는 양성 소견은 무엇을 시사하는가?",
+    options: [
+      "삼각근 파열",
+      "극상근 파열 또는 심한 기능저하",
+      "극하근 파열",
+      "견갑하근 파열",
+      "상완이두근 단두 파열"
+    ],
+    answer: 2,
+    explanation:
+      "Drop arm 테스트에서 팔을 통제하지 못하고 떨어뜨리는 양성 소견은 극상근 파열 또는 심한 회전근개 기능 저하를 시사한다.",
+    keywords: ["Drop arm", "극상근 파열", "회전근개", "양성 소견"]
+  },
+  {
+    question: "Speed(스피드) 검사는 주로 무엇을 평가하는가?",
+    options: [
+      "상완이두근 장두 건(biceps long head) 병변",
+      "극상근 파열",
+      "견봉쇄골 관절염",
+      "SLAP 병변만",
+      "어깨 앞방 불안정성"
+    ],
+    answer: 1,
+    explanation:
+      "Speed 검사는 어깨를 앞으로 들어올린 상태에서 아래로 누르는 저항에 대항해 팔을 유지할 때 이두근구(bicipital groove) 부위 통증이 있으면 상완이두근 장두 건 병변을 의심한다.",
+    keywords: ["Speed", "스피드", "상완이두근 장두", "bicipital groove"]
+  },
+  {
+    question: "Yergason(여르가슨) 검사는 어떤 구조의 병변을 평가하기 위한 검사인가?",
+    options: [
+      "상완이두근 장두 건과 이두근구 안정성",
+      "극상근건",
+      "극하근건",
+      "견봉쇄골 관절",
+      "견갑하근건"
+    ],
+    answer: 1,
+    explanation:
+      "Yergason 검사는 팔꿈치를 90° 굽힌 상태에서 회외(supination)와 어깨 가쪽돌림에 저항을 줄 때 이두근구 부위 통증이나 탄출 현상이 나타나면 상완이두근 장두 건 병변 및 이두근구 안정성 문제를 의심한다.",
+    keywords: ["Yergason", "상완이두근 장두", "이두근구", "어깨 검사"]
+  },
+  {
+    question: "Lift-off(리프트 오프) 테스트는 주로 어떤 근육의 기능을 평가하는가?",
+    options: [
+      "극상근",
+      "극하근",
+      "견갑하근",
+      "소원근",
+      "삼각근"
+    ],
+    answer: 3,
+    explanation:
+      "Lift-off 테스트는 손등을 허리 뒤에 대고 몸에서 떼어내도록 하면, 수행이 어렵거나 통증이 있을 때 견갑하근(subscapularis) 기능 이상을 시사한다.",
+    keywords: ["Lift-off", "견갑하근", "subscapularis", "내회전근"]
+  },
+  {
+    question: "Sulcus sign(견봉하 함요 징후)는 어떤 이상을 평가하는 검사인가?",
+    options: [
+      "어깨 충돌증후군",
+      "관절와순(SLAP) 병변",
+      "어깨 아래방(하방) 불안정성",
+      "견봉쇄골 관절염",
+      "상완이두근 장두 파열"
+    ],
+    answer: 3,
+    explanation:
+      "팔을 아래로 당겼을 때 견봉과 상완골두 사이에 함몰이 생기면 Sulcus sign 양성으로, 어깨 하방 불안정성을 시사한다.",
+    keywords: ["Sulcus sign", "하방 불안정성", "어깨 느슨함", "instability"]
+  },
+  {
+    question:
+      "Apprehension(불안) 테스트에서 어깨를 외전·가쪽돌림 시켰을 때 환자가 탈구될 것 같은 강한 불안감을 호소한다. 이 소견이 의미하는 것은?",
+    options: [
+      "어깨 충돌증후군",
+      "어깨 앞방 불안정성",
+      "견봉쇄골 관절염",
+      "SLAP 병변",
+      "근막통증증후군"
+    ],
+    answer: 2,
+    explanation:
+      "Apprehension 테스트에서 어깨 외전·가쪽돌림 시 불안감과 탈구 느낌을 호소하면 어깨 앞방 불안정성을 시사한다.",
+    keywords: ["Apprehension", "어깨 앞방 불안정성", "탈구 불안", "불안 검사"]
+  },
+  {
+    question:
+      "Apprehension 검사에서 환자가 불안감을 호소하는 자세에서, 검사자가 상완골두를 뒤쪽으로 밀어주었더니 증상이 감소하였다. 이때 시행하는 검사는 무엇이며, 어떤 소견을 의미하는가?",
+    options: [
+      "Relocation test / 앞방 불안정성 확인",
+      "Relocation test / 하방 불안정성 확인",
+      "Speed test / 상완이두근 장두 병변 확인",
+      "Neer test / 충돌증후군 확인",
+      "O'Brien test / SLAP 병변 확인"
+    ],
+    answer: 1,
+    explanation:
+      "Apprehension 자세에서 상완골두를 뒤쪽으로 밀어주어 증상이 줄어드는 Relocation test 양성은 어깨 앞방 불안정성을 더욱 뚜렷하게 시사한다.",
+    keywords: ["Relocation", "어깨 앞방 불안정성", "Apprehension", "재위치 검사"]
+  },
+{
+    question: "Cozen(코젠) 검사는 주로 어떤 질환을 평가하기 위한 검사인가?",
+    options: [
+      "내측 상과염(golfer’s elbow)",
+      "가쪽 상과염(tennis elbow)",
+      "이두근 장두 건염",
+      "삼두근건 파열",
+      "손목터널증후군"
+    ],
+    answer: 2,
+    explanation:
+      "Cozen 검사는 주먹을 쥐고 손목 폄을 저항에 대항해 시행할 때 가쪽 상과 부위의 통증이 유발되면 가쪽 상과염(테니스엘보)을 시사한다.",
+    keywords: ["Cozen", "코젠", "가쪽 상과염", "테니스엘보"]
+  },
+  {
+    question: "Mill(밀) 테스트의 양성 소견은 무엇을 시사하는가?",
+    options: [
+      "내측 상과염",
+      "가쪽 상과염",
+      "요골신경 포착",
+      "삼두근건 병변",
+      "회외근 파열"
+    ],
+    answer: 2,
+    explanation:
+      "Mill 테스트는 팔꿈치를 폄하고 손목과 손가락을 굽힘시켜 신전근군을 신장시킬 때 가쪽 상과 통증이 나타나면 가쪽 상과염을 의미한다.",
+    keywords: ["Mill", "밀", "가쪽 상과염", "신전근 신장"]
+  },
+  {
+    question: "Reversed Cozen(역코젠) 검사는 주로 무엇을 평가하기 위한 검사인가?",
+    options: [
+      "가쪽 상과염",
+      "내측 상과염",
+      "이두근근막 손상",
+      "손목뼈 불안정성",
+      "요골신경병증"
+    ],
+    answer: 2,
+    explanation:
+      "역코젠 검사는 손목 굽힘을 저항에 대항해 시행하여 내측 상과 부위 통증이 유발되면 내측 상과염(golfer’s elbow)을 시사한다.",
+    keywords: ["Reversed Cozen", "역코젠", "내측 상과염", "골프엘보"]
+  },
+  {
+    question: "Phalen(팔렌) 검사는 어떤 신경의 병변을 평가하기 위한 검사인가?",
+    options: [
+      "정중신경(median nerve)",
+      "척골신경(ulnar nerve)",
+      "요골신경(radial nerve)",
+      "근피신경(musculocutaneous nerve)",
+      "장골신경(ilioinguinal nerve)"
+    ],
+    answer: 1,
+    explanation:
+      "Phalen 검사는 손목을 굽힌 자세를 유지했을 때 정중신경 분포부의 저림이 나타나면 손목터널증후군을 시사한다.",
+    keywords: ["Phalen", "팔렌", "정중신경", "손목터널증후군"]
+  },
+  {
+    question: "Tinel(티넬) 징후가 양성일 때 시사하는 것은?",
+    options: [
+      "근육 파열",
+      "혈류 감소",
+      "해당 신경의 자극 또는 재생 과정",
+      "관절염 악화",
+      "힘줄 섬유화"
+    ],
+    answer: 3,
+    explanation:
+      "Tinel 징후는 신경이 지나가는 부위를 두드렸을 때 방사통 또는 저림이 나타나면 신경 자극 또는 재생을 의미한다.",
+    keywords: ["Tinel", "티넬", "신경 자극", "신경 재생"]
+  },
+  {
+    question: "Finkelstein(핀켈스타인) 검사는 어떤 질환을 평가하기 위한 검사인가?",
+    options: [
+      "손목터널증후군",
+      "데퀘르벵(De Quervain) 건초염",
+      "가쪽 상과염",
+      "삼각섬유연골 복합체(TFCC) 손상",
+      "주상골 골절"
+    ],
+    answer: 2,
+    explanation:
+      "Finkelstein 검사는 엄지를 감싸 쥐고 손목을 자쪽으로 편위시키면 통증이 유발되며, 이는 De Quervain 건초염을 의미한다.",
+    keywords: ["Finkelstein", "핀켈스타인", "De Quervain", "건초염"]
+  },
+  {
+    question: "Allen(알렌) 검사의 목적은 무엇인가?",
+    options: [
+      "정중신경 손상 평가",
+      "척골신경 기능 평가",
+      "손목 혈류(요골·척골 동맥) 순환 평가",
+      "손목 인대 불안정성 평가",
+      "수근관 내부 압력 평가"
+    ],
+    answer: 3,
+    explanation:
+      "Allen 검사는 요골동맥과 척골동맥의 혈류 공급 여부를 평가하는 검사이다.",
+    keywords: ["Allen", "알렌", "요골동맥", "척골동맥", "혈류 검사"]
+  },
+  {
+    question: "Froment(프로망) 징후 양성은 어떤 신경 병변을 시사하는가?",
+    options: [
+      "정중신경",
+      "척골신경",
+      "요골신경",
+      "근피신경",
+      "음부신경"
+    ],
+    answer: 2,
+    explanation:
+      "Froment 징후는 종이를 집을 때 엄지손가락이 굽혀지며 대항할 수 없으면 척골신경 지배 근육(특히 내전근) 약화를 의미한다.",
+    keywords: ["Froment", "척골신경", "엄지내전근", "신경손상"]
+  },
+  {
+    question:
+      "손목의 Watson(와트슨) 테스트는 어떤 구조의 불안정성을 평가하기 위한 검사인가?",
+    options: [
+      "주상골-월상골 불안정성",
+      "원위 요척관절 불안정성",
+      "삼각섬유연골(TFCC) 손상",
+      "중수지(MCP) 관절 탈구",
+      "요골신경 포착"
+    ],
+    answer: 1,
+    explanation:
+      "Watson 테스트는 주상골을 고정한 채 손목을 굴곡·요측·척측 방향으로 움직여 주상골-월상골 사이의 불안정성을 평가한다.",
+    keywords: ["Watson", "주상골-월상골", "손목 불안정성", "TFCC 아님"]
+  },
+
+  // 6. 척추·신경학(Spine/Neurological) 검사
+  {
+    question: "Spurling(스펄링) 검사는 어떤 병변을 평가하는가?",
+    options: [
+      "요추 추간판 병변",
+      "경추 신경근 압박",
+      "경추 후관절염",
+      "흉곽출구증후군",
+      "회전근개 병변"
+    ],
+    answer: 2,
+    explanation:
+      "Spurling 검사는 경추를 신전·가쪽 굽힘 한 후 축압을 가해 방사통이 재현되면 경추 신경근 압박을 시사한다.",
+    keywords: ["Spurling", "경추 신경근", "Radiculopathy", "압박 검사"]
+  },
+  {
+    question:
+      "Cervical distraction(경추 견인) 테스트에서 통증이 감소하면 무엇을 의미하는가?",
+    options: [
+      "근육 파열",
+      "경추 신경근 압박 가능성",
+      "경추 불안정성",
+      "추간판 파열",
+      "근막통증"
+    ],
+    answer: 2,
+    explanation:
+      "경추 견인 시 신경근 압박이 감소하면 통증이 완화되므로 경추 신경근 병변 가능성을 시사한다.",
+    keywords: ["Distraction test", "경추 견인", "Radiculopathy", "통증 감소"]
+  },
+  {
+    question: "Jackson compression 테스트는 Spurling 검사와 유사하게 무엇을 평가하는가?",
+    options: [
+      "경추 신경근 압박",
+      "흉곽출구증후군",
+      "견갑골 운동 장애",
+      "경추 염좌",
+      "근막통증증후군"
+    ],
+    answer: 1,
+    explanation:
+      "Jackson compression도 경추를 가쪽 굽힘한 상태에서 축압을 가하여 신경근 압박에 의한 방사통을 확인한다.",
+    keywords: ["Jackson", "경추 신경근", "radiculopathy", "압박 검사"]
+  },
+  {
+    question:
+      "Shoulder abduction relief(어깨 벌림 완화) 테스트에서 손을 머리 위로 올렸을 때 방사통이 감소한다면 무엇을 시사하는가?",
+    options: [
+      "상완신경총 손상",
+      "경추 신경근 압박",
+      "회전근개 파열",
+      "흉곽출구증후군",
+      "견봉쇄골 관절염"
+    ],
+    answer: 2,
+    explanation:
+      "어깨 벌림 자세에서 팔을 들어 올릴 때 통증이 줄어들면 경추 신경근 압박이 완화되었음을 의미한다.",
+    keywords: ["Shoulder abduction relief", "경추", "radiculopathy", "완화 검사"]
+  },
+  {
+    question: "Straight Leg Raise(SLR) 검사는 주로 무엇을 평가하는가?",
+    options: [
+      "고관절 충돌증후군",
+      "좌골신경 긴장 및 요추 신경근 병변",
+      "대퇴신경 병변",
+      "천장관절염",
+      "햄스트링 근파열"
+    ],
+    answer: 2,
+    explanation:
+      "SLR은 무릎을 편 상태에서 다리를 들어 올렸을 때 좌골신경 방사통이 나타나면 요추 신경근 병변(특히 추간판 탈출)을 의미한다.",
+    keywords: ["SLR", "좌골신경", "신경근 병변", "추간판"]
+  },
+  {
+    question: "Crossed SLR 양성 소견은 무엇을 의미하는가?",
+    options: [
+      "고관절 병변",
+      "시상면 불균형",
+      "중추신경계 병변",
+      "반대측 신경근 압박(중추성 추간판 탈출)",
+      "대퇴사두근 약화"
+    ],
+    answer: 4,
+    explanation:
+      "Crossed SLR은 검사하지 않는 쪽 다리를 올릴 때 반대쪽에 통증이 재현되며, 중앙부 추간판 탈출(central disc herniation)을 의미한다.",
+    keywords: ["Crossed SLR", "central disc", "중추성 탈출", "신경근"]
+  },
+  {
+    question: "Slump 테스트는 어떤 구조의 민감도를 평가하는 검사인가?",
+    options: [
+      "경추 신경근",
+      "어깨 신경총",
+      "요추 신경계 및 좌골신경 신장 민감도",
+      "대퇴신경",
+      "SI joint"
+    ],
+    answer: 3,
+    explanation:
+      "Slump는 앉은 자세에서 목 굽힘·몸통 굽힘·무릎 펴기·발등굽힘을 통해 신경계의 신장 민감도를 평가한다.",
+    keywords: ["Slump", "좌골신경", "신경민감도", "요추 신경근"]
+  },
+  {
+    question:
+      "Femoral nerve stretch 테스트 양성은 무엇을 시사하는가?",
+    options: [
+      "L5–S1 신경근 병변",
+      "L2–L4 신경근 병변",
+      "좌골신경 병변",
+      "SI joint 병변",
+      "경추 신경근 병변"
+    ],
+    answer: 2,
+    explanation:
+      "엎드린 자세에서 무릎을 굽힐 때 앞쪽 허벅지 통증이 유발되면 대퇴신경(L2–L4) 병변을 의미한다.",
+    keywords: ["Femoral nerve stretch", "대퇴신경", "L2~L4", "신경근"]
+  },
+  {
+    question: "Prone instability 테스트는 어떤 구조의 불안정성을 평가하는가?",
+    options: [
+      "고관절",
+      "SI joint",
+      "요추 분절 불안정성",
+      "경추 후관절",
+      "흉추 신경근"
+    ],
+    answer: 3,
+    explanation:
+      "몸통을 침대 끝에 두고 다리를 들었을 때 통증이 감소하면 요추 분절 불안정성이 있음을 시사한다.",
+    keywords: ["Prone instability", "요추 불안정성", "segmental instability"]
+  },
+  {
+    question:
+      "Kemp(켐프) 테스트 양성 소견은 무엇을 시사하는가?",
+    options: [
+      "SI joint 병변",
+      "요추 후관절(facet joint) 병변 또는 신경근 압박",
+      "대퇴신경 병변",
+      "고관절 관절염",
+      "흉곽출구증후군"
+    ],
+    answer: 2,
+    explanation:
+      "Kemp는 요추 신전·가쪽 굽힘·회전 시 통증이 유발되면 후관절 병변 또는 신경근 압박을 의미한다.",
+    keywords: ["Kemp", "facet joint", "radiculopathy", "요추"]
+  },
+  {
+    question: "Stork(스토크) 테스트는 어떤 질환 검사에 사용되는가?",
+    options: [
+      "척추분리증(spondylolysis)",
+      "척추전방전위증(spondylolisthesis)",
+      "SI joint 병변",
+      "경추 신경근병증",
+      "대퇴골두 무혈성 괴사"
+    ],
+    answer: 1,
+    explanation:
+      "한 다리로 서서 몸통을 뒤로 젖힐 때 요통이 유발되면 척추분리증을 시사한다.",
+    keywords: ["Stork", "spondylolysis", "척추분리증", "요통"]
+  },
+  {
+    question: "Valsalva(발살바) 테스트는 주로 어떤 병변을 평가하는가?",
+    options: [
+      "고관절 충돌증후군",
+      "경추 신경근 압박",
+      "복압 상승에 의해 추간판 병변 확인",
+      "SLAP 병변",
+      "대퇴신경 손상"
+    ],
+    answer: 3,
+    explanation:
+      "Valsalva 시 복압 증가로 통증이 나타나면 추간판 병변이 있음을 시사한다.",
+    keywords: ["Valsalva", "추간판", "복압", "radicular pain"]
+  },
+  {
+    question: "Babinski(바빈스키) 징후 양성은 무엇을 의미하는가?",
+    options: [
+      "말초신경병증",
+      "근긴장저하",
+      "상위운동신경원(UMN) 병변",
+      "대퇴신경 병변",
+      "근막통증증후군"
+    ],
+    answer: 3,
+    explanation:
+      "Babinski 양성은 엄지발가락 신전과 나머지 발가락 벌어짐이 나타나는 것으로, UMN 병변을 의미한다.",
+    keywords: ["Babinski", "UMN", "상위운동신경", "신경 검사"]
+  },
+  {
+    question: "Hoffmann(호프만) 징후 양성은 어떤 병변을 시사하는가?",
+    options: [
+      "하위운동신경원 병변",
+      "상위운동신경원 병변",
+      "말초신경 손상",
+      "어깨 신경총 병변",
+      "척골신경 포착"
+    ],
+    answer: 2,
+    explanation:
+      "Hoffmann 양성은 손가락 튕김 자극 시 엄지·검지가 굽혀지는 반사로 UMN 병변을 의미한다.",
+    keywords: ["Hoffmann", "UMN", "상위운동신경", "반사 검사"]
+  },
+  {
+    question: "Schober(쇼버) 테스트는 무엇을 평가하는가?",
+    options: [
+      "요추 가동범위(특히 굴곡 범위)",
+      "고관절 신전 근력",
+      "SI joint 안정성",
+      "경추 신전 ROM",
+      "대퇴근 단축"
+    ],
+    answer: 1,
+    explanation:
+      "Schober 테스트는 요추 전屈 ROM을 평가하는 검사로, 강직성 척추염에서 감소된다.",
+    keywords: ["Schober", "요추 굴곡", "ROM", "강직성 척추염"]
+  },
+
+  // 50번 마지막
+  {
+    question: "Adam’s forward bend(앞굽힘 검사)는 주로 어떤 문제를 확인하기 위한 검사인가?",
+    options: [
+      "요추 신경근병증",
+      "척추측만증(scoliosis)",
+      "척추분리증",
+      "후관절염",
+      "좌골신경 포착"
+    ],
+    answer: 2,
+    explanation:
+      "Adam’s bend test는 몸을 앞으로 굽혔을 때 늑골 융기(rib hump)가 보이면 척추측만증 구조적 변형을 시사한다.",
+    keywords: ["Adam’s bend", "척추측만증", "scoliosis", "rib hump"]
+  }
+];
+
+
+    // 🔹 여기서 id, category 자동 부여
+    const questionBank = rawQuestions.map((q, idx) => ({
+      id: idx + 1,
+      category: DEFAULT_CATEGORY,
+      ...q
+    }));
+
+    // ===== 상태 관리 =====
+    let mode = "quiz"; // "quiz" or "recall"
+    let currentIndex = 0;
+    let filteredQuestions = [...questionBank];
+    let score = 0;
+    let correctCount = 0;
+    let answeredCount = 0;
+    let combo = 0;
+    let bestCombo = 0;
+    let wrongNote = [];
+
+    const categorySelect = document.getElementById("categorySelect");
+    const categoryChip = document.getElementById("categoryChip");
+    const questionTextEl = document.getElementById("questionText");
+    const optionsListEl = document.getElementById("optionsList");
+    const qIndexEl = document.getElementById("qIndex");
+    const feedbackEl = document.getElementById("feedback");
+    const checkBtn = document.getElementById("checkBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const statProgressEl = document.getElementById("statProgress");
+    const statCountEl = document.getElementById("statCount");
+    const statAccuracyEl = document.getElementById("statAccuracy");
+    const statScoreEl = document.getElementById("statScore");
+    const statComboEl = document.getElementById("statCombo");
+    const statBestComboEl = document.getElementById("statBestCombo");
+    const wrongListEl = document.getElementById("wrongList");
+    const modeQuizBtn = document.getElementById("modeQuiz");
+    const modeRecallBtn = document.getElementById("modeRecall");
+    const recallRow = document.getElementById("recallRow");
+    const recallInput = document.getElementById("recallInput");
+    const recallCheckBtn = document.getElementById("recallCheckBtn");
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function resetStats() {
+      score = 0;
+      correctCount = 0;
+      answeredCount = 0;
+      combo = 0;
+      bestCombo = 0;
+      wrongNote = [];
+      updateStats();
+      renderWrongList();
+    }
+
+    // 🔹 카테고리는 이제 소아물리 하나라서 아주 단순화
+    function applyFilter() {
+      filteredQuestions = [...questionBank];
+      categoryChip.textContent = DEFAULT_CATEGORY;
+      shuffleArray(filteredQuestions);
+      currentIndex = 0;
+      resetStats();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      if (filteredQuestions.length === 0) {
+        questionTextEl.textContent =
+          "해당 파트에 등록된 문제가 없습니다. questionBank에 문제를 추가해 주세요.";
+        optionsListEl.innerHTML = "";
+        qIndexEl.textContent = "문제 0 / 0";
+        feedbackEl.textContent = "";
+        checkBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+      checkBtn.disabled = false;
+      const q = filteredQuestions[currentIndex];
+      qIndexEl.textContent = `문제 ${currentIndex + 1} / ${filteredQuestions.length}`;
+      questionTextEl.textContent = q.question;
+      feedbackEl.textContent = "";
+      feedbackEl.className = "";
+      nextBtn.disabled = true;
+      optionsListEl.innerHTML = "";
+
+      if (mode === "quiz") {
+        optionsListEl.style.display = "flex";
+        recallRow.style.display = "none";
+        q.options.forEach((opt, idx) => {
+          const li = document.createElement("li");
+          li.className = "option-item";
+          li.dataset.index = idx + 1;
+          li.innerHTML = `
+            <span class="option-label">${idx + 1}.</span>
+            <div class="option-text">
+              <label>
+                <input type="radio" name="option" value="${idx + 1}" />
+                ${opt}
+              </label>
+            </div>
+          `;
+          li.addEventListener("click", () => {
+            const radio = li.querySelector("input[type=radio]");
+            radio.checked = true;
+          });
+          optionsListEl.appendChild(li);
+        });
+      } else {
+        // 암기모드
+        optionsListEl.style.display = "none";
+        recallRow.style.display = "flex";
+        recallInput.value = "";
+      }
+    }
+
+    function getSelectedOption() {
+      const radios = document.querySelectorAll("input[name='option']");
+      for (const r of radios) {
+        if (r.checked) return parseInt(r.value, 10);
+      }
+      return null;
+    }
+
+    function markOptions(correctIdx, chosenIdx) {
+      const items = optionsListEl.querySelectorAll(".option-item");
+      items.forEach((item) => {
+        const idx = parseInt(item.dataset.index, 10);
+        item.classList.remove("correct", "wrong");
+        if (idx === correctIdx) {
+          item.classList.add("correct");
+        }
+        if (chosenIdx && idx === chosenIdx && chosenIdx !== correctIdx) {
+          item.classList.add("wrong");
+        }
+      });
+    }
+
+    function addWrongNote(question, chosen) {
+      if (wrongNote.find((w) => w.id === question.id)) return;
+      wrongNote.push({
+        id: question.id,
+        category: question.category,
+        question: question.question,
+        correct: question.options ? question.options[question.answer - 1] : "",
+        explanation: question.explanation || "",
+        chosen
+      });
+      renderWrongList();
+    }
+
+    function renderWrongList() {
+      wrongListEl.innerHTML = "";
+      if (wrongNote.length === 0) {
+        wrongListEl.innerHTML =
+          '<div class="mini" style="margin-top:4px;">오답이 아직 없습니다. 틀린 문제들이 여기 쌓입니다.</div>';
+        return;
+      }
+      wrongNote.forEach((w, idx) => {
+        const div = document.createElement("div");
+        div.className = "wrong-item";
+        div.innerHTML = `
+          <div class="mini">#${idx + 1} · ${w.category}</div>
+          <div><strong>Q.</strong> ${w.question}</div>
+          <div><strong>정답:</strong> ${w.correct}</div>
+          <div class="mini"><strong>해설:</strong> ${w.explanation}</div>
+        `;
+        wrongListEl.appendChild(div);
+      });
+    }
+
+    function updateStats() {
+      const total = filteredQuestions.length || 1;
+      const progress = Math.round((currentIndex / total) * 100);
+      statProgressEl.textContent = `${progress}%`;
+      statCountEl.textContent = `${currentIndex} / ${total}문제`;
+      const accuracy =
+        answeredCount === 0
+          ? 0
+          : Math.round((correctCount / answeredCount) * 100);
+      statAccuracyEl.textContent = `${accuracy}%`;
+      statScoreEl.textContent = `${score}점`;
+      statComboEl.textContent = combo.toString();
+      statBestComboEl.textContent = `최고 ${bestCombo}연속`;
+    }
+
+    function checkQuizAnswer() {
+      const q = filteredQuestions[currentIndex];
+      const selected = getSelectedOption();
+      if (!selected) {
+        feedbackEl.textContent = "보기를 선택해줘!";
+        feedbackEl.className = "wrong";
+        return;
+      }
+      const isCorrect = selected === q.answer;
+      answeredCount++;
+      if (isCorrect) {
+        feedbackEl.textContent = "정답! 👍";
+        feedbackEl.className = "correct";
+        correctCount++;
+        combo++;
+        score += 5;
+        if (combo > bestCombo) bestCombo = combo;
+      } else {
+        feedbackEl.textContent = `오답 😢 정답은 ${q.answer}번: ${q.options[q.answer - 1]}`;
+        feedbackEl.className = "wrong";
+        score = Math.max(0, score - 1);
+        addWrongNote(q, q.options[selected - 1]);
+        combo = 0;
+      }
+      markOptions(q.answer, selected);
+      nextBtn.disabled = false;
+      updateStats();
+    }
+
+    function normalize(text) {
+      return text.toString().trim().replace(/\s+/g, "").toLowerCase();
+    }
+
+    function checkRecallAnswer() {
+      const q = filteredQuestions[currentIndex];
+      const userInput = normalize(recallInput.value);
+      if (!userInput) {
+        feedbackEl.textContent = "키워드를 하나 이상 적어줘!";
+        feedbackEl.className = "wrong";
+        return;
+      }
+      let keyList = [];
+      if (q.keywords && q.keywords.length > 0) {
+        keyList = q.keywords;
+      } else if (q.options && q.options[q.answer - 1]) {
+        keyList = q.options[q.answer - 1]
+          .split(/[\s·,()]+/)
+          .filter((w) => w.length >= 2);
+      }
+      const hit = keyList.some((k) =>
+        userInput.includes(normalize(k))
+      );
+      answeredCount++;
+      if (hit) {
+        feedbackEl.textContent = "키워드 인정! 정답 처리 ✅";
+        feedbackEl.className = "correct";
+        correctCount++;
+        combo++;
+        score += 5;
+        if (combo > bestCombo) bestCombo = combo;
+      } else {
+        feedbackEl.textContent =
+          "핵심 키워드가 부족해… 해설 보고 다시 외우자 😢";
+        feedbackEl.className = "wrong";
+        addWrongNote(q, userInput);
+        combo = 0;
+        score = Math.max(0, score - 1);
+      }
+      updateStats();
+      nextBtn.disabled = false;
+    }
+
+    function gotoNext() {
+      if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        updateStats();
+      } else {
+        feedbackEl.textContent =
+          "모든 문제를 풀었어요! 🎉 문제를 더 추가하거나 다시 섞어서 복습해봐.";
+        feedbackEl.className = "correct";
+        nextBtn.disabled = true;
+      }
+    }
+
+    checkBtn.addEventListener("click", () => {
+      if (filteredQuestions.length === 0) {
+        feedbackEl.textContent =
+          "먼저 questionBank에 문제를 추가해야 합니다.";
+        feedbackEl.className = "wrong";
+        return;
+      }
+      if (mode === "quiz") {
+        checkQuizAnswer();
+      } else {
+        checkRecallAnswer();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      gotoNext();
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      applyFilter();
+    });
+
+    categorySelect.addEventListener("change", () => {
+      applyFilter();
+    });
+
+    modeQuizBtn.addEventListener("click", () => {
+      mode = "quiz";
+      modeQuizBtn.classList.add("active");
+      modeRecallBtn.classList.remove("active");
+      recallRow.style.display = "none";
+      optionsListEl.style.display = "flex";
+      renderQuestion();
+    });
+
+    modeRecallBtn.addEventListener("click", () => {
+      mode = "recall";
+      modeRecallBtn.classList.add("active");
+      modeQuizBtn.classList.remove("active");
+      renderQuestion();
+    });
+
+    recallCheckBtn.addEventListener("click", () => {
+      if (filteredQuestions.length === 0) {
+        feedbackEl.textContent =
+          "먼저 questionBank에 문제를 추가해야 합니다.";
+        feedbackEl.className = "wrong";
+        return;
+      }
+      checkRecallAnswer();
+    });
+
+    if (recallInput) {
+      recallInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          if (filteredQuestions.length === 0) {
+            feedbackEl.textContent =
+              "먼저 questionBank에 문제를 추가해야 합니다.";
+            feedbackEl.className = "wrong";
+            return;
+          }
+          checkRecallAnswer();
+        }
+      });
+    }
+
+    // 🔹 초기 로딩
+    applyFilter();
+    updateStats();
+    renderWrongList();
+  </script>
+</body>
+</html>

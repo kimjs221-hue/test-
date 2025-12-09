@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <title>검사법 게임 모드 퀴즈 템플릿</title>
+  <title>2교시 게임 모드 퀴즈 템플릿</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
     * {
@@ -363,7 +363,7 @@
     <header>
       <div class="title-group">
         <h1>
-          검사법 문제은행
+          2교시 문제은행
           <span class="badge">게임 모드 템플릿</span>
         </h1>
         <p>문제 데이터는 직접 채워 넣는 버전</p>
@@ -378,11 +378,11 @@
         <div class="panel">
           <div class="panel-header">
             <h2>🎮 문제 영역</h2>
-            <span class="chip" id="categoryChip">검사법</span>
+            <span class="chip" id="categoryChip">2교시</span>
           </div>
           <div class="controls-row">
             <select id="categorySelect">
-              <option value="ALL">검사법 (전체)</option>
+              <option value="ALL">2교시 (전체)</option>
             </select>
             <button class="secondary" id="shuffleBtn">섞어서 다시 시작</button>
           </div>
@@ -433,7 +433,7 @@
           </div>
           <div class="tag-row">
             <span class="tag">국가고시 대비</span>
-            <span class="tag">검사법 전용</span>
+            <span class="tag">2교시 전용</span>
             <span class="tag">오답 자동 저장</span>
             <span class="tag">암기모드 키워드 인식</span>
           </div>
@@ -450,867 +450,610 @@
   </div>
 
   <script>
-    // ===== 검사법 전용 설정 =====
-    const DEFAULT_CATEGORY = "검사법";
+    // ===== 2교시 전용 설정 =====
+    const DEFAULT_CATEGORY = "2교시";
 
     // 🔹 이 배열만 편집하면 됨! (문제 추가 영역)
-   const rawQuestions = [
-  // 1. 고관절·골반(Hip/SI) 검사
+   const extraQuestions = [
+  // 1
   {
-    question: "Thomas(토마스) 검사의 주된 목적은 무엇인가?",
+    question: "초음파(ultrasound) 치료에서 3MHz의 특성으로 가장 옳은 것은?",
     options: [
-      "엉덩관절 벌림근 약화 평가",
-      "넙다리곧은근 파열 평가",
-      "엉덩관절 굽힘근(iliopsoas 등)의 단축 여부 평가",
-      "햄스트링 단축 여부 평가",
-      "요추 불안정성 평가"
+      "심부 조직(5cm 이상)에 적합하다.",
+      "침투 깊이가 깊어 주로 대둔근에 사용한다.",
+      "침투 깊이가 얕아 표재 조직 치료에 적합하다.",
+      "맥동 모드에서만 사용 가능하다.",
+      "단파투열과 동일한 깊이 특성을 가진다."
     ],
     answer: 3,
     explanation:
-      "Thomas 검사는 한쪽 엉덩관절을 최대 굽힘해 요추 전만을 소실시킨 상태에서 반대쪽 허벅지가 침대에서 뜨거나 무릎이 굽혀져 있으면 엉덩관절 굽힘근 단축을 의미한다.",
-    keywords: ["Thomas", "토마스", "고관절 굽힘근", "단축", "장요근"]
+      "3MHz 초음파는 침투 깊이가 얕아 표재 조직(약 1~2cm 깊이) 치료에 적합하다.",
+    keywords: ["초음파", "3MHz", "표재열", "심부치료와비교"]
   },
+  // 2
   {
-    question:
-      "Thomas 검사에서 검사하지 않는 쪽 다리를 가슴 쪽으로 끌어안았을 때, 반대쪽 허벅지의 뒤쪽이 침대에서 들려 올라왔다. 이 소견이 의미하는 것은?",
+    question: "초음파 치료 시 연속파(continuous mode)의 주된 목적은?",
     options: [
-      "햄스트링 단축",
-      "엉덩관절 굽힘근 단축 또는 구축",
-      "장딴지근 단축",
-      "엉덩관절 벌림 구축",
-      "정강뼈 비틀림 증가"
-    ],
-    answer: 2,
-    explanation:
-      "반대쪽 허벅지가 침대에서 뜨는 양성 소견은 엉덩관절 굽힘근(iliopsoas 등)이 짧아져 고정굽힘 변형이 있음을 시사한다.",
-    keywords: ["Thomas", "고관절 굽힘근", "양성 소견", "구축"]
-  },
-  {
-    question: "Staheli(스테헬리) 검사는 주로 무엇을 평가하기 위한 검사인가?",
-    options: [
-      "엉덩관절 굽힘 구축 정도",
-      "햄스트링 단축 정도",
-      "고관절 벌림근 약화",
-      "무릎 굽힘 구축 정도",
-      "요추 신전 제한 정도"
-    ],
-    answer: 1,
-    explanation:
-      "Staheli 검사는 엎드린 자세에서 고관절을 신전시키며 허벅지와 침대가 이루는 각도를 측정하여 엉덩관절 굽힘 구축 정도를 평가한다.",
-    keywords: ["Staheli", "스테헬리", "고관절 굽힘 구축", "엎드린 자세"]
-  },
-  {
-    question: "Craig(크레이그) 테스트에서 평가하는 것은 무엇인가?",
-    options: [
-      "대퇴골 전염각(앞경사, anteversion)",
-      "대퇴골 경사각(inclination)",
-      "정강뼈 비틀림 각",
-      "고관절 내전근 단축",
-      "슬개골의 정렬 이상"
-    ],
-    answer: 1,
-    explanation:
-      "Craig 테스트는 엎드린 자세에서 대전자를 촉진하면서 고관절을 회전시켜 대전자가 가장 가쪽으로 촉지될 때 정강뼈가 수직선과 이루는 각도를 통해 대퇴골 전염각(앞경사)을 추정한다.",
-    keywords: ["Craig", "크레이그", "대퇴골 전염각", "앞경사", "고관절 내·외회전"]
-  },
-  {
-    question:
-      "엎드린 자세에서 고관절 내·외회전 검사를 시행했을 때 안쪽돌림(내회전) 범위가 과도하게 증가하고 가쪽돌림이 감소되어 있다. 가장 적절한 해석은?",
-    options: [
-      "대퇴골 후경사 증가",
-      "대퇴골 전염각 증가",
-      "대퇴골 전염각 감소",
-      "정강뼈 내회전 증가",
-      "정강뼈 외회전 증가"
-    ],
-    answer: 2,
-    explanation:
-      "과도한 고관절 안쪽돌림과 가쪽돌림 감소는 대퇴골 전염각(앞경사)이 증가되었음을 시사한다.",
-    keywords: ["고관절 내회전", "전염각", "앞경사 증가", "Craig"]
-  },
-  {
-    question: "Patrick(FABER) 검사에서 FABER는 어떤 동작의 조합을 의미하는가?",
-    options: [
-      "Flexion, Abduction, External Rotation",
-      "Flexion, Adduction, External Rotation",
-      "Flexion, Abduction, Internal Rotation",
-      "Extension, Adduction, Internal Rotation",
-      "Extension, Abduction, Internal Rotation"
-    ],
-    answer: 1,
-    explanation:
-      "FABER는 Flexion(굽힘), Abduction(벌림), External Rotation(가쪽돌림)의 조합으로, 발목이 반대쪽 무릎 위에 놓이도록 하는 자세이다.",
-    keywords: ["FABER", "Patrick", "Flexion", "Abduction", "External Rotation"]
-  },
-  {
-    question:
-      "Patrick(FABER) 검사에서 검사 측 발목을 반대쪽 무릎 위에 올린 후, 검사자가 무릎을 아래로 눌렀을 때 서혜부(고관절 부위)에 통증이 유발되었다. 이 소견이 가장 잘 시사하는 것은?",
-    options: [
-      "엉치엉덩관절(SI joint) 병변",
-      "엉덩관절(고관절) 병변",
-      "요추 추간판 탈출증",
-      "대퇴사두근 건염",
-      "슬개골연골연화증"
-    ],
-    answer: 2,
-    explanation:
-      "Patrick(FABER) 검사에서 서혜부 통증은 주로 엉덩관절의 병변을 시사하며, 엉치엉덩관절 통증은 주로 둔부 후측에서 나타난다.",
-    keywords: ["FABER", "Patrick", "고관절 통증", "서혜부", "SI joint 감별"]
-  },
-  {
-    question:
-      "FADIR(굽힘-모음-안쪽돌림) 검사에서 엉덩관절 굽힘, 모음, 안쪽돌림 시 서혜부 깊은 통증이 재현되었다. 가장 의심되는 병변은?",
-    options: [
-      "대퇴골두 무혈성 괴사",
-      "고관절 충돌증후군 및 관절순 병변",
-      "엉치엉덩관절 염증",
-      "대퇴사두근 근파열",
-      "장요근 건염"
-    ],
-    answer: 2,
-    explanation:
-      "FADIR 자세에서 통증이 유발되면 대퇴골두와 비구 사이의 충돌(femoroacetabular impingement) 및 관절순(labrum) 병변을 의심한다.",
-    keywords: ["FADIR", "고관절 충돌", "관절순", "서혜부 통증"]
-  },
-  {
-    question: "Trendelenburg 검사에서 양성 소견은 어떻게 나타나는가?",
-    options: [
-      "지지하지 않는 쪽 골반이 상승한다.",
-      "지지하지 않는 쪽 골반이 하강한다.",
-      "지지하는 쪽 골반이 하강한다.",
-      "양측 골반이 모두 상승한다.",
-      "양측 골반이 모두 동일 수준을 유지한다."
-    ],
-    answer: 2,
-    explanation:
-      "Trendelenburg 양성은 한 다리로 섰을 때, 반대쪽(들어 올린 쪽) 골반이 하강하는 것으로, 지지측 중둔근 약화 또는 고관절 불안정성을 의미한다.",
-    keywords: ["Trendelenburg", "중둔근", "골반 하강", "고관절 안정성"]
-  },
-  {
-    question:
-      "Gaenslen(겐슬렌) 검사는 주로 어떤 구조의 병변을 평가하기 위한 검사인가?",
-    options: [
-      "요추 추간판",
-      "엉덩관절 관절순",
-      "엉치엉덩관절(SI joint)",
-      "대퇴사두근 근건 접합부",
-      "햄스트링 기시부"
+      "비열 효과 증진",
+      "통증 감소만을 위한 신경억제",
+      "조직 가열과 연부조직 신장 촉진",
+      "심부 모세혈관 수축",
+      "관절 가동범위 감소"
     ],
     answer: 3,
     explanation:
-      "Gaenslen 검사는 한쪽 고관절을 굽히고 반대쪽 고관절을 침대 밖으로 신전시켜 골반을 비틀면서 SI joint에 스트레스를 가하는 검사로, SI joint 병변을 평가한다.",
-    keywords: ["Gaenslen", "겐슬렌", "SI joint", "골반 비틀기"]
+      "연속파는 평균 에너지 전달량이 높아 열 효과를 통한 조직 가열과 신장 촉진이 목적이다.",
+    keywords: ["초음파", "연속파", "열효과", "조직신장"]
   },
-
-  // 2. 무릎(Knee) 검사
+  // 3
   {
-    question: "Lachman(라크만) 검사의 주된 목적은 무엇인가?",
+    question: "맥동 초음파(pulsed ultrasound)의 적응증으로 가장 적절한 것은?",
     options: [
-      "무릎 안쪽곁인대(MCL) 손상 평가",
-      "무릎 앞십자인대(ACL) 손상 평가",
-      "무릎 뒤십자인대(PCL) 손상 평가",
-      "반달연골(meniscus) 손상 평가",
-      "슬개대퇴 관절염 평가"
-    ],
-    answer: 2,
-    explanation:
-      "Lachman 검사는 무릎을 20~30° 굽힌 상태에서 경골을 앞쪽으로 당겨 앞십자인대(ACL)의 안정성을 평가하는 검사이다.",
-    keywords: ["Lachman", "라크만", "ACL", "앞십자인대", "무릎 불안정성"]
-  },
-  {
-    question:
-      "Lachman 검사에서 경골이 정상측에 비해 과도하게 앞쪽으로 이동하고 종말감(end-point)이 거의 느껴지지 않는다. 이 소견이 의미하는 것은?",
-    options: [
-      "앞십자인대의 완전 파열",
-      "뒤십자인대의 완전 파열",
-      "안쪽곁인대의 완전 파열",
-      "가쪽곁인대의 완전 파열",
-      "반달연골의 완전 파열"
+      "급성 염증기 손상 조직",
+      "골절 유합 후 심부열 필요 시",
+      "섬유조직 구축이 심한 관절",
+      "금속 내고정물이 있는 부위",
+      "심부 혈전 의심 부위"
     ],
     answer: 1,
     explanation:
-      "경골의 앞방 전위가 크고 단단한 종말감이 없으면 앞십자인대(ACL)의 심한 손상 또는 완전 파열을 의미한다.",
-    keywords: ["Lachman", "ACL 파열", "종말감 소실", "무릎 전방 불안정성"]
+      "맥동 초음파는 평균 열 효과가 낮아 급성 염증기 조직에 상대적으로 안전하게 사용할 수 있다.",
+    keywords: ["초음파", "맥동모드", "급성염증", "비열효과"]
   },
+  // 4
   {
-    question: "무릎의 Anterior drawer(앞 서랍) 검사의 주된 목적은?",
+    question: "한랭-열 교대욕(contrast bath)의 대표적 목적은?",
     options: [
-      "앞십자인대(ACL) 손상 평가",
-      "뒤십자인대(PCL) 손상 평가",
-      "반달연골 손상 평가",
-      "MCL 손상 평가",
-      "LCL 손상 평가"
-    ],
-    answer: 1,
-    explanation:
-      "무릎 앞 서랍 검사는 무릎을 90° 굽힌 상태에서 경골을 앞쪽으로 당겨 앞십자인대의 안정성을 평가한다.",
-    keywords: ["Anterior drawer", "앞 서랍", "ACL", "무릎 90도 굽힘"]
-  },
-  {
-    question: "무릎의 Posterior drawer(뒤 서랍) 테스트는 어떤 구조를 평가하는가?",
-    options: [
-      "앞십자인대(ACL)",
-      "뒤십자인대(PCL)",
-      "안쪽곁인대(MCL)",
-      "가쪽곁인대(LCL)",
-      "반달연골"
+      "심부근 온도 증가",
+      "국소 혈류의 펌핑 효과를 통한 부종 감소",
+      "혈관 지속 수축 유도",
+      "피부 감각 차단",
+      "근 긴장도의 극대화"
     ],
     answer: 2,
     explanation:
-      "뒤 서랍 검사는 무릎을 90° 굽힌 상태에서 경골을 뒤쪽으로 밀어 뒤십자인대(PCL)의 안정성을 평가한다.",
-    keywords: ["Posterior drawer", "뒤 서랍", "PCL", "무릎 안정성"]
+      "교대욕은 혈관의 반복적인 수축·이완으로 펌핑 효과를 유도해 부종 감소를 돕는다.",
+    keywords: ["교대욕", "대조욕", "부종", "혈류조절"]
   },
+  // 5
   {
-    question:
-      "무릎 90° 굽힘 상태에서 정강뼈 위쪽이 자연스럽게 뒤로 처져 보이는 Posterior sag sign(뒤처짐 징후)은 무엇을 시사하는가?",
+    question: "전류의 극성을 이용해 조직 치유를 촉진하는 고전압맥파전류(HVPC)의 적응증으로 옳은 것은?",
     options: [
-      "앞십자인대 손상",
-      "뒤십자인대 손상",
-      "반달연골 손상",
-      "MCL 손상",
-      "LCL 손상"
+      "급성 감염성 상처",
+      "만성 난치성 상처 치유 촉진",
+      "심근경색 직후 흉통 조절",
+      "골절 정복",
+      "심부 장기 가열"
     ],
     answer: 2,
     explanation:
-      "Posterior sag sign은 뒤십자인대(PCL) 손상으로 인해 경골이 뒤로 처져 보이는 소견으로, PCL 불안정성을 시사한다.",
-    keywords: ["Posterior sag sign", "PCL", "뒤십자인대", "무릎 뒤방 불안정성"]
+      "HVPC는 특히 만성 상처 치유 촉진과 부종 감소에 활용된다.",
+    keywords: ["HVPC", "상처치유", "전기치료"]
   },
+  // 6
   {
-    question: "McMurray(맥머리) 검사는 주로 어떤 병변을 평가하는가?",
+    question: "저빈도 TENS(강도저 TENS)의 통증 조절 기전으로 가장 옳은 것은?",
     options: [
-      "슬개대퇴 관절염",
-      "무릎 안쪽곁인대(MCL) 손상",
-      "무릎 가쪽곁인대(LCL) 손상",
-      "반달연골(meniscus) 손상",
-      "뒤십자인대 손상"
+      "척수 수준 게이트 조절",
+      "중추 내 내인성 오피오이드 분비 증가",
+      "근력 강화",
+      "심부 혈류 감소",
+      "감각신경 차단"
+    ],
+    answer: 2,
+    explanation:
+      "저빈도 TENS는 내인성 오피오이드 분비를 통해 통증 조절에 기여한다.",
+    keywords: ["저빈도TENS", "오피오이드", "통증조절"]
+  },
+  // 7
+  {
+    question: "NMES 적용 시 피로를 줄이기 위한 설정으로 가장 적절한 것은?",
+    options: [
+      "장시간 지속 자극, 짧은 휴식",
+      "높은 주파수, 긴 펄스폭",
+      "짧은 자극 시간, 충분한 온-오프 비율",
+      "무작위 자극 시간, 일정 휴식",
+      "피로와 무관하게 최대 강도로 적용"
+    ],
+    answer: 3,
+    explanation:
+      "근 피로를 줄이기 위해서는 충분한 휴식 시간(on-off ratio)과 적절한 자극 지속시간을 설정해야 한다.",
+    keywords: ["NMES", "피로", "on-off비율"]
+  },
+  // 8
+  {
+    question: "단파투열(SWD) 중 capacitive 방식의 특징은?",
+    options: [
+      "주로 근육과 같은 수분 많은 조직에 열을 집중",
+      "골 조직에만 열을 집중",
+      "주로 지방층에 열이 집중",
+      "전극과 피부 사이 거리가 결과에 영향을 주지 않는다.",
+      "직접 금속에 접촉해 사용한다."
+    ],
+    answer: 3,
+    explanation:
+      "capacitive 방식은 전기장이 형성되어 상대적으로 저저항(지방)보다 수분 많은 조직보다 지방층에 더 열이 집중될 수 있다.",
+    keywords: ["SWD", "capacitive", "지방층", "열분포"]
+  },
+  // 9
+  {
+    question: "단파투열(SWD) 치료 시 일반적인 치료 시간은?",
+    options: [
+      "3~5분",
+      "5~10분",
+      "10~20분",
+      "30~40분",
+      "60분 이상"
+    ],
+    answer: 3,
+    explanation:
+      "임상에서 SWD는 보통 10~20분 정도 적용하는 경우가 많다.",
+    keywords: ["SWD", "치료시간", "열치료"]
+  },
+  // 10
+  {
+    question: "견인(traction) 치료에서 요추 견인력 설정 시 일반적인 가이드로 옳은 것은?",
+    options: [
+      "체중의 5~10%",
+      "체중의 10~20%",
+      "체중의 25~50%",
+      "체중의 60~80%",
+      "체중의 100%"
+    ],
+    answer: 3,
+    explanation:
+      "요추 견인은 보통 체중의 25~50% 범위에서 적용한다.",
+    keywords: ["요추견인", "traction", "견인력"]
+  },
+  // 11
+  {
+    question: "경추 견인 시 신경근병증 완화를 위해 흔히 사용하는 견인의 형태는?",
+    options: [
+      "정적(continuous traction)",
+      "간헐적(intermittent traction)",
+      "단속적 연속신장",
+      "급속 견인 후 즉시 제거",
+      "수동 견인"
+    ],
+    answer: 2,
+    explanation:
+      "간헐적 견인은 신경근병증 환자에서 압박 감소와 증상 완화에 자주 사용된다.",
+    keywords: ["경추견인", "간헐견인", "신경근병증"]
+  },
+  // 12
+  {
+    question: "능동관절운동(AROM)의 주된 장점으로 옳은 것은?",
+    options: [
+      "근력 강화 효과가 전혀 없다.",
+      "관절 가동범위 유지 및 근육 활성 유지",
+      "환자 참여를 제한한다.",
+      "관절 영양 공급 감소",
+      "심폐 지구력 감소"
+    ],
+    answer: 2,
+    explanation:
+      "AROM은 관절 가동범위 유지와 근 활성 유지, 순환 개선에 도움이 된다.",
+    keywords: ["AROM", "운동치료", "관절운동"]
+  },
+  // 13
+  {
+    question: "등속성 운동(isokinetic exercise)의 장점으로 가장 옳은 것은?",
+    options: [
+      "속도 변화를 크게 줄 수 있다.",
+      "전체 관절 가동범위에서 일정한 속도로 근력을 평가·훈련할 수 있다.",
+      "관절 각도에 따른 토크 측정이 불가능하다.",
+      "심폐 기능에만 초점을 맞춘다.",
+      "환자 협조가 필요 없다."
+    ],
+    answer: 2,
+    explanation:
+      "등속성 장비는 일정 속도하에서 전체 가동범위의 근력과 토크를 측정·훈련할 수 있는 장점이 있다.",
+    keywords: ["등속성", "isokinetic", "근력평가"]
+  },
+  // 14
+  {
+    question: "근력 강화 초기(초보자)의 권장 운동 강도는 1RM 기준 어느 정도가 적절한가?",
+    options: [
+      "10~20% 1RM",
+      "20~40% 1RM",
+      "40~60% 1RM",
+      "60~80% 1RM",
+      "90~100% 1RM"
     ],
     answer: 4,
     explanation:
-      "McMurray 검사는 무릎을 굽혔다가 폄하면서 경골에 회전을 가해 반달연골 손상 시 딸깍하는 소리 또는 통증이 유발되는지 평가한다.",
-    keywords: ["McMurray", "맥머리", "반달연골", "무릎 회전", "양성 소견"]
+      "일반적으로 근력 강화 목적의 운동은 60~80% 1RM 범위에서 수행하는 것이 효과적이다.",
+    keywords: ["근력강화", "운동강도", "1RM"]
   },
+  // 15
   {
-    question:
-      "Apley 압박(Apley compression) 검사의 양성 소견은 무엇을 시사하는가?",
+    question: "운동학습 단계 중 '인지 단계'의 특징으로 가장 옳은 것은?",
     options: [
-      "MCL 손상",
-      "LCL 손상",
-      "반달연골 손상",
-      "ACL 손상",
-      "PCL 손상"
+      "오류가 거의 없고 수행이 자동화된다.",
+      "동작의 '무엇을' 해야 하는지 이해하는 단계이다.",
+      "세부 타이밍 조정이 주된 과제이다.",
+      "환경 변화에 쉽게 적응한다.",
+      "피드백 필요성이 거의 없다."
+    ],
+    answer: 2,
+    explanation:
+      "인지 단계는 과제의 목표와 동작 전략을 이해하는 초기 단계로, 오류가 많고 의식적인 수행이 특징이다.",
+    keywords: ["운동학습", "인지단계", "FittsPosner"]
+  },
+  // 16
+  {
+    question: "운동학습에서 무작위 연습(random practice)의 특징으로 옳은 것은?",
+    options: [
+      "초기 수행이 좋지만 파지와 전이는 떨어진다.",
+      "초기 수행은 낮지만 파지와 전이가 좋다.",
+      "항상 연속적인 같은 과제만 반복한다.",
+      "집중 연습(massed practice)과 동일하다.",
+      "고정된 환경에서만 적용 가능하다."
+    ],
+    answer: 2,
+    explanation:
+      "무작위 연습은 초기 수행은 다소 떨어지지만 장기적인 파지와 전이에 유리하다.",
+    keywords: ["운동학습", "random practice", "파지"]
+  },
+  // 17
+  {
+    question: "심장재활에서 Borg RPE 11~13 정도에 해당하는 운동 강도는?",
+    options: [
+      "매우 가벼운 운동",
+      "가벼운 운동",
+      "약간 힘든 운동(중등도)",
+      "매우 힘든 운동",
+      "최대 운동"
     ],
     answer: 3,
     explanation:
-      "엎드린 자세에서 무릎을 90° 굽힌 상태로 종아리를 축방향으로 압박하면서 회전시켰을 때 관절 깊은 곳 통증이 유발되면 반달연골 손상을 의심한다.",
-    keywords: ["Apley compression", "Apley", "반달연골", "압박", "무릎 검사"]
+      "RPE 11~13은 '약간 힘든(moderate)' 강도로 심장재활 중 흔히 권장되는 범위이다.",
+    keywords: ["심장재활", "RPE", "운동강도"]
   },
+  // 18
   {
-    question: "Pivot shift(피벗 시프트) 검사는 주로 어떤 이상을 평가하기 위한 검사인가?",
+    question: "심부전 환자의 교육 내용으로 가장 적절한 것은?",
     options: [
-      "무릎 정측부 인대(MCL, LCL) 불안정성",
-      "무릎 회전 불안정성과 ACL 기능",
-      "반달연골 파열 위치",
-      "슬개골 탈구 경향성",
-      "슬개대퇴 관절염 정도"
+      "체중 변화를 기록할 필요가 없다.",
+      "짧은 호흡과 급격한 체중 증가 시 보고해야 한다.",
+      "운동 중 흉통은 정상 반응이다.",
+      "수분 섭취를 제한할 필요가 없다.",
+      "비정상 피로감은 무시해도 된다."
     ],
     answer: 2,
     explanation:
-      "Pivot shift 검사는 경골의 회전과 외반력을 동시에 주어 무릎을 굽힘·폄할 때 ACL 손상 시 회전성 전방 불안정성(슬립 현상)을 평가하는 검사이다.",
-    keywords: ["Pivot shift", "ACL", "회전 불안정성", "무릎 검사"]
+      "갑작스런 체중 증가, 호흡곤란, 흉통은 심부전 악화를 시사하므로 즉시 보고해야 한다.",
+    keywords: ["심부전", "교육", "심장재활"]
   },
+  // 19
   {
-    question:
-      "무릎에 외반 스트레스를 주어 관절 틈이 벌어지는 정도를 평가하는 검사는 무엇이며, 주로 어떤 구조를 평가하는가?",
+    question: "체위배액(postural drainage)에서 하엽(기저분절) 배액을 위한 자세로 가장 적절한 것은?",
     options: [
-      "Varus stress test / LCL",
-      "Varus stress test / MCL",
-      "Valgus stress test / MCL",
-      "Valgus stress test / LCL",
-      "Pivot shift test / ACL"
+      "머리를 높인 반좌위",
+      "엎드린 자세에서 머리를 낮춘 트렌델렌버그",
+      "옆으로 누운 자세, 머리 중립",
+      "의자에 앉아 앞으로 숙인 자세",
+      "반좌위에서 약간 뒤로 젖힌 자세"
+    ],
+    answer: 2,
+    explanation:
+      "하엽 기저분절 배액은 엎드리거나 바로 누운 상태에서 머리를 낮춘 자세(트렌델렌버그)가 많이 사용된다.",
+    keywords: ["체위배액", "하엽", "트렌델렌버그"]
+  },
+  // 20
+  {
+    question: "호흡훈련에서 복식호흡(diaphragmatic breathing)을 적용할 때 가장 중요한 포인트는?",
+    options: [
+      "가슴 위쪽이 크게 움직이도록 한다.",
+      "날숨 시 배를 강하게 내민다.",
+      "들숨 시 배가 부풀고 날숨 시 배가 납작해지도록 유도한다.",
+      "호흡 속도를 최대한 빠르게 한다.",
+      "숨을 오래 참았다가 한 번에 내쉰다."
     ],
     answer: 3,
     explanation:
-      "무릎에 외반(Valgus) 스트레스를 주어 관절틈이 벌어지는 정도를 보는 Valgus stress test는 주로 안쪽곁인대(MCL)를 평가한다.",
-    keywords: ["Valgus stress", "MCL", "안쪽곁인대", "무릎 외반"]
+      "복식호흡은 횡격막 사용을 촉진하기 위해 들숨 시 복부 팽창, 날숨 시 복부 함몰을 유도한다.",
+    keywords: ["복식호흡", "호흡재활", "횡격막"]
   },
-
-  // 3. 발목·발(Ankle/Foot) 검사
+  // 21
   {
-    question: "Thompson(톰슨) 검사의 주된 목적은 무엇인가?",
+    question: "편마비 환자에서 마비측 하지의 체중부하 훈련을 위해 사용할 수 있는 적절한 전략은?",
     options: [
-      "발목 가쪽곁인대 손상 평가",
-      "발목 안쪽곁인대 손상 평가",
-      "아킬레스힘줄 파열 여부 평가",
-      "비골신경 마비 평가",
-      "종골 골절 여부 평가"
+      "마비측 하지 아래에 낮은 발판 사용",
+      "건측 하지 아래에 낮은 발판 사용",
+      "마비측 하지에 체중부하를 피하게 한다.",
+      "마비측 하지의 근육에 반복적인 얼음 마사지",
+      "마비측 하지에 심한 견인 스트레칭"
+    ],
+    answer: 2,
+    explanation:
+      "건측 아래에 발판을 두면 자연스럽게 마비측에 더 많은 체중이 실리게 된다.",
+    keywords: ["편마비", "체중부하", "보행훈련"]
+  },
+  // 22
+  {
+    question: "Bobath(NDT)에서 '핸들링(handling)'의 주요 목적은?",
+    options: [
+      "근육 길이를 강제로 조절",
+      "비정상 톤을 촉진",
+      "정상 자세조절과 움직임 패턴을 촉진",
+      "환자의 능동 움직임을 제한",
+      "통증 유발을 통한 피드백 제공"
     ],
     answer: 3,
     explanation:
-      "Thompson 검사는 엎드린 자세에서 종아리(비복근)를 압박했을 때 발의 저측굽힘이 일어나지 않으면 아킬레스힘줄 완전 파열을 의심한다.",
-    keywords: ["Thompson", "톰슨", "아킬레스힘줄", "완전 파열"]
+      "핸들링은 치료사가 적절한 접촉을 통해 정상 자극과 움직임 패턴을 촉진하는 것이다.",
+    keywords: ["Bobath", "핸들링", "NDT", "정상패턴"]
   },
+  // 23
   {
-    question:
-      "발목 Anterior drawer(앞 서랍) 검사는 주로 어떤 인대의 불안정성을 평가하는가?",
+    question: "Brunnstrom 단계에서 공동운동 패턴이 감소하고 더 분리된 움직임이 가능해지는 단계는?",
     options: [
-      "앞목말종아리인대(ATFL)",
-      "뒤목말종아리인대(PTFL)",
-      "종비인대(CFL)",
-      "삼각인대(Deltoid ligament)",
-      "종골건"
-    ],
-    answer: 1,
-    explanation:
-      "발목 앞 서랍 검사는 경골에 대해 거골이 앞쪽으로 과도하게 이동하는지 확인하여 ATFL(앞목말종아리인대)의 손상을 주로 평가한다.",
-    keywords: ["발목 앞 서랍", "Anterior drawer", "ATFL", "가쪽곁인대"]
-  },
-  {
-    question: "Talar tilt(거골 경사) 검사는 주로 무엇을 평가하는가?",
-    options: [
-      "아킬레스힘줄 파열",
-      "종비인대(CFL) 및 가쪽곁인대 복합 손상",
-      "삼각인대(Deltoid ligament)만의 손상",
-      "경비인대 손상",
-      "종골 골절"
-    ],
-    answer: 2,
-    explanation:
-      "Talar tilt 검사는 발목을 내번 또는 외번시키며 거골의 경사 정도를 보는 검사로, 가쪽곁인대 중 종비인대(CFL) 및 관련 구조의 불안정성을 평가한다.",
-    keywords: ["Talar tilt", "CFL", "가쪽곁인대", "발목 불안정성"]
-  },
-  {
-    question:
-      "Kleiger(외회전 스트레스) 검사는 주로 어떤 손상을 평가하기 위해 사용되는가?",
-    options: [
-      "아킬레스힘줄 파열",
-      "전거비인대(ATFL) 손상",
-      "경비인대(syndesmosis) 손상",
-      "종골건 파열",
-      "삼각인대 파열"
-    ],
-    answer: 3,
-    explanation:
-      "Kleiger 검사는 발을 외회전시키며 경골과 비골 사이의 벌어짐과 통증을 확인하여 경비인대(syndesmosis) 손상을 평가한다.",
-    keywords: ["Kleiger", "외회전 스트레스", "경비인대", "syndesmosis"]
-  },
-  {
-    question: "Windlass(윈드라스) 검사는 주로 어떤 질환 평가에 사용되는가?",
-    options: [
-      "아킬레스힘줄염",
-      "족저근막염(plantar fasciitis)",
-      "경비인대 손상",
-      "종골 피로골절",
-      "발목 삼각인대 손상"
-    ],
-    answer: 2,
-    explanation:
-      "Windlass 검사는 발가락, 특히 제1발가락을 신전시킬 때 발뒤꿈치 부위와 족저근막 부위 통증이 유발되면 족저근막염을 시사한다.",
-    keywords: ["Windlass", "족저근막염", "plantar fasciitis", "발바닥 통증"]
-  },
-
-  // 4. 어깨(Shoulder) 검사
-  {
-    question: "Neer(니어) 충돌 검사의 주된 목적은 무엇인가?",
-    options: [
-      "견봉쇄골 관절염 평가",
-      "회전근개 및 견봉하 공간 충돌 평가",
-      "상완이두근 단두 손상 평가",
-      "관절와순(SLAP) 병변 평가",
-      "어깨 앞방 불안정성 평가"
-    ],
-    answer: 2,
-    explanation:
-      "Neer 검사는 어깨를 수동으로 최대 굽힘시키며 견봉 아래에서 회전근개, 점액낭 등이 충돌되어 통증이 유발되는지 확인하는 검사이다.",
-    keywords: ["Neer", "어깨 충돌", "회전근개", "견봉하 공간"]
-  },
-  {
-    question:
-      "Hawkins-Kennedy(호킨스-케네디) 검사는 어떤 병변을 평가하기 위한 검사인가?",
-    options: [
-      "어깨 충돌증후군",
-      "SLAP 병변",
-      "견봉쇄골 관절염",
-      "어깨 앞방 불안정성",
-      "상완이두근 장두 파열"
-    ],
-    answer: 1,
-    explanation:
-      "Hawkins-Kennedy 검사는 어깨를 90° 굽힌 상태에서 팔꿈치를 굽히고 안쪽돌림을 시켜 견봉 아래에서 회전근개 구조의 충돌에 의한 통증을 확인하는 검사로, 어깨 충돌증후군을 평가한다.",
-    keywords: ["Hawkins-Kennedy", "어깨 충돌", "회전근개", "Impingement"]
-  },
-  {
-    question: "Empty can(Jobe) 검사는 주로 어떤 근육의 기능을 평가하는가?",
-    options: [
-      "극상근(supraspinatus)",
-      "극하근(infraspinatus)",
-      "소원근(teres minor)",
-      "견갑하근(subscapularis)",
-      "삼각근(deltoid)"
-    ],
-    answer: 1,
-    explanation:
-      "Empty can 검사는 어깨를 90° 벌림 후 30° 정도 수평모음하고 엄지를 아래로 향하게 한 상태에서 저항을 주어 테스트하며, 극상근의 기능과 통증 유무를 평가한다.",
-    keywords: ["Empty can", "Jobe", "극상근", "회전근개"]
-  },
-  {
-    question:
-      "Drop arm(팔 내림) 테스트에서 팔을 90° 벌림 후 천천히 내리도록 했을 때 팔을 조절하지 못하고 떨어뜨리는 양성 소견은 무엇을 시사하는가?",
-    options: [
-      "삼각근 파열",
-      "극상근 파열 또는 심한 기능저하",
-      "극하근 파열",
-      "견갑하근 파열",
-      "상완이두근 단두 파열"
-    ],
-    answer: 2,
-    explanation:
-      "Drop arm 테스트에서 팔을 통제하지 못하고 떨어뜨리는 양성 소견은 극상근 파열 또는 심한 회전근개 기능 저하를 시사한다.",
-    keywords: ["Drop arm", "극상근 파열", "회전근개", "양성 소견"]
-  },
-  {
-    question: "Speed(스피드) 검사는 주로 무엇을 평가하는가?",
-    options: [
-      "상완이두근 장두 건(biceps long head) 병변",
-      "극상근 파열",
-      "견봉쇄골 관절염",
-      "SLAP 병변만",
-      "어깨 앞방 불안정성"
-    ],
-    answer: 1,
-    explanation:
-      "Speed 검사는 어깨를 앞으로 들어올린 상태에서 아래로 누르는 저항에 대항해 팔을 유지할 때 이두근구(bicipital groove) 부위 통증이 있으면 상완이두근 장두 건 병변을 의심한다.",
-    keywords: ["Speed", "스피드", "상완이두근 장두", "bicipital groove"]
-  },
-  {
-    question: "Yergason(여르가슨) 검사는 어떤 구조의 병변을 평가하기 위한 검사인가?",
-    options: [
-      "상완이두근 장두 건과 이두근구 안정성",
-      "극상근건",
-      "극하근건",
-      "견봉쇄골 관절",
-      "견갑하근건"
-    ],
-    answer: 1,
-    explanation:
-      "Yergason 검사는 팔꿈치를 90° 굽힌 상태에서 회외(supination)와 어깨 가쪽돌림에 저항을 줄 때 이두근구 부위 통증이나 탄출 현상이 나타나면 상완이두근 장두 건 병변 및 이두근구 안정성 문제를 의심한다.",
-    keywords: ["Yergason", "상완이두근 장두", "이두근구", "어깨 검사"]
-  },
-  {
-    question: "Lift-off(리프트 오프) 테스트는 주로 어떤 근육의 기능을 평가하는가?",
-    options: [
-      "극상근",
-      "극하근",
-      "견갑하근",
-      "소원근",
-      "삼각근"
-    ],
-    answer: 3,
-    explanation:
-      "Lift-off 테스트는 손등을 허리 뒤에 대고 몸에서 떼어내도록 하면, 수행이 어렵거나 통증이 있을 때 견갑하근(subscapularis) 기능 이상을 시사한다.",
-    keywords: ["Lift-off", "견갑하근", "subscapularis", "내회전근"]
-  },
-  {
-    question: "Sulcus sign(견봉하 함요 징후)는 어떤 이상을 평가하는 검사인가?",
-    options: [
-      "어깨 충돌증후군",
-      "관절와순(SLAP) 병변",
-      "어깨 아래방(하방) 불안정성",
-      "견봉쇄골 관절염",
-      "상완이두근 장두 파열"
-    ],
-    answer: 3,
-    explanation:
-      "팔을 아래로 당겼을 때 견봉과 상완골두 사이에 함몰이 생기면 Sulcus sign 양성으로, 어깨 하방 불안정성을 시사한다.",
-    keywords: ["Sulcus sign", "하방 불안정성", "어깨 느슨함", "instability"]
-  },
-  {
-    question:
-      "Apprehension(불안) 테스트에서 어깨를 외전·가쪽돌림 시켰을 때 환자가 탈구될 것 같은 강한 불안감을 호소한다. 이 소견이 의미하는 것은?",
-    options: [
-      "어깨 충돌증후군",
-      "어깨 앞방 불안정성",
-      "견봉쇄골 관절염",
-      "SLAP 병변",
-      "근막통증증후군"
-    ],
-    answer: 2,
-    explanation:
-      "Apprehension 테스트에서 어깨 외전·가쪽돌림 시 불안감과 탈구 느낌을 호소하면 어깨 앞방 불안정성을 시사한다.",
-    keywords: ["Apprehension", "어깨 앞방 불안정성", "탈구 불안", "불안 검사"]
-  },
-  {
-    question:
-      "Apprehension 검사에서 환자가 불안감을 호소하는 자세에서, 검사자가 상완골두를 뒤쪽으로 밀어주었더니 증상이 감소하였다. 이때 시행하는 검사는 무엇이며, 어떤 소견을 의미하는가?",
-    options: [
-      "Relocation test / 앞방 불안정성 확인",
-      "Relocation test / 하방 불안정성 확인",
-      "Speed test / 상완이두근 장두 병변 확인",
-      "Neer test / 충돌증후군 확인",
-      "O'Brien test / SLAP 병변 확인"
-    ],
-    answer: 1,
-    explanation:
-      "Apprehension 자세에서 상완골두를 뒤쪽으로 밀어주어 증상이 줄어드는 Relocation test 양성은 어깨 앞방 불안정성을 더욱 뚜렷하게 시사한다.",
-    keywords: ["Relocation", "어깨 앞방 불안정성", "Apprehension", "재위치 검사"]
-  },
-{
-    question: "Cozen(코젠) 검사는 주로 어떤 질환을 평가하기 위한 검사인가?",
-    options: [
-      "내측 상과염(golfer’s elbow)",
-      "가쪽 상과염(tennis elbow)",
-      "이두근 장두 건염",
-      "삼두근건 파열",
-      "손목터널증후군"
-    ],
-    answer: 2,
-    explanation:
-      "Cozen 검사는 주먹을 쥐고 손목 폄을 저항에 대항해 시행할 때 가쪽 상과 부위의 통증이 유발되면 가쪽 상과염(테니스엘보)을 시사한다.",
-    keywords: ["Cozen", "코젠", "가쪽 상과염", "테니스엘보"]
-  },
-  {
-    question: "Mill(밀) 테스트의 양성 소견은 무엇을 시사하는가?",
-    options: [
-      "내측 상과염",
-      "가쪽 상과염",
-      "요골신경 포착",
-      "삼두근건 병변",
-      "회외근 파열"
-    ],
-    answer: 2,
-    explanation:
-      "Mill 테스트는 팔꿈치를 폄하고 손목과 손가락을 굽힘시켜 신전근군을 신장시킬 때 가쪽 상과 통증이 나타나면 가쪽 상과염을 의미한다.",
-    keywords: ["Mill", "밀", "가쪽 상과염", "신전근 신장"]
-  },
-  {
-    question: "Reversed Cozen(역코젠) 검사는 주로 무엇을 평가하기 위한 검사인가?",
-    options: [
-      "가쪽 상과염",
-      "내측 상과염",
-      "이두근근막 손상",
-      "손목뼈 불안정성",
-      "요골신경병증"
-    ],
-    answer: 2,
-    explanation:
-      "역코젠 검사는 손목 굽힘을 저항에 대항해 시행하여 내측 상과 부위 통증이 유발되면 내측 상과염(golfer’s elbow)을 시사한다.",
-    keywords: ["Reversed Cozen", "역코젠", "내측 상과염", "골프엘보"]
-  },
-  {
-    question: "Phalen(팔렌) 검사는 어떤 신경의 병변을 평가하기 위한 검사인가?",
-    options: [
-      "정중신경(median nerve)",
-      "척골신경(ulnar nerve)",
-      "요골신경(radial nerve)",
-      "근피신경(musculocutaneous nerve)",
-      "장골신경(ilioinguinal nerve)"
-    ],
-    answer: 1,
-    explanation:
-      "Phalen 검사는 손목을 굽힌 자세를 유지했을 때 정중신경 분포부의 저림이 나타나면 손목터널증후군을 시사한다.",
-    keywords: ["Phalen", "팔렌", "정중신경", "손목터널증후군"]
-  },
-  {
-    question: "Tinel(티넬) 징후가 양성일 때 시사하는 것은?",
-    options: [
-      "근육 파열",
-      "혈류 감소",
-      "해당 신경의 자극 또는 재생 과정",
-      "관절염 악화",
-      "힘줄 섬유화"
-    ],
-    answer: 3,
-    explanation:
-      "Tinel 징후는 신경이 지나가는 부위를 두드렸을 때 방사통 또는 저림이 나타나면 신경 자극 또는 재생을 의미한다.",
-    keywords: ["Tinel", "티넬", "신경 자극", "신경 재생"]
-  },
-  {
-    question: "Finkelstein(핀켈스타인) 검사는 어떤 질환을 평가하기 위한 검사인가?",
-    options: [
-      "손목터널증후군",
-      "데퀘르벵(De Quervain) 건초염",
-      "가쪽 상과염",
-      "삼각섬유연골 복합체(TFCC) 손상",
-      "주상골 골절"
-    ],
-    answer: 2,
-    explanation:
-      "Finkelstein 검사는 엄지를 감싸 쥐고 손목을 자쪽으로 편위시키면 통증이 유발되며, 이는 De Quervain 건초염을 의미한다.",
-    keywords: ["Finkelstein", "핀켈스타인", "De Quervain", "건초염"]
-  },
-  {
-    question: "Allen(알렌) 검사의 목적은 무엇인가?",
-    options: [
-      "정중신경 손상 평가",
-      "척골신경 기능 평가",
-      "손목 혈류(요골·척골 동맥) 순환 평가",
-      "손목 인대 불안정성 평가",
-      "수근관 내부 압력 평가"
-    ],
-    answer: 3,
-    explanation:
-      "Allen 검사는 요골동맥과 척골동맥의 혈류 공급 여부를 평가하는 검사이다.",
-    keywords: ["Allen", "알렌", "요골동맥", "척골동맥", "혈류 검사"]
-  },
-  {
-    question: "Froment(프로망) 징후 양성은 어떤 신경 병변을 시사하는가?",
-    options: [
-      "정중신경",
-      "척골신경",
-      "요골신경",
-      "근피신경",
-      "음부신경"
-    ],
-    answer: 2,
-    explanation:
-      "Froment 징후는 종이를 집을 때 엄지손가락이 굽혀지며 대항할 수 없으면 척골신경 지배 근육(특히 내전근) 약화를 의미한다.",
-    keywords: ["Froment", "척골신경", "엄지내전근", "신경손상"]
-  },
-  {
-    question:
-      "손목의 Watson(와트슨) 테스트는 어떤 구조의 불안정성을 평가하기 위한 검사인가?",
-    options: [
-      "주상골-월상골 불안정성",
-      "원위 요척관절 불안정성",
-      "삼각섬유연골(TFCC) 손상",
-      "중수지(MCP) 관절 탈구",
-      "요골신경 포착"
-    ],
-    answer: 1,
-    explanation:
-      "Watson 테스트는 주상골을 고정한 채 손목을 굴곡·요측·척측 방향으로 움직여 주상골-월상골 사이의 불안정성을 평가한다.",
-    keywords: ["Watson", "주상골-월상골", "손목 불안정성", "TFCC 아님"]
-  },
-
-  // 6. 척추·신경학(Spine/Neurological) 검사
-  {
-    question: "Spurling(스펄링) 검사는 어떤 병변을 평가하는가?",
-    options: [
-      "요추 추간판 병변",
-      "경추 신경근 압박",
-      "경추 후관절염",
-      "흉곽출구증후군",
-      "회전근개 병변"
-    ],
-    answer: 2,
-    explanation:
-      "Spurling 검사는 경추를 신전·가쪽 굽힘 한 후 축압을 가해 방사통이 재현되면 경추 신경근 압박을 시사한다.",
-    keywords: ["Spurling", "경추 신경근", "Radiculopathy", "압박 검사"]
-  },
-  {
-    question:
-      "Cervical distraction(경추 견인) 테스트에서 통증이 감소하면 무엇을 의미하는가?",
-    options: [
-      "근육 파열",
-      "경추 신경근 압박 가능성",
-      "경추 불안정성",
-      "추간판 파열",
-      "근막통증"
-    ],
-    answer: 2,
-    explanation:
-      "경추 견인 시 신경근 압박이 감소하면 통증이 완화되므로 경추 신경근 병변 가능성을 시사한다.",
-    keywords: ["Distraction test", "경추 견인", "Radiculopathy", "통증 감소"]
-  },
-  {
-    question: "Jackson compression 테스트는 Spurling 검사와 유사하게 무엇을 평가하는가?",
-    options: [
-      "경추 신경근 압박",
-      "흉곽출구증후군",
-      "견갑골 운동 장애",
-      "경추 염좌",
-      "근막통증증후군"
-    ],
-    answer: 1,
-    explanation:
-      "Jackson compression도 경추를 가쪽 굽힘한 상태에서 축압을 가하여 신경근 압박에 의한 방사통을 확인한다.",
-    keywords: ["Jackson", "경추 신경근", "radiculopathy", "압박 검사"]
-  },
-  {
-    question:
-      "Shoulder abduction relief(어깨 벌림 완화) 테스트에서 손을 머리 위로 올렸을 때 방사통이 감소한다면 무엇을 시사하는가?",
-    options: [
-      "상완신경총 손상",
-      "경추 신경근 압박",
-      "회전근개 파열",
-      "흉곽출구증후군",
-      "견봉쇄골 관절염"
-    ],
-    answer: 2,
-    explanation:
-      "어깨 벌림 자세에서 팔을 들어 올릴 때 통증이 줄어들면 경추 신경근 압박이 완화되었음을 의미한다.",
-    keywords: ["Shoulder abduction relief", "경추", "radiculopathy", "완화 검사"]
-  },
-  {
-    question: "Straight Leg Raise(SLR) 검사는 주로 무엇을 평가하는가?",
-    options: [
-      "고관절 충돌증후군",
-      "좌골신경 긴장 및 요추 신경근 병변",
-      "대퇴신경 병변",
-      "천장관절염",
-      "햄스트링 근파열"
-    ],
-    answer: 2,
-    explanation:
-      "SLR은 무릎을 편 상태에서 다리를 들어 올렸을 때 좌골신경 방사통이 나타나면 요추 신경근 병변(특히 추간판 탈출)을 의미한다.",
-    keywords: ["SLR", "좌골신경", "신경근 병변", "추간판"]
-  },
-  {
-    question: "Crossed SLR 양성 소견은 무엇을 의미하는가?",
-    options: [
-      "고관절 병변",
-      "시상면 불균형",
-      "중추신경계 병변",
-      "반대측 신경근 압박(중추성 추간판 탈출)",
-      "대퇴사두근 약화"
+      "Stage 1",
+      "Stage 2",
+      "Stage 3",
+      "Stage 4",
+      "Stage 6"
     ],
     answer: 4,
     explanation:
-      "Crossed SLR은 검사하지 않는 쪽 다리를 올릴 때 반대쪽에 통증이 재현되며, 중앙부 추간판 탈출(central disc herniation)을 의미한다.",
-    keywords: ["Crossed SLR", "central disc", "중추성 탈출", "신경근"]
+      "Stage 4에서부터 공동운동 패턴에서 벗어난 분리 움직임이 점차 가능해진다.",
+    keywords: ["Brunnstrom", "Stage4", "분리운동"]
   },
+  // 24
   {
-    question: "Slump 테스트는 어떤 구조의 민감도를 평가하는 검사인가?",
+    question: "CP(뇌성마비) 아동에서 경직형 양하지마비가 있을 때 보행을 위한 가장 기본적인 중재는?",
     options: [
-      "경추 신경근",
-      "어깨 신경총",
-      "요추 신경계 및 좌골신경 신장 민감도",
-      "대퇴신경",
-      "SI joint"
+      "무릎 완전 굽힘 유지",
+      "발끝보행 패턴 유지",
+      "발뒤꿈치 닿기와 무릎 굽힘-폄 패턴 촉진",
+      "상지 근력만 집중 강화",
+      "감각 자극 최소화"
     ],
     answer: 3,
     explanation:
-      "Slump는 앉은 자세에서 목 굽힘·몸통 굽힘·무릎 펴기·발등굽힘을 통해 신경계의 신장 민감도를 평가한다.",
-    keywords: ["Slump", "좌골신경", "신경민감도", "요추 신경근"]
+      "경직형 양하지마비 아동에서는 발뒤꿈치 닿기와 정상 보행 패턴 요소를 촉진하는 것이 중요하다.",
+    keywords: ["CP", "경직형", "보행훈련"]
   },
+  // 25
   {
-    question:
-      "Femoral nerve stretch 테스트 양성은 무엇을 시사하는가?",
+    question: "평형반응(equilibrium reaction)이 발달하는 주된 목적은?",
     options: [
-      "L5–S1 신경근 병변",
-      "L2–L4 신경근 병변",
-      "좌골신경 병변",
-      "SI joint 병변",
-      "경추 신경근 병변"
-    ],
-    answer: 2,
-    explanation:
-      "엎드린 자세에서 무릎을 굽힐 때 앞쪽 허벅지 통증이 유발되면 대퇴신경(L2–L4) 병변을 의미한다.",
-    keywords: ["Femoral nerve stretch", "대퇴신경", "L2~L4", "신경근"]
-  },
-  {
-    question: "Prone instability 테스트는 어떤 구조의 불안정성을 평가하는가?",
-    options: [
-      "고관절",
-      "SI joint",
-      "요추 분절 불안정성",
-      "경추 후관절",
-      "흉추 신경근"
+      "원시반사를 유지하기 위해",
+      "상지 보호반응을 억제하기 위해",
+      "중심 이동 시 자세를 다시 정렬하여 균형 유지",
+      "근긴장도 감소",
+      "감각 입력 차단"
     ],
     answer: 3,
     explanation:
-      "몸통을 침대 끝에 두고 다리를 들었을 때 통증이 감소하면 요추 분절 불안정성이 있음을 시사한다.",
-    keywords: ["Prone instability", "요추 불안정성", "segmental instability"]
+      "평형반응은 무게 중심 이동 시 낙상을 방지하고 자세균형을 유지하는 데 중요한 반응이다.",
+    keywords: ["평형반응", "자세조절", "소아발달"]
   },
+  // 26
   {
-    question:
-      "Kemp(켐프) 테스트 양성 소견은 무엇을 시사하는가?",
+    question: "절단 후 조기 회복기에서 무릎 굽힘 구축을 예방하기 위해 transtibial(하퇴) 절단 환자에게 지도해야 할 내용은?",
     options: [
-      "SI joint 병변",
-      "요추 후관절(facet joint) 병변 또는 신경근 압박",
-      "대퇴신경 병변",
-      "고관절 관절염",
-      "흉곽출구증후군"
-    ],
-    answer: 2,
-    explanation:
-      "Kemp는 요추 신전·가쪽 굽힘·회전 시 통증이 유발되면 후관절 병변 또는 신경근 압박을 의미한다.",
-    keywords: ["Kemp", "facet joint", "radiculopathy", "요추"]
-  },
-  {
-    question: "Stork(스토크) 테스트는 어떤 질환 검사에 사용되는가?",
-    options: [
-      "척추분리증(spondylolysis)",
-      "척추전방전위증(spondylolisthesis)",
-      "SI joint 병변",
-      "경추 신경근병증",
-      "대퇴골두 무혈성 괴사"
-    ],
-    answer: 1,
-    explanation:
-      "한 다리로 서서 몸통을 뒤로 젖힐 때 요통이 유발되면 척추분리증을 시사한다.",
-    keywords: ["Stork", "spondylolysis", "척추분리증", "요통"]
-  },
-  {
-    question: "Valsalva(발살바) 테스트는 주로 어떤 병변을 평가하는가?",
-    options: [
-      "고관절 충돌증후군",
-      "경추 신경근 압박",
-      "복압 상승에 의해 추간판 병변 확인",
-      "SLAP 병변",
-      "대퇴신경 손상"
+      "침상에서 무릎 아래에 베개 받치기",
+      "휠체어에서 무릎 굽힘 유지",
+      "엎드린 자세(prone position)를 주기적으로 취하기",
+      "침상에서 항상 앉은 자세 유지",
+      "무릎 굽힘 상태에서만 보조기 착용"
     ],
     answer: 3,
     explanation:
-      "Valsalva 시 복압 증가로 통증이 나타나면 추간판 병변이 있음을 시사한다.",
-    keywords: ["Valsalva", "추간판", "복압", "radicular pain"]
+      "엎드린 자세는 고관절 및 무릎 굽힘 구축을 예방하는 데 도움이 된다.",
+    keywords: ["절단", "하퇴", "구축예방", "엎드린자세"]
   },
+  // 27
   {
-    question: "Babinski(바빈스키) 징후 양성은 무엇을 의미하는가?",
+    question: "보행보조도구인 워커(walker)를 사용할 때 가장 일반적인 보행 패턴은?",
     options: [
-      "말초신경병증",
-      "근긴장저하",
-      "상위운동신경원(UMN) 병변",
-      "대퇴신경 병변",
-      "근막통증증후군"
+      "워커 → 양쪽 다리 동시에",
+      "건측 다리 → 워커 → 마비측 다리",
+      "워커 → 마비측 다리 → 건측 다리",
+      "마비측 다리 → 워커 → 건측 다리",
+      "건측 다리 → 마비측 다리 → 워커"
     ],
     answer: 3,
     explanation:
-      "Babinski 양성은 엄지발가락 신전과 나머지 발가락 벌어짐이 나타나는 것으로, UMN 병변을 의미한다.",
-    keywords: ["Babinski", "UMN", "상위운동신경", "신경 검사"]
+      "전형적인 패턴은 워커를 먼저 앞으로 놓고 마비측 → 건측 순으로 진행한다.",
+    keywords: ["워커", "보행도구", "보행패턴"]
   },
+  // 28
   {
-    question: "Hoffmann(호프만) 징후 양성은 어떤 병변을 시사하는가?",
+    question: "보행 분석에서 stance phase(디딤기) 동안 가장 먼저 일어나는 사건은?",
     options: [
-      "하위운동신경원 병변",
-      "상위운동신경원 병변",
-      "말초신경 손상",
-      "어깨 신경총 병변",
-      "척골신경 포착"
+      "발끝 이지(toe off)",
+      "발뒤꿈치 닿기(heel strike 또는 initial contact)",
+      "발 전체 닿기(foot flat)",
+      "중간디딤기(mid stance)",
+      "말기디딤기(terminal stance)"
     ],
     answer: 2,
     explanation:
-      "Hoffmann 양성은 손가락 튕김 자극 시 엄지·검지가 굽혀지는 반사로 UMN 병변을 의미한다.",
-    keywords: ["Hoffmann", "UMN", "상위운동신경", "반사 검사"]
+      "정상 보행 주기에서 디딤기의 시작은 발뒤꿈치 닿기(initial contact)이다.",
+    keywords: ["보행", "stance phase", "초기접촉"]
   },
+  // 29
   {
-    question: "Schober(쇼버) 테스트는 무엇을 평가하는가?",
+    question: "보행 시 조기 스윙기(initial swing)에서 주로 필요한 근육 기능은?",
     options: [
-      "요추 가동범위(특히 굴곡 범위)",
-      "고관절 신전 근력",
-      "SI joint 안정성",
-      "경추 신전 ROM",
-      "대퇴근 단축"
+      "엉덩관절 폄",
+      "무릎 폄",
+      "발등굽힘과 무릎 굽힘",
+      "발바닥굽힘",
+      "엉덩관절 벌림"
     ],
-    answer: 1,
+    answer: 3,
     explanation:
-      "Schober 테스트는 요추 전屈 ROM을 평가하는 검사로, 강직성 척추염에서 감소된다.",
-    keywords: ["Schober", "요추 굴곡", "ROM", "강직성 척추염"]
+      "초기 스윙기에는 발을 지면에서 들어올리기 위해 무릎 굽힘과 발등굽힘이 중요하다.",
+    keywords: ["보행", "initial swing", "발등굽힘"]
   },
-
-  // 50번 마지막
+  // 30
   {
-    question: "Adam’s forward bend(앞굽힘 검사)는 주로 어떤 문제를 확인하기 위한 검사인가?",
+    question: "심폐 지구력 향상을 위한 유산소 운동 시, ACSM 권고에 따른 일반적인 빈도는?",
     options: [
-      "요추 신경근병증",
-      "척추측만증(scoliosis)",
-      "척추분리증",
-      "후관절염",
-      "좌골신경 포착"
+      "주 1일",
+      "주 2일",
+      "주 3~5일",
+      "주 6일",
+      "매일 2회"
+    ],
+    answer: 3,
+    explanation:
+      "일반적으로 중등도 유산소운동은 주 3~5일 시행을 권고한다.",
+    keywords: ["유산소운동", "빈도", "ACSM"]
+  },
+  // 31
+  {
+    question: "한랭치료 후 즉시 관찰되는 생리적 반응으로 옳은 것은?",
+    options: [
+      "혈관 확장",
+      "대사율 증가",
+      "신경전도 속도 감소",
+      "근 긴장 증가",
+      "피부온 상승"
+    ],
+    answer: 3,
+    explanation:
+      "한랭은 신경전도 속도 감소, 대사율 감소, 혈관수축 등을 유발한다.",
+    keywords: ["한랭치료", "신경전도", "생리효과"]
+  },
+  // 32
+  {
+    question: "심박조율기(pacemaker)를 가진 환자에게 금기일 가능성이 높은 물리치료 중재는?",
+    options: [
+      "복식호흡",
+      "저강도 등척성 운동",
+      "간섭전류(IFC) 전기치료",
+      "관절가동범위운동",
+      "냉습포 적용"
+    ],
+    answer: 3,
+    explanation:
+      "간섭전류 등 전기치료는 심박조율기 기능에 영향을 줄 수 있어 주의 또는 금기이다.",
+    keywords: ["심박조율기", "전기치료", "금기"]
+  },
+  // 33
+  {
+    question: "관절가동술에서 distraction(당김) 기법의 기본 목적은?",
+    options: [
+      "관절면 압박 증가",
+      "관절면 분리를 통한 관절 내 압력 감소 및 통증 감소",
+      "근육 길이 단축",
+      "인대 긴장 증가",
+      "연부조직 마찰"
     ],
     answer: 2,
     explanation:
-      "Adam’s bend test는 몸을 앞으로 굽혔을 때 늑골 융기(rib hump)가 보이면 척추측만증 구조적 변형을 시사한다.",
-    keywords: ["Adam’s bend", "척추측만증", "scoliosis", "rib hump"]
+      "당김은 관절면을 분리해 통증 감소와 관절가동범위 향상을 돕는다.",
+    keywords: ["관절가동술", "distraction", "통증감소"]
+  },
+  // 34
+  {
+    question: "Mulligan의 MWM(Mobilization With Movement)의 핵심 개념은?",
+    options: [
+      "치료사 수동 가동술만 수행",
+      "통증이 있을 때는 움직임 금지",
+      "통증 없는 범위에서 관절가동술과 능동운동을 동시에 시행",
+      "고속 스러스트 기법 사용",
+      "정복을 위한 강한 견인"
+    ],
+    answer: 3,
+    explanation:
+      "MWM은 치료사의 관절가동과 환자의 능동운동을 동시에 수행하는 접근법이다.",
+    keywords: ["Mulligan", "MWM", "관절가동술"]
+  },
+  // 35
+  {
+    question: "등속성 장비를 이용한 근력 평가 시 장점으로 옳은 것은?",
+    options: [
+      "속도와 저항을 동시에 자유롭게 바꿀 수 있다.",
+      "전체 관절 범위에서 최대 토크를 측정할 수 있다.",
+      "피로도 평가가 불가능하다.",
+      "근 지구력을 평가할 수 없다.",
+      "관절각도별 근력 차이를 알 수 없다."
+    ],
+    answer: 2,
+    explanation:
+      "등속성 검사로 각 관절각도에서의 최대 토크, 근력·지구력 평가가 가능하다.",
+    keywords: ["등속성평가", "토크", "근력검사"]
+  },
+  // 36
+  {
+    question: "운동 전 준비운동(warm-up)의 주 목적은?",
+    options: [
+      "심박수 감소",
+      "근육 온도 및 탄성 증가",
+      "혈압 급격한 감소",
+      "최대 피로 유도",
+      "부교감신경 활성 억제"
+    ],
+    answer: 2,
+    explanation:
+      "준비운동은 근육 온도 상승, 탄성 증가, 손상 예방, 심폐계 준비를 위해 필요하다.",
+    keywords: ["준비운동", "warm-up", "근육온도"]
+  },
+  // 37
+  {
+    question: "운동 후 정리운동(cool-down)을 충분히 하지 않았을 때 발생할 수 있는 문제는?",
+    options: [
+      "심박수 점진적 감소",
+      "빈맥 및 현기증",
+      "근육 온도 정상 유지",
+      "젖산 제거 촉진",
+      "혈압 안정화"
+    ],
+    answer: 2,
+    explanation:
+      "갑작스럽게 운동을 중단하면 정맥환류 감소로 빈맥, 현기증, 실신 위험이 증가할 수 있다.",
+    keywords: ["정리운동", "cool-down", "실신예방"]
+  },
+  // 38
+  {
+    question: "심폐지구력 훈련 시 interval training(간헐적 훈련)의 장점은?",
+    options: [
+      "항상 연속 운동보다 덜 안전하다.",
+      "초기 환자에게 부적절하다.",
+      "고강도 자극과 회복기간을 번갈아 적용해 더 높은 강도의 운동을 가능하게 한다.",
+      "항상 저강도의 지속 운동보다 효과가 떨어진다.",
+      "심근 산소 소비를 증가시키지 않는다."
+    ],
+    answer: 3,
+    explanation:
+      "간헐적 훈련은 고강도 운동과 휴식을 번갈아 적용해 평균적인 운동 강도를 높일 수 있다.",
+    keywords: ["interval training", "심폐지구력", "운동처방"]
+  },
+  // 39
+  {
+    question: "지속적인 침상안정으로 인한 가장 흔한 합병증은?",
+    options: [
+      "골밀도 증가",
+      "심박수 감소",
+      "근위축 및 관절 구축",
+      "폐 용적 증가",
+      "정맥환류 증가"
+    ],
+    answer: 3,
+    explanation:
+      "침상안정은 근위축, 관절 구축, 심폐 기능 저하, 욕창, 혈전증 등 다양한 합병증을 초래한다.",
+    keywords: ["침상안정", "합병증", "근위축"]
+  },
+  // 40
+  {
+    question: "재활 목표 설정 시 SMART 원칙 중 'M'에 해당하는 의미는?",
+    options: [
+      "Specific(구체적)",
+      "Measurable(측정 가능)",
+      "Achievable(달성 가능)",
+      "Relevant(관련성)",
+      "Time-bound(시간 설정)"
+    ],
+    answer: 2,
+    explanation:
+      "SMART 목표 설정에서 M은 측정 가능(Measurable)을 의미한다.",
+    keywords: ["재활목표", "SMART", "목표설정"]
   }
 ];
 

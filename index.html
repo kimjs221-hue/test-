@@ -1,1407 +1,3708 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <title>2교시 게임 모드 퀴즈 템플릿</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>한능검 81회 완전판 선택지 암기장 & 오답노트</title>
   <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-sub: #334155;
+      --bg-input: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-sub: #e2e8f0;
+      --bg-input: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #e0e7ff;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --red: #e11d48;
+      --red-soft: #ffe4e6;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
+
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #222b45, #050814);
-      color: #f7f9fc;
-      min-height: 100vh;
-      display: flex;
-      align-items: stretch;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 90px;
+      overflow-x: hidden;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      padding: 16px;
+      gap: 5px;
+      white-space: nowrap;
     }
-    .app {
-      width: 100%;
-      max-width: 1100px;
-      background: rgba(8, 10, 26, 0.96);
-      border-radius: 18px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    /* 1. Top Dashboard (Scrolls away naturally) */
+    .top-dashboard {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0 10px;
+    }
+
+    .brand-row {
       display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    header {
-      padding: 14px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      border: 1px solid var(--amber);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .top-utils {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    /* Main Mode 3 Tabs (전체 / 오답노트 / 별표) */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .main-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 6px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .main-tab-btn.active-all {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .main-tab-btn.active-wrong {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .main-tab-btn.active-star {
+      background: var(--amber);
+      color: #fff;
+    }
+
+    .badge-pill {
+      padding: 1px 6px;
+      border-radius: 99px;
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.25);
+      color: inherit;
+    }
+
+    /* 4 Study Methods */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .method-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .method-btn {
+      padding: 8px 6px;
+      font-size: 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text-muted);
+    }
+
+    .method-btn.active {
+      background: var(--primary-soft);
+      color: var(--text);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    /* Progress Bar Box */
+    .stats-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .stats-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 700;
+    }
+
+    .stat-o { color: var(--green); }
+    .stat-x { color: var(--red); }
+    .stat-s { color: var(--amber); }
+    .stat-u { color: var(--text-muted); }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-sub);
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .progress-fill-o {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill-x {
+      height: 100%;
+      background: var(--red);
+      transition: width 0.25s ease;
+    }
+
+    /* 2. Smart Sticky Filter Bar (Auto-Hides on Downward Scroll) */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      box-shadow: var(--shadow);
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    }
+
+    .sticky-header.header-hidden {
+      transform: translateY(-115%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .era-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .era-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .era-btn {
+      padding: 6px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .era-btn.active {
+      background: var(--amber);
+      color: #0f172a;
+      border-color: var(--amber);
+      font-weight: 900;
+    }
+
+    .era-btn.active-wrong {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      font-weight: 900;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .btn-amber.on {
+      background: var(--amber);
+      color: #0f172a;
+    }
+
+    .btn-red-soft {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .filter-pill {
+      padding: 5px 9px;
+      font-size: 11px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text-muted);
+    }
+
+    .filter-pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Mode Info Banners & Search */
+    .mode-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: linear-gradient(90deg, #141e30, #243b55);
     }
-    header .title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+
+    .banner-wrong {
+      background: var(--red-soft);
+      border: 1px solid var(--red);
+      color: var(--text);
     }
-    header h1 {
-      font-size: 18px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+
+    .banner-star {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+      color: var(--text);
     }
-    header h1 span.badge {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffdd57;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+
+    .search-wrap {
+      position: relative;
+      margin: 12px 0;
     }
-    header p {
-      font-size: 11px;
-      color: #cbd5f5;
-      opacity: 0.9;
-    }
-    .mode-toggle {
-      display: inline-flex;
-      padding: 2px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.35);
-    }
-    .mode-toggle button {
-      border: none;
-      background: transparent;
-      color: #cbd5ff;
-      font-size: 11px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      min-width: 70px;
-      transition: 0.18s ease;
-    }
-    .mode-toggle button.active {
-      background: #ff4f6a;
-      color: #fff;
-      box-shadow: 0 0 12px rgba(255, 79, 106, 0.6);
-    }
-    .layout {
-      display: flex;
-      flex: 1;
-      min-height: 0;
-    }
-    .left-pane {
-      flex: 2.2;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      border-right: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .right-pane {
-      flex: 1.2;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      background: radial-gradient(circle at top left, #111827, #020617);
-    }
-    .panel {
-      background: radial-gradient(circle at top left, #10152d, #050817);
-      border-radius: 14px;
-      padding: 12px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-    }
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .panel-header h2 {
+
+    .search-input {
+      width: 100%;
+      padding: 11px 36px 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
       font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .chip {
-      font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #9ca3ff;
-    }
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-    select,
-    button,
-    input[type="text"] {
-      font-family: inherit;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 255, 0.7);
-      background: rgba(15, 23, 42, 0.9);
-      color: #e5e7eb;
-      font-size: 12px;
-      padding: 6px 10px;
       outline: none;
     }
-    select {
-      padding-right: 26px;
-      appearance: none;
-      background-image: linear-gradient(45deg, transparent 50%, #9ca3ff 50%),
-        linear-gradient(135deg, #9ca3ff 50%, transparent 50%);
-      background-position: calc(100% - 12px) 9px, calc(100% - 7px) 9px;
-      background-size: 5px 5px, 5px 5px;
-      background-repeat: no-repeat;
+
+    .search-input:focus {
+      border-color: var(--primary);
     }
-    button {
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
-    button.primary {
-      background: linear-gradient(135deg, #ff4f6a, #ff914d);
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
       border: none;
-      color: #fff;
-      font-weight: 600;
-      box-shadow: 0 6px 16px rgba(248, 113, 113, 0.6);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      padding: 4px;
     }
-    button.primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 9px 22px rgba(248, 113, 113, 0.8);
+
+    /* Section & Question Cards */
+    .era-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
     }
-    button.secondary {
-      border-color: rgba(148, 163, 255, 0.8);
-      background: rgba(15, 23, 42, 0.9);
-      color: #e5e7eb;
-    }
-    button.secondary:hover {
-      background: rgba(30, 64, 175, 0.7);
-    }
-    button:disabled {
-      opacity: 0.55;
-      cursor: default;
-      box-shadow: none;
-      transform: none;
-    }
-    #questionMeta {
-      font-size: 11px;
-      color: #9ca3ff;
+
+    .era-header {
+      background: var(--bg-sub);
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 4px;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
     }
-    #questionText {
-      font-size: 15px;
-      line-height: 1.5;
-      margin-bottom: 10px;
+
+    .era-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--amber);
     }
-    ul.options {
-      list-style: none;
+
+    .q-card {
+      padding: 12px 14px;
+      border-bottom: 1px dashed var(--border);
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 10px;
     }
-    .option-item {
-      border-radius: 10px;
-      padding: 7px 9px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 255, 0.5);
+
+    .q-card:last-child {
+      border-bottom: none;
+    }
+
+    .q-card.graded-o {
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .q-card.graded-x {
+      background: rgba(244, 63, 94, 0.09);
+    }
+
+    @media (min-width: 680px) {
+      .q-card.row-layout {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .q-left {
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      font-size: 13px;
-      cursor: pointer;
-      transition: 0.15s ease;
+      flex: 1;
+      min-width: 0;
     }
-    .option-item.correct {
-      border-color: #4ade80;
-      background: rgba(34, 197, 94, 0.12);
-      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
-    }
-    .option-item.wrong {
-      border-color: #fb7185;
-      background: rgba(248, 113, 113, 0.12);
-      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.4);
-    }
-    .option-label {
+
+    .star-btn {
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      padding: 2px 4px;
+      color: var(--text-muted);
       flex-shrink: 0;
+    }
+
+    .star-btn.starred {
+      color: var(--amber);
+    }
+
+    .q-text-wrap {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .q-num {
+      color: var(--primary);
+      font-weight: 800;
+      margin-right: 4px;
+    }
+
+    .q-text {
+      font-size: 14px;
       font-weight: 600;
-      color: #c7d2fe;
-      min-width: 16px;
+      word-break: keep-all;
     }
-    .option-text {
-      flex: 1;
+
+    .status-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-right: 5px;
+      vertical-align: middle;
     }
-    .option-item input {
-      margin-top: 3px;
-      accent-color: #ff4f6a;
+
+    .tag-o {
+      background: var(--green-soft);
+      color: var(--green);
     }
-    .answer-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 8px;
+
+    .tag-x {
+      background: var(--red-soft);
+      color: var(--red);
     }
-    #recallInput {
-      flex: 1;
-    }
-    #feedback {
-      font-size: 12px;
-      min-height: 18px;
-    }
-    #feedback.correct {
-      color: #4ade80;
-    }
-    #feedback.wrong {
-      color: #fb7185;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      margin-top: 4px;
-    }
-    .stat-card {
-      background: radial-gradient(circle at top, #020617, #020617);
+
+    .seq-options {
+      margin-top: 8px;
+      padding: 9px 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 6px 8px;
-      border: 1px solid rgba(148, 163, 255, 0.4);
-      font-size: 11px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
     }
-    .stat-label {
-      opacity: 0.7;
-      margin-bottom: 2px;
+
+    @media (min-width: 540px) {
+      .seq-options {
+        grid-template-columns: 1fr 1fr;
+      }
     }
-    .stat-value {
+
+    .q-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .ans-slot {
+      min-width: 155px;
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ans-slot.revealed {
+      border-style: solid;
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 900;
+    }
+
+    body.light .ans-slot.revealed {
+      color: #b45309;
+    }
+
+    .ans-slot.hint-mode {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .ox-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-o {
+      border-color: var(--green);
+      color: var(--green);
+      background: transparent;
+      padding: 8px 10px;
+    }
+
+    .btn-o.active {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-x {
+      border-color: var(--red);
+      color: var(--red);
+      background: transparent;
+      padding: 8px 10px;
+    }
+
+    .btn-x.active {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* Typing Mode */
+    .typing-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    @media (min-width: 680px) {
+      .typing-row {
+        width: auto;
+      }
+    }
+
+    .typing-input {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 13px;
+      min-width: 170px;
+      flex: 1;
+      outline: none;
+    }
+
+    .typing-input.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .typing-input.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    /* Flashcard & Quiz Stage */
+    .stage-box {
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 18px;
+      margin: 14px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .flash-body {
+      min-height: 200px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 16px;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .flash-q {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .flash-a {
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 2px solid var(--amber);
+      color: var(--amber);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .quiz-choices {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 540px) {
+      .quiz-choices {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .choice-btn {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 2px solid var(--border);
       font-size: 14px;
       font-weight: 700;
+      justify-content: flex-start;
+      text-align: left;
     }
-    .tag-row {
+
+    .choice-btn.correct {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .choice-btn.wrong {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    /* Floating Bottom Remote */
+    .floating-bar {
+      position: fixed;
+      bottom: 16px;
+      right: 14px;
+      z-index: 50;
       display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 6px;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid #475569;
+      padding: 6px 10px;
+      border-radius: 99px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
-    .tag {
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 255, 0.4);
-      white-space: nowrap;
-    }
-    .wrong-list {
-      max-height: 250px;
-      overflow-y: auto;
-      margin-top: 6px;
-      padding-right: 4px;
-    }
-    .wrong-item {
+
+    .floating-bar button {
+      background: transparent;
+      color: #f8fafc;
+      border: none;
+      padding: 5px 8px;
       font-size: 11px;
-      padding: 6px 6px;
-      border-radius: 8px;
+    }
+
+    .floating-bar .fab-accent {
+      background: var(--amber);
+      color: #0f172a;
+      border-radius: 99px;
+      font-weight: 900;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 18px;
+      text-align: center;
+      margin-top: 14px;
+    }
+  
+    /* Quiz Upgrade: Type badge, Retry badge, Spoiler Masking & Auto Explanation */
+    .quiz-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .q-badge-type {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .q-badge-retry {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red);
+      animation: pulseBadge 1.5s infinite;
+    }
+
+    .q-badge-queue {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber);
+    }
+
+    .q-badge-mask {
+      background: var(--bg-sub);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .masked-blank {
+      display: inline-block;
+      padding: 0 7px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: var(--amber-soft);
+      border: 1px dashed var(--amber);
+      color: var(--amber);
+      font-weight: 900;
+    }
+
+    .spoiler-reveal {
+      background: var(--amber-soft);
+      color: var(--amber);
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 900;
+    }
+
+    body.light .spoiler-reveal {
+      color: #b45309;
+    }
+
+    .quiz-explain-box {
+      margin: 12px 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      overflow: hidden;
+      font-size: 13px;
+    }
+
+    .explain-block {
+      padding: 10px 13px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .explain-block:last-child {
+      border-bottom: none;
+    }
+
+    .explain-block.exp-correct {
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .explain-block.exp-wrong {
+      background: rgba(244, 63, 94, 0.09);
+    }
+
+    .explain-block.exp-retry {
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    body.light .explain-block.exp-retry {
+      color: #b45309;
+    }
+
+    .explain-title {
+      font-weight: 900;
       margin-bottom: 4px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(248, 113, 113, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .wrong-item strong {
-      color: #fecaca;
+
+    .explain-list {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      line-height: 1.5;
     }
-    .mini {
-      font-size: 10px;
-      opacity: 0.7;
+
+    .explain-list li {
+      margin-bottom: 3px;
     }
-    @media (max-width: 820px) {
-      .layout {
-        flex-direction: column;
-      }
-      .left-pane {
-        border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      }
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .stats-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+
+    .choice-btn {
+      line-height: 1.35;
+      word-break: keep-all;
+      white-space: normal;
     }
-    @media (max-width: 480px) {
-      header h1 {
-        font-size: 16px;
-      }
-      .panel {
-        padding: 10px 11px;
-      }
-      #questionText {
-        font-size: 14px;
-      }
-      .option-item {
-        font-size: 12px;
-      }
-      .stats-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+
+  
+    /* Quiz Submode Switch (기본 vs 심화) & Advanced Choice Styles */
+    .quiz-submode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
     }
+
+    .quiz-submode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: normal;
+      line-height: 1.3;
+    }
+
+    .quiz-submode-btn.active-basic {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .quiz-submode-btn.active-adv {
+      background: linear-gradient(135deg, #f43f5e, #f59e0b);
+      color: #fff;
+    }
+
+    .quiz-choices.adv-col {
+      grid-template-columns: 1fr !important;
+      gap: 9px;
+    }
+
+    .choice-btn.adv-choice {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .adv-choice-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .adv-choice-num {
+      font-weight: 900;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    .adv-owner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.28);
+      color: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-left: 18px;
+    }
+
+    body.light .choice-btn:not(.correct):not(.wrong) .adv-owner-pill {
+      background: var(--bg-sub);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .adv-kw {
+      display: inline-block;
+      padding: 1px 8px;
+      margin: 0 2px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      font-weight: 900;
+    }
+
+    .adv-not {
+      color: var(--red);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 900;
+    }
+
+    .q-badge-neg {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red);
+    }
+
+    .q-badge-adv {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber);
+    }
+
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="title-group">
-        <h1>
-          2교시 문제은행
-          <span class="badge">게임 모드 템플릿</span>
-        </h1>
-        <p>문제 데이터는 직접 채워 넣는 버전</p>
-      </div>
-      <div class="mode-toggle">
-        <button id="modeQuiz" class="active">객관식 퀴즈</button>
-        <button id="modeRecall">암기 모드</button>
-      </div>
-    </header>
-    <div class="layout">
-      <div class="left-pane">
-        <div class="panel">
-          <div class="panel-header">
-            <h2>🎮 문제 영역</h2>
-            <span class="chip" id="categoryChip">2교시</span>
-          </div>
-          <div class="controls-row">
-            <select id="categorySelect">
-              <option value="ALL">2교시 (전체)</option>
-            </select>
-            <button class="secondary" id="shuffleBtn">섞어서 다시 시작</button>
-          </div>
-          <div id="questionMeta">
-            <span id="qIndex">문제 0 / 0</span>
-            <span id="qInfo">난이도 : 국시</span>
-          </div>
-          <div id="questionText">
-            문제 데이터가 없습니다. questionBank에 문제를 추가해 주세요.
-          </div>
-          <ul class="options" id="optionsList"></ul>
-          <div class="answer-row" id="recallRow" style="display:none;">
-            <input
-              type="text"
-              id="recallInput"
-              placeholder="키워드 입력 (정답 전체 말고 핵심어만 써도 인정)"
-            />
-            <button class="secondary" id="recallCheckBtn">체크</button>
-          </div>
-          <div class="controls-row">
-            <button class="primary" id="checkBtn">정답 확인</button>
-            <button class="secondary" id="nextBtn" disabled>다음 문제</button>
-          </div>
-          <div id="feedback"></div>
-        </div>
-      </div>
-      <div class="right-pane">
-        <div class="panel">
-          <div class="panel-header">
-            <h2>📊 진행 상황</h2>
-          </div>
-          <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-label">진행률</div>
-              <div class="stat-value" id="statProgress">0%</div>
-              <div class="mini" id="statCount">0 / 0문제</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">정답률</div>
-              <div class="stat-value" id="statAccuracy">0%</div>
-              <div class="mini" id="statScore">0점</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">연속 정답</div>
-              <div class="stat-value" id="statCombo">0</div>
-              <div class="mini" id="statBestCombo">최고 0연속</div>
-            </div>
-          </div>
-          <div class="tag-row">
-            <span class="tag">국가고시 대비</span>
-            <span class="tag">2교시 전용</span>
-            <span class="tag">오답 자동 저장</span>
-            <span class="tag">암기모드 키워드 인식</span>
+
+  <!-- 1. 상단 대시보드 (스크롤 내리면 자연스럽게 위로 올라감) -->
+  <div class="top-dashboard">
+    <div class="container">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="brand-icon">韓</div>
+          <div>
+            <div class="brand-sub" id="totalCountBadge">한능검 2026 전범위</div>
+            <h1 class="brand-title">선택지 암기장 & 오답노트</h1>
           </div>
         </div>
-        <div class="panel">
-          <div class="panel-header">
-            <h2>📚 오답 노트</h2>
+        <div class="top-utils">
+          <button onclick="openAnalytics()">📊 취약분석</button>
+          <button id="pinToggleBtn" onclick="toggleAutoHide()">📌 자동숨김 ON</button>
+          <button onclick="openResetModal()">↺ 초기화</button>
+          <button id="themeBtn" onclick="toggleTheme()">☀️ 라이트</button>
+        </div>
+      </div>
+
+      <!-- 전체 학습 / 오답 노트 / 중요 별표 탭 -->
+      <div class="main-tabs">
+        <button id="tabAll" class="main-tab-btn active-all" onclick="setStudyMode('all')">
+          📚 전체 학습 <span id="badgeAll" class="badge-pill">0</span>
+        </button>
+        <button id="tabWrong" class="main-tab-btn" onclick="setStudyMode('wrong')">
+          ❌ 오답 노트 <span id="badgeWrong" class="badge-pill">0</span>
+        </button>
+        <button id="tabStar" class="main-tab-btn" onclick="setStudyMode('star')">
+          ★ 중요 별표 <span id="badgeStar" class="badge-pill">0</span>
+        </button>
+      </div>
+
+      <!-- 4가지 암기 방식 선택 -->
+      <div class="method-grid">
+        <button id="vm_list" class="method-btn active" onclick="setViewMode('list')">① 리스트 암기</button>
+        <button id="vm_typing" class="method-btn" onclick="setViewMode('typing')">② 백지 타이핑</button>
+        <button id="vm_flashcard" class="method-btn" onclick="setViewMode('flashcard')">③ 플래시카드</button>
+        <button id="vm_quiz" class="method-btn" onclick="setViewMode('quiz')">④ 4지선다 퀴즈</button>
+      </div>
+
+      <!-- 실시간 채점 통계 바 -->
+      <div class="stats-box">
+        <div class="stats-row">
+          <div class="stats-left">
+            <span class="stat-o">✔ 맞음(O): <strong id="statO">0</strong></span>
+            <span class="stat-x">✖ 틀림(X): <strong id="statX">0</strong></span>
+            <span class="stat-s">★ 별표: <strong id="statS">0</strong></span>
+            <span class="stat-u">미채점: <strong id="statU">0</strong></span>
           </div>
-          <div class="mini">틀린 문제들이 자동으로 쌓입니다. (현재는 문제 없음)</div>
-          <div class="wrong-list" id="wrongList"></div>
+          <span id="statRate" style="font-weight:900;">진행률 0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="barO" class="progress-fill-o" style="width:0%"></div>
+          <div id="barX" class="progress-fill-x" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 스마트 상단 컨트롤 바 (아래 스크롤 시 화면 안 가리게 자동 숨김) -->
+  <header id="stickyBar" class="sticky-header">
+    <div class="container">
+      <div id="eraTabsContainer" class="era-scroll"></div>
+      <div class="toolbar-row">
+        <div class="toolbar-group">
+          <button id="revealAllBtn" class="btn-primary" onclick="toggleRevealAll()">👁 정답 전체 보기</button>
+          <button id="chosungAllBtn" class="btn-amber" onclick="toggleGlobalChosung()">💡 초성 힌트 OFF</button>
+          <button id="shuffleBtn" onclick="toggleShuffle()">🔀 순서 섞기</button>
+          <button id="quickWrongBtn" class="btn-red-soft" onclick="toggleWrongQuick()">❌ 오답노트 <span id="quickWrongCount">0</span></button>
+        </div>
+        <div id="statusFilterWrap" class="toolbar-group">
+          <button id="sf_all" class="filter-pill active" onclick="setStatusFilter('all')">전체</button>
+          <button id="sf_ungraded" class="filter-pill" onclick="setStatusFilter('ungraded')">미채점만</button>
+          <button id="sf_wrong" class="filter-pill" onclick="setStatusFilter('wrong')">틀린것(X)</button>
+          <button id="sf_correct" class="filter-pill" onclick="setStatusFilter('correct')">맞은것(O)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. 메인 학습 영역 -->
+  <main class="container">
+    <!-- 오답노트 배너 (평소에는 숨겨짐) -->
+    <div id="wrongBanner" class="mode-banner banner-wrong is-hidden">
+      <div>
+        <strong>❌ 오답 노트 집중 복습 모드</strong> — 틀렸다고(X) 체크한 문제들만 시대별로 모아 봅니다. 복습 후 <strong>[O 맞음]</strong>을 누르면 오답 노트에서 졸업합니다!
+      </div>
+      <button onclick="setStudyMode('all')">전체 문제로</button>
+    </div>
+
+    <!-- 별표 보관함 배너 (평소에는 숨겨짐) -->
+    <div id="starBanner" class="mode-banner banner-star is-hidden">
+      <div>
+        <strong>★ 중요/헷갈리는 선지 보관함</strong> — 시험 직전에 다시 볼 별표(★) 문제들만 시대별로 모아 점검합니다.
+      </div>
+      <button onclick="setStudyMode('all')">전체 문제로</button>
+    </div>
+
+    <!-- 키워드 검색창 -->
+    <div class="search-wrap">
+      <input id="searchInput" type="text" class="search-input" placeholder="🔍 시대, 왕 이름, 사건, 키워드 검색 (예: 신문왕, 대동법, 신간회, 정약용, 청동기...)" oninput="onSearchInput(this.value)">
+      <button id="searchClearBtn" class="search-clear is-hidden" onclick="clearSearch()">✕</button>
+    </div>
+
+    <!-- 플래시카드 / 4지선다 퀴즈 전용 스테이지 -->
+    <div id="stageContainer" class="is-hidden"></div>
+
+    <!-- 리스트 / 백지 타이핑 문제 목록 -->
+    <div id="questionsList"></div>
+  </main>
+
+  <!-- 4. 우측 하단 미니 리모컨 (스크롤 내렸을 때 언제든 시대필터 호출) -->
+  <div id="floatingBar" class="floating-bar is-hidden">
+    <button class="fab-accent" onclick="showStickyBar()">☰ 시대필터</button>
+    <button onclick="toggleGlobalChosung()">💡 초성</button>
+    <button onclick="toggleRevealAll()">👁 전체정답</button>
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 맨위</button>
+  </div>
+
+  <!-- 5. 시대별 취약 단원 분석 모달 -->
+  <div id="analyticsModal" class="modal-backdrop is-hidden" onclick="if(event.target===this)closeAnalytics()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>📊 시대별 암기율 & 오답 분석</span>
+        <button onclick="closeAnalytics()">✕ 닫기</button>
+      </div>
+      <div id="analyticsBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 6. 초기화 확인 모달 -->
+  <div id="resetModal" class="modal-backdrop is-hidden" onclick="if(event.target===this)closeResetModal()">
+    <div class="modal-card" style="max-width:380px;">
+      <div class="modal-header">
+        <span>⚠️ 채점 및 오답 기록 초기화</span>
+        <button onclick="closeResetModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">맞음(O), 틀림(X) 오답 노트 기록과 회독 기록을 모두 초기화하시겠습니까? (별표★ 북마크는 유지됩니다)</p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button onclick="closeResetModal()">취소</button>
+          <button style="background:var(--red);color:#fff;border-color:var(--red);" onclick="confirmReset()">초기화 실행</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // ===== 2교시 전용 설정 =====
-    const DEFAULT_CATEGORY = "2교시";
-
-    // 🔹 이 배열만 편집하면 됨! (문제 추가 영역)
-   const rawQuestions = [
-  // 1
-  {
-    question: "초음파(ultrasound) 치료에서 3MHz의 특성으로 가장 옳은 것은?",
-    options: [
-      "심부 조직(5cm 이상)에 적합하다.",
-      "침투 깊이가 깊어 주로 대둔근에 사용한다.",
-      "침투 깊이가 얕아 표재 조직 치료에 적합하다.",
-      "맥동 모드에서만 사용 가능하다.",
-      "단파투열과 동일한 깊이 특성을 가진다."
-    ],
-    answer: 3,
-    explanation:
-      "3MHz 초음파는 침투 깊이가 얕아 표재 조직(약 1~2cm 깊이) 치료에 적합하다.",
-    keywords: ["초음파", "3MHz", "표재열", "심부치료와비교"]
-  },
-  // 2
-  {
-    question: "초음파 치료 시 연속파(continuous mode)의 주된 목적은?",
-    options: [
-      "비열 효과 증진",
-      "통증 감소만을 위한 신경억제",
-      "조직 가열과 연부조직 신장 촉진",
-      "심부 모세혈관 수축",
-      "관절 가동범위 감소"
-    ],
-    answer: 3,
-    explanation:
-      "연속파는 평균 에너지 전달량이 높아 열 효과를 통한 조직 가열과 신장 촉진이 목적이다.",
-    keywords: ["초음파", "연속파", "열효과", "조직신장"]
-  },
-  // 3
-  {
-    question: "맥동 초음파(pulsed ultrasound)의 적응증으로 가장 적절한 것은?",
-    options: [
-      "급성 염증기 손상 조직",
-      "골절 유합 후 심부열 필요 시",
-      "섬유조직 구축이 심한 관절",
-      "금속 내고정물이 있는 부위",
-      "심부 혈전 의심 부위"
-    ],
-    answer: 1,
-    explanation:
-      "맥동 초음파는 평균 열 효과가 낮아 급성 염증기 조직에 상대적으로 안전하게 사용할 수 있다.",
-    keywords: ["초음파", "맥동모드", "급성염증", "비열효과"]
-  },
-  // 4
-  {
-    question: "한랭-열 교대욕(contrast bath)의 대표적 목적은?",
-    options: [
-      "심부근 온도 증가",
-      "국소 혈류의 펌핑 효과를 통한 부종 감소",
-      "혈관 지속 수축 유도",
-      "피부 감각 차단",
-      "근 긴장도의 극대화"
-    ],
-    answer: 2,
-    explanation:
-      "교대욕은 혈관의 반복적인 수축·이완으로 펌핑 효과를 유도해 부종 감소를 돕는다.",
-    keywords: ["교대욕", "대조욕", "부종", "혈류조절"]
-  },
-  // 5
-  {
-    question: "전류의 극성을 이용해 조직 치유를 촉진하는 고전압맥파전류(HVPC)의 적응증으로 옳은 것은?",
-    options: [
-      "급성 감염성 상처",
-      "만성 난치성 상처 치유 촉진",
-      "심근경색 직후 흉통 조절",
-      "골절 정복",
-      "심부 장기 가열"
-    ],
-    answer: 2,
-    explanation:
-      "HVPC는 특히 만성 상처 치유 촉진과 부종 감소에 활용된다.",
-    keywords: ["HVPC", "상처치유", "전기치료"]
-  },
-  // 6
-  {
-    question: "저빈도 TENS(강도저 TENS)의 통증 조절 기전으로 가장 옳은 것은?",
-    options: [
-      "척수 수준 게이트 조절",
-      "중추 내 내인성 오피오이드 분비 증가",
-      "근력 강화",
-      "심부 혈류 감소",
-      "감각신경 차단"
-    ],
-    answer: 2,
-    explanation:
-      "저빈도 TENS는 내인성 오피오이드 분비를 통해 통증 조절에 기여한다.",
-    keywords: ["저빈도TENS", "오피오이드", "통증조절"]
-  },
-  // 7
-  {
-    question: "NMES 적용 시 피로를 줄이기 위한 설정으로 가장 적절한 것은?",
-    options: [
-      "장시간 지속 자극, 짧은 휴식",
-      "높은 주파수, 긴 펄스폭",
-      "짧은 자극 시간, 충분한 온-오프 비율",
-      "무작위 자극 시간, 일정 휴식",
-      "피로와 무관하게 최대 강도로 적용"
-    ],
-    answer: 3,
-    explanation:
-      "근 피로를 줄이기 위해서는 충분한 휴식 시간(on-off ratio)과 적절한 자극 지속시간을 설정해야 한다.",
-    keywords: ["NMES", "피로", "on-off비율"]
-  },
-  // 8
-  {
-    question: "단파투열(SWD) 중 capacitive 방식의 특징은?",
-    options: [
-      "주로 근육과 같은 수분 많은 조직에 열을 집중",
-      "골 조직에만 열을 집중",
-      "주로 지방층에 열이 집중",
-      "전극과 피부 사이 거리가 결과에 영향을 주지 않는다.",
-      "직접 금속에 접촉해 사용한다."
-    ],
-    answer: 3,
-    explanation:
-      "capacitive 방식은 전기장이 형성되어 상대적으로 저저항(지방)보다 수분 많은 조직보다 지방층에 더 열이 집중될 수 있다.",
-    keywords: ["SWD", "capacitive", "지방층", "열분포"]
-  },
-  // 9
-  {
-    question: "단파투열(SWD) 치료 시 일반적인 치료 시간은?",
-    options: [
-      "3~5분",
-      "5~10분",
-      "10~20분",
-      "30~40분",
-      "60분 이상"
-    ],
-    answer: 3,
-    explanation:
-      "임상에서 SWD는 보통 10~20분 정도 적용하는 경우가 많다.",
-    keywords: ["SWD", "치료시간", "열치료"]
-  },
-  // 10
-  {
-    question: "견인(traction) 치료에서 요추 견인력 설정 시 일반적인 가이드로 옳은 것은?",
-    options: [
-      "체중의 5~10%",
-      "체중의 10~20%",
-      "체중의 25~50%",
-      "체중의 60~80%",
-      "체중의 100%"
-    ],
-    answer: 3,
-    explanation:
-      "요추 견인은 보통 체중의 25~50% 범위에서 적용한다.",
-    keywords: ["요추견인", "traction", "견인력"]
-  },
-  // 11
-  {
-    question: "경추 견인 시 신경근병증 완화를 위해 흔히 사용하는 견인의 형태는?",
-    options: [
-      "정적(continuous traction)",
-      "간헐적(intermittent traction)",
-      "단속적 연속신장",
-      "급속 견인 후 즉시 제거",
-      "수동 견인"
-    ],
-    answer: 2,
-    explanation:
-      "간헐적 견인은 신경근병증 환자에서 압박 감소와 증상 완화에 자주 사용된다.",
-    keywords: ["경추견인", "간헐견인", "신경근병증"]
-  },
-  // 12
-  {
-    question: "능동관절운동(AROM)의 주된 장점으로 옳은 것은?",
-    options: [
-      "근력 강화 효과가 전혀 없다.",
-      "관절 가동범위 유지 및 근육 활성 유지",
-      "환자 참여를 제한한다.",
-      "관절 영양 공급 감소",
-      "심폐 지구력 감소"
-    ],
-    answer: 2,
-    explanation:
-      "AROM은 관절 가동범위 유지와 근 활성 유지, 순환 개선에 도움이 된다.",
-    keywords: ["AROM", "운동치료", "관절운동"]
-  },
-  // 13
-  {
-    question: "등속성 운동(isokinetic exercise)의 장점으로 가장 옳은 것은?",
-    options: [
-      "속도 변화를 크게 줄 수 있다.",
-      "전체 관절 가동범위에서 일정한 속도로 근력을 평가·훈련할 수 있다.",
-      "관절 각도에 따른 토크 측정이 불가능하다.",
-      "심폐 기능에만 초점을 맞춘다.",
-      "환자 협조가 필요 없다."
-    ],
-    answer: 2,
-    explanation:
-      "등속성 장비는 일정 속도하에서 전체 가동범위의 근력과 토크를 측정·훈련할 수 있는 장점이 있다.",
-    keywords: ["등속성", "isokinetic", "근력평가"]
-  },
-  // 14
-  {
-    question: "근력 강화 초기(초보자)의 권장 운동 강도는 1RM 기준 어느 정도가 적절한가?",
-    options: [
-      "10~20% 1RM",
-      "20~40% 1RM",
-      "40~60% 1RM",
-      "60~80% 1RM",
-      "90~100% 1RM"
-    ],
-    answer: 4,
-    explanation:
-      "일반적으로 근력 강화 목적의 운동은 60~80% 1RM 범위에서 수행하는 것이 효과적이다.",
-    keywords: ["근력강화", "운동강도", "1RM"]
-  },
-  // 15
-  {
-    question: "운동학습 단계 중 '인지 단계'의 특징으로 가장 옳은 것은?",
-    options: [
-      "오류가 거의 없고 수행이 자동화된다.",
-      "동작의 '무엇을' 해야 하는지 이해하는 단계이다.",
-      "세부 타이밍 조정이 주된 과제이다.",
-      "환경 변화에 쉽게 적응한다.",
-      "피드백 필요성이 거의 없다."
-    ],
-    answer: 2,
-    explanation:
-      "인지 단계는 과제의 목표와 동작 전략을 이해하는 초기 단계로, 오류가 많고 의식적인 수행이 특징이다.",
-    keywords: ["운동학습", "인지단계", "FittsPosner"]
-  },
-  // 16
-  {
-    question: "운동학습에서 무작위 연습(random practice)의 특징으로 옳은 것은?",
-    options: [
-      "초기 수행이 좋지만 파지와 전이는 떨어진다.",
-      "초기 수행은 낮지만 파지와 전이가 좋다.",
-      "항상 연속적인 같은 과제만 반복한다.",
-      "집중 연습(massed practice)과 동일하다.",
-      "고정된 환경에서만 적용 가능하다."
-    ],
-    answer: 2,
-    explanation:
-      "무작위 연습은 초기 수행은 다소 떨어지지만 장기적인 파지와 전이에 유리하다.",
-    keywords: ["운동학습", "random practice", "파지"]
-  },
-  // 17
-  {
-    question: "심장재활에서 Borg RPE 11~13 정도에 해당하는 운동 강도는?",
-    options: [
-      "매우 가벼운 운동",
-      "가벼운 운동",
-      "약간 힘든 운동(중등도)",
-      "매우 힘든 운동",
-      "최대 운동"
-    ],
-    answer: 3,
-    explanation:
-      "RPE 11~13은 '약간 힘든(moderate)' 강도로 심장재활 중 흔히 권장되는 범위이다.",
-    keywords: ["심장재활", "RPE", "운동강도"]
-  },
-  // 18
-  {
-    question: "심부전 환자의 교육 내용으로 가장 적절한 것은?",
-    options: [
-      "체중 변화를 기록할 필요가 없다.",
-      "짧은 호흡과 급격한 체중 증가 시 보고해야 한다.",
-      "운동 중 흉통은 정상 반응이다.",
-      "수분 섭취를 제한할 필요가 없다.",
-      "비정상 피로감은 무시해도 된다."
-    ],
-    answer: 2,
-    explanation:
-      "갑작스런 체중 증가, 호흡곤란, 흉통은 심부전 악화를 시사하므로 즉시 보고해야 한다.",
-    keywords: ["심부전", "교육", "심장재활"]
-  },
-  // 19
-  {
-    question: "체위배액(postural drainage)에서 하엽(기저분절) 배액을 위한 자세로 가장 적절한 것은?",
-    options: [
-      "머리를 높인 반좌위",
-      "엎드린 자세에서 머리를 낮춘 트렌델렌버그",
-      "옆으로 누운 자세, 머리 중립",
-      "의자에 앉아 앞으로 숙인 자세",
-      "반좌위에서 약간 뒤로 젖힌 자세"
-    ],
-    answer: 2,
-    explanation:
-      "하엽 기저분절 배액은 엎드리거나 바로 누운 상태에서 머리를 낮춘 자세(트렌델렌버그)가 많이 사용된다.",
-    keywords: ["체위배액", "하엽", "트렌델렌버그"]
-  },
-  // 20
-  {
-    question: "호흡훈련에서 복식호흡(diaphragmatic breathing)을 적용할 때 가장 중요한 포인트는?",
-    options: [
-      "가슴 위쪽이 크게 움직이도록 한다.",
-      "날숨 시 배를 강하게 내민다.",
-      "들숨 시 배가 부풀고 날숨 시 배가 납작해지도록 유도한다.",
-      "호흡 속도를 최대한 빠르게 한다.",
-      "숨을 오래 참았다가 한 번에 내쉰다."
-    ],
-    answer: 3,
-    explanation:
-      "복식호흡은 횡격막 사용을 촉진하기 위해 들숨 시 복부 팽창, 날숨 시 복부 함몰을 유도한다.",
-    keywords: ["복식호흡", "호흡재활", "횡격막"]
-  },
-  // 21
-  {
-    question: "편마비 환자에서 마비측 하지의 체중부하 훈련을 위해 사용할 수 있는 적절한 전략은?",
-    options: [
-      "마비측 하지 아래에 낮은 발판 사용",
-      "건측 하지 아래에 낮은 발판 사용",
-      "마비측 하지에 체중부하를 피하게 한다.",
-      "마비측 하지의 근육에 반복적인 얼음 마사지",
-      "마비측 하지에 심한 견인 스트레칭"
-    ],
-    answer: 2,
-    explanation:
-      "건측 아래에 발판을 두면 자연스럽게 마비측에 더 많은 체중이 실리게 된다.",
-    keywords: ["편마비", "체중부하", "보행훈련"]
-  },
-  // 22
-  {
-    question: "Bobath(NDT)에서 '핸들링(handling)'의 주요 목적은?",
-    options: [
-      "근육 길이를 강제로 조절",
-      "비정상 톤을 촉진",
-      "정상 자세조절과 움직임 패턴을 촉진",
-      "환자의 능동 움직임을 제한",
-      "통증 유발을 통한 피드백 제공"
-    ],
-    answer: 3,
-    explanation:
-      "핸들링은 치료사가 적절한 접촉을 통해 정상 자극과 움직임 패턴을 촉진하는 것이다.",
-    keywords: ["Bobath", "핸들링", "NDT", "정상패턴"]
-  },
-  // 23
-  {
-    question: "Brunnstrom 단계에서 공동운동 패턴이 감소하고 더 분리된 움직임이 가능해지는 단계는?",
-    options: [
-      "Stage 1",
-      "Stage 2",
-      "Stage 3",
-      "Stage 4",
-      "Stage 6"
-    ],
-    answer: 4,
-    explanation:
-      "Stage 4에서부터 공동운동 패턴에서 벗어난 분리 움직임이 점차 가능해진다.",
-    keywords: ["Brunnstrom", "Stage4", "분리운동"]
-  },
-  // 24
-  {
-    question: "CP(뇌성마비) 아동에서 경직형 양하지마비가 있을 때 보행을 위한 가장 기본적인 중재는?",
-    options: [
-      "무릎 완전 굽힘 유지",
-      "발끝보행 패턴 유지",
-      "발뒤꿈치 닿기와 무릎 굽힘-폄 패턴 촉진",
-      "상지 근력만 집중 강화",
-      "감각 자극 최소화"
-    ],
-    answer: 3,
-    explanation:
-      "경직형 양하지마비 아동에서는 발뒤꿈치 닿기와 정상 보행 패턴 요소를 촉진하는 것이 중요하다.",
-    keywords: ["CP", "경직형", "보행훈련"]
-  },
-  // 25
-  {
-    question: "평형반응(equilibrium reaction)이 발달하는 주된 목적은?",
-    options: [
-      "원시반사를 유지하기 위해",
-      "상지 보호반응을 억제하기 위해",
-      "중심 이동 시 자세를 다시 정렬하여 균형 유지",
-      "근긴장도 감소",
-      "감각 입력 차단"
-    ],
-    answer: 3,
-    explanation:
-      "평형반응은 무게 중심 이동 시 낙상을 방지하고 자세균형을 유지하는 데 중요한 반응이다.",
-    keywords: ["평형반응", "자세조절", "소아발달"]
-  },
-  // 26
-  {
-    question: "절단 후 조기 회복기에서 무릎 굽힘 구축을 예방하기 위해 transtibial(하퇴) 절단 환자에게 지도해야 할 내용은?",
-    options: [
-      "침상에서 무릎 아래에 베개 받치기",
-      "휠체어에서 무릎 굽힘 유지",
-      "엎드린 자세(prone position)를 주기적으로 취하기",
-      "침상에서 항상 앉은 자세 유지",
-      "무릎 굽힘 상태에서만 보조기 착용"
-    ],
-    answer: 3,
-    explanation:
-      "엎드린 자세는 고관절 및 무릎 굽힘 구축을 예방하는 데 도움이 된다.",
-    keywords: ["절단", "하퇴", "구축예방", "엎드린자세"]
-  },
-  // 27
-  {
-    question: "보행보조도구인 워커(walker)를 사용할 때 가장 일반적인 보행 패턴은?",
-    options: [
-      "워커 → 양쪽 다리 동시에",
-      "건측 다리 → 워커 → 마비측 다리",
-      "워커 → 마비측 다리 → 건측 다리",
-      "마비측 다리 → 워커 → 건측 다리",
-      "건측 다리 → 마비측 다리 → 워커"
-    ],
-    answer: 3,
-    explanation:
-      "전형적인 패턴은 워커를 먼저 앞으로 놓고 마비측 → 건측 순으로 진행한다.",
-    keywords: ["워커", "보행도구", "보행패턴"]
-  },
-  // 28
-  {
-    question: "보행 분석에서 stance phase(디딤기) 동안 가장 먼저 일어나는 사건은?",
-    options: [
-      "발끝 이지(toe off)",
-      "발뒤꿈치 닿기(heel strike 또는 initial contact)",
-      "발 전체 닿기(foot flat)",
-      "중간디딤기(mid stance)",
-      "말기디딤기(terminal stance)"
-    ],
-    answer: 2,
-    explanation:
-      "정상 보행 주기에서 디딤기의 시작은 발뒤꿈치 닿기(initial contact)이다.",
-    keywords: ["보행", "stance phase", "초기접촉"]
-  },
-  // 29
-  {
-    question: "보행 시 조기 스윙기(initial swing)에서 주로 필요한 근육 기능은?",
-    options: [
-      "엉덩관절 폄",
-      "무릎 폄",
-      "발등굽힘과 무릎 굽힘",
-      "발바닥굽힘",
-      "엉덩관절 벌림"
-    ],
-    answer: 3,
-    explanation:
-      "초기 스윙기에는 발을 지면에서 들어올리기 위해 무릎 굽힘과 발등굽힘이 중요하다.",
-    keywords: ["보행", "initial swing", "발등굽힘"]
-  },
-  // 30
-  {
-    question: "심폐 지구력 향상을 위한 유산소 운동 시, ACSM 권고에 따른 일반적인 빈도는?",
-    options: [
-      "주 1일",
-      "주 2일",
-      "주 3~5일",
-      "주 6일",
-      "매일 2회"
-    ],
-    answer: 3,
-    explanation:
-      "일반적으로 중등도 유산소운동은 주 3~5일 시행을 권고한다.",
-    keywords: ["유산소운동", "빈도", "ACSM"]
-  },
-  // 31
-  {
-    question: "한랭치료 후 즉시 관찰되는 생리적 반응으로 옳은 것은?",
-    options: [
-      "혈관 확장",
-      "대사율 증가",
-      "신경전도 속도 감소",
-      "근 긴장 증가",
-      "피부온 상승"
-    ],
-    answer: 3,
-    explanation:
-      "한랭은 신경전도 속도 감소, 대사율 감소, 혈관수축 등을 유발한다.",
-    keywords: ["한랭치료", "신경전도", "생리효과"]
-  },
-  // 32
-  {
-    question: "심박조율기(pacemaker)를 가진 환자에게 금기일 가능성이 높은 물리치료 중재는?",
-    options: [
-      "복식호흡",
-      "저강도 등척성 운동",
-      "간섭전류(IFC) 전기치료",
-      "관절가동범위운동",
-      "냉습포 적용"
-    ],
-    answer: 3,
-    explanation:
-      "간섭전류 등 전기치료는 심박조율기 기능에 영향을 줄 수 있어 주의 또는 금기이다.",
-    keywords: ["심박조율기", "전기치료", "금기"]
-  },
-  // 33
-  {
-    question: "관절가동술에서 distraction(당김) 기법의 기본 목적은?",
-    options: [
-      "관절면 압박 증가",
-      "관절면 분리를 통한 관절 내 압력 감소 및 통증 감소",
-      "근육 길이 단축",
-      "인대 긴장 증가",
-      "연부조직 마찰"
-    ],
-    answer: 2,
-    explanation:
-      "당김은 관절면을 분리해 통증 감소와 관절가동범위 향상을 돕는다.",
-    keywords: ["관절가동술", "distraction", "통증감소"]
-  },
-  // 34
-  {
-    question: "Mulligan의 MWM(Mobilization With Movement)의 핵심 개념은?",
-    options: [
-      "치료사 수동 가동술만 수행",
-      "통증이 있을 때는 움직임 금지",
-      "통증 없는 범위에서 관절가동술과 능동운동을 동시에 시행",
-      "고속 스러스트 기법 사용",
-      "정복을 위한 강한 견인"
-    ],
-    answer: 3,
-    explanation:
-      "MWM은 치료사의 관절가동과 환자의 능동운동을 동시에 수행하는 접근법이다.",
-    keywords: ["Mulligan", "MWM", "관절가동술"]
-  },
-  // 35
-  {
-    question: "등속성 장비를 이용한 근력 평가 시 장점으로 옳은 것은?",
-    options: [
-      "속도와 저항을 동시에 자유롭게 바꿀 수 있다.",
-      "전체 관절 범위에서 최대 토크를 측정할 수 있다.",
-      "피로도 평가가 불가능하다.",
-      "근 지구력을 평가할 수 없다.",
-      "관절각도별 근력 차이를 알 수 없다."
-    ],
-    answer: 2,
-    explanation:
-      "등속성 검사로 각 관절각도에서의 최대 토크, 근력·지구력 평가가 가능하다.",
-    keywords: ["등속성평가", "토크", "근력검사"]
-  },
-  // 36
-  {
-    question: "운동 전 준비운동(warm-up)의 주 목적은?",
-    options: [
-      "심박수 감소",
-      "근육 온도 및 탄성 증가",
-      "혈압 급격한 감소",
-      "최대 피로 유도",
-      "부교감신경 활성 억제"
-    ],
-    answer: 2,
-    explanation:
-      "준비운동은 근육 온도 상승, 탄성 증가, 손상 예방, 심폐계 준비를 위해 필요하다.",
-    keywords: ["준비운동", "warm-up", "근육온도"]
-  },
-  // 37
-  {
-    question: "운동 후 정리운동(cool-down)을 충분히 하지 않았을 때 발생할 수 있는 문제는?",
-    options: [
-      "심박수 점진적 감소",
-      "빈맥 및 현기증",
-      "근육 온도 정상 유지",
-      "젖산 제거 촉진",
-      "혈압 안정화"
-    ],
-    answer: 2,
-    explanation:
-      "갑작스럽게 운동을 중단하면 정맥환류 감소로 빈맥, 현기증, 실신 위험이 증가할 수 있다.",
-    keywords: ["정리운동", "cool-down", "실신예방"]
-  },
-  // 38
-  {
-    question: "심폐지구력 훈련 시 interval training(간헐적 훈련)의 장점은?",
-    options: [
-      "항상 연속 운동보다 덜 안전하다.",
-      "초기 환자에게 부적절하다.",
-      "고강도 자극과 회복기간을 번갈아 적용해 더 높은 강도의 운동을 가능하게 한다.",
-      "항상 저강도의 지속 운동보다 효과가 떨어진다.",
-      "심근 산소 소비를 증가시키지 않는다."
-    ],
-    answer: 3,
-    explanation:
-      "간헐적 훈련은 고강도 운동과 휴식을 번갈아 적용해 평균적인 운동 강도를 높일 수 있다.",
-    keywords: ["interval training", "심폐지구력", "운동처방"]
-  },
-  // 39
-  {
-    question: "지속적인 침상안정으로 인한 가장 흔한 합병증은?",
-    options: [
-      "골밀도 증가",
-      "심박수 감소",
-      "근위축 및 관절 구축",
-      "폐 용적 증가",
-      "정맥환류 증가"
-    ],
-    answer: 3,
-    explanation:
-      "침상안정은 근위축, 관절 구축, 심폐 기능 저하, 욕창, 혈전증 등 다양한 합병증을 초래한다.",
-    keywords: ["침상안정", "합병증", "근위축"]
-  },
-  // 40
-  {
-    question: "재활 목표 설정 시 SMART 원칙 중 'M'에 해당하는 의미는?",
-    options: [
-      "Specific(구체적)",
-      "Measurable(측정 가능)",
-      "Achievable(달성 가능)",
-      "Relevant(관련성)",
-      "Time-bound(시간 설정)"
-    ],
-    answer: 2,
-    explanation:
-      "SMART 목표 설정에서 M은 측정 가능(Measurable)을 의미한다.",
-    keywords: ["재활목표", "SMART", "목표설정"]
-  }
+    // =========================================================================
+    // 1. 전 범위 500문항 압축 데이터셋 (선사시대 ~ 현대사 13개 단원 전체)
+    // =========================================================================
+    const COMPACT_DB = [
+  [
+    "prehistoric",
+    "선사시대",
+    "Ⅰ. [선사시대] 빈칸에 해당하는 시대를 고르세요",
+    [
+      "사유재산과 계급이 발생하였다|청동기||era_pre",
+      "주먹도끼, 찍개 등의 뗀석기를 처음 제작하였다|구석기||era_pre",
+      "빗살무늬 토기를 만들어 식량을 저장하였다|신석기||era_pre",
+      "청동 방울 등을 의례 도구로 사용하였다|청동기||era_pre",
+      "호미, 쇠스랑 등의 철제 농기구를 제작하였다|철기||era_pre",
+      "반달돌칼을 사용하여 벼를 수확하였다|청동기||era_pre",
+      "가락바퀴와 뼈바늘을 이용하여 옷을 만들기 시작하였다|신석기||era_pre",
+      "목책과 환호 등 방어 시설을 갖추었다|청동기||era_pre",
+      "주로 동굴이나 강가의 막집에서 살았다|구석기||era_pre",
+      "지배층의 무덤으로 고인돌을 축조하였다|청동기||era_pre",
+      "거푸집을 이용하여 세형동검을 제작하였다|철기||era_pre",
+      "농경과 목축을 시작하여 식량을 생산하였다|신석기||era_pre",
+      "오수전, 화천 등의 중국 화폐로 교역하였다|철기||era_pre"
+    ]
+  ],
+  [
+    "gojoseon",
+    "고조선과 여러나라",
+    "Ⅰ. [고조선과 여러나라] 해당하는 국가(또는 순서)를 쓰세요",
+    [
+      "발생 순서대로 번호를 적어보세요.|④ → ① → ③ → ②|① 위만이 왕위를 찬탈하였다;;② 우거왕 때 한 무제가 왕검성을 공격하였다;;③ 진번과 임둔을 복속하여 영토를 확대하였다;;④ 연의 장수 진개의 공격을 받았다|seq",
+      "읍락 간의 경계를 중시하는 책화가 있었다|동예||state",
+      "사회 질서를 유지하기 위해 범금 8조를 두었다|고조선||state",
+      "영고라는 제천 행사를 열었다|부여||state",
+      "동맹이라는 제천 행사를 열었다|고구려||state",
+      "신지, 읍차 등의 지배자가 있었다|삼한||state",
+      "혼인 풍습으로 민며느리제가 있었다|옥저||state",
+      "관등으로 고추가가 있었다|고구려||state",
+      "왕 아래 상, 대부, 장군 등의 관직을 두었다|고조선||state",
+      "서옥제라는 혼인 풍습이 있었다|고구려||state",
+      "읍군, 삼로라는 군장이 있었다(국가 2개)|옥저, 동예||state_pair",
+      "제사장인 천군과 신성 지역인 소도가 존재하였다|삼한||state",
+      "우거왕이 한 무제의 군대에 맞서 왕검성에서 싸웠다|고조선||state",
+      "여러 가(加)들이 별도로 사출도를 다스렸다|부여||state",
+      "씨뿌리기가 끝난 5월과 농사를 마친 10월에 제사를 지냈다|삼한||state",
+      "특산물로 단궁, 과하마, 반어피가 유명하였다|동예||state",
+      "왕 아래 상가, 대로, 패자 등의 관직이 있었다|고구려||state",
+      "제가 회의에서 나라의 중대사를 결정하였다|고구려||state",
+      "뼈를 추려 가족 공동무덤에 안치하는 골장제가 있었다|옥저||state",
+      "철을 생산하고 벼농사가 발달하였다|삼한||state",
+      "무천이라는 제천 행사에서 밤낮으로 음주가무를 즐겼다|동예||state",
+      "진번과 임둔을 복속하여 영토를 확대하였다|고조선||state",
+      "계루부, 절노부 등 5부로 구성되었다|고구려||state",
+      "덩이쇠 수출을 통해 낙랑과 교역하였다|삼한(변한)||state"
+    ]
+  ],
+  [
+    "goguryeo",
+    "고구려",
+    "Ⅱ. [고구려] 설명에 해당하는 왕(또는 인물)을 쓰세요",
+    [
+      "태학을 설립하여 인재를 양성하였다|소수림왕||king",
+      "영락이라는 독자적인 연호를 사용하였다|광개토대왕||king",
+      "승려 순도를 통해 불교를 수용하였다|소수림왕||king",
+      "고구려가 국내성에서 평양으로 천도하였다|장수왕||king",
+      "정변을 일으켜 영류왕을 죽이고 권력을 장악하였다|연개소문||person",
+      "신라가 왜를 격퇴하기 위해 고구려에 군사를 청하였다|광개토대왕||king",
+      "율령을 반포하였다|소수림왕||king",
+      "신라 문무왕은 이 사람을 보덕국왕으로 임명하였다|안승||person",
+      "(거련이) 직접 군사를 거느리고 백제를 공격하여 한성을 함락하였다|장수왕||king",
+      "발생 순서대로 번호를 적어보세요|② → ④ → ③ → ⑥ → ① → ⑤ → ⑧ → ⑦|① 을지문덕이 살수에서 대승을 거두었다;;② 낙랑군을 축출하여 영토를 확장하였다;;③ 신라가 왜를 격퇴하기 위해 고구려에 군사를 청하였다;;④ 불교를 수용하였다;;⑤ 안시성의 군사와 백성들이 당군을 물리쳤다;;⑥ 고구려가 국내성에서 평양으로 천도하였다;;⑦ 안승이 보덕국왕으로 임명되었다;;⑧ 평양성이 함락되고 보장왕이 사로잡혔다|seq"
+    ]
+  ],
+  [
+    "baekje",
+    "백제",
+    "Ⅱ. [백제] 설명에 해당하는 왕(또는 인물)을 쓰세요",
+    [
+      "지방에 22담로를 두어 왕족을 파견하였다|무령왕||king",
+      "칠지도에 새겨진 명문을 해석한다|근초고왕||king",
+      "사비로 천도하고 국호를 남부여로 고쳤다|성왕||king",
+      "공주(웅진)로 천도하였다|문주왕||king",
+      "장군 달기를 보내 고구려의 도살성을 점령하였다|성왕||king",
+      "금마저(익산)에 미륵사를 창건하였다|무왕||king",
+      "고구려의 평양성을 공격하여 고국원왕을 전사시켰다|근초고왕||king",
+      "백가의 난을 평정하였다|무령왕||king",
+      "윤충을 보내 대야성을 함락하였다|의자왕||king",
+      "관산성에서 신라의 복병에게 목숨을 잃었다|성왕||king",
+      "중국 남조의 영향을 받은 벽돌 무덤이 있다|무령왕||king",
+      "계백이 이끈 결사대가 황산벌에서 패배하였다|의자왕||king",
+      "고구려를 견제하고자 북위에 국서를 보냈다|개로왕||king",
+      "백제 부흥운동의 대표 인물 3명은?|복신, 도침, 흑치상지||person_group",
+      "발생 순서대로 번호를 적어보세요|④ → ② → ⑧ → ⑩ → ⑪ → ⑤ → ① → ⑫ → ⑥ → ⑦ → ⑨ → ③|① 사비로 천도하고 국호를 남부여로 고쳤다;;② 동진에서 온 마라난타를 통해 불교를 수용하였다;;③ 계백이 이끈 결사대가 황산벌에서 패배하였다;;④ 고구려의 평양성을 공격하였다;;⑤ 지방에 22담로를 두어 왕족을 파견하였다;;⑥ 진흥왕과 연합하여 한강 하류 지역을 수복하다;;⑦ 금마저에 미륵사를 창건하였다;;⑧ 광개토 대왕의 침입을 받아 58성 700촌을 상실하였다;;⑨ 윤충을 보내 대야성을 함락하였다;;⑩ 백제가 고구려를 견제하고자 북위에 국서를 보냈다;;⑪ 공주로 천도하였다;;⑫ 장군 달기를 보내 고구려의 도살성을 점령하였다|seq"
+    ]
+  ],
+  [
+    "silla",
+    "신라",
+    "Ⅱ. [신라] 설명에 해당하는 왕(또는 인물)을 쓰세요",
+    [
+      "병부와 상대등을 설치하였다|법흥왕||king",
+      "국호를 '신라'라고 하였다|지증왕||king",
+      "대가야를 정복하여 영토를 확장하였다|진흥왕||king",
+      "김유신이 비담과 염종의 난을 진압하였다|선덕여왕||king",
+      "시장을 감독하기 위해 동시전을 설치하였다|지증왕||king",
+      "건원이라는 독자적인 연호를 사용하였다|법흥왕||king",
+      "화랑도를 국가적인 조직으로 개편하였다|진흥왕||king",
+      "김무력이 관산성에서 백제군을 격파하였다|진흥왕||king",
+      "이사부가 우산국을 복속하였다|지증왕||king",
+      "이차돈의 순교를 계기로 불교를 공인하였다|법흥왕||king",
+      "발생 순서대로 번호를 적어보세요|② → ④ → ⑧ → ⑦ → ① → ⑤ → ⑥ → ③|① 대가야를 정복하여 영토를 확장하였다;;② 시장을 감독하기 위해 동시전을 설치하였다;;③ 매소성·기벌포 전투에서 당의 군대를 격파하였다;;④ 금관가야를 정복하였다;;⑤ 김춘추가 당으로 건너가 군사 동맹을 체결하였다;;⑥ 당이 평양에 안동도호부를 두었다;;⑦ 김무력이 관산성에서 백제군을 격파하였다;;⑧ 한강 하류를 차지하여 신주를 설치하였다|seq"
+    ]
+  ],
+  [
+    "samguk_find",
+    "삼국 국가찾기",
+    "Ⅱ. [고구려·백제·신라·가야] 해당되는 국가(및 왕)를 쓰세요",
+    [
+      "정사암에 모여 재상을 선출하였다|백제||state",
+      "지방의 여러 성에 욕살, 처려근지 등을 두었다|고구려||state",
+      "이문진이 유기를 간추린 신집 5권을 편찬하였다|고구려||state",
+      "국가의 중대사를 화백 회의에서 논의하였다|신라||state",
+      "왕족인 부여씨와 8성의 귀족이 지배층을 이루었다|백제||state",
+      "집집마다 부경이라는 창고가 있었다|고구려||state",
+      "골품에 따라 관등 승진, 일상생활 등을 엄격히 제한하였다|신라||state",
+      "태학과 경당을 두어 인재를 양성하였다|고구려||state",
+      "주요 경전의 이름이 새겨진 임신서기석이 만들어졌다|신라||state",
+      "박사 고흥이 『서기』를 편찬하였다(나라/왕)|백제/근초고왕||state_king",
+      "안승이 보덕국왕으로 임명되었다|고구려(부흥운동)||state",
+      "일길찬, 사찬 등의 관등이 있었다|신라||state",
+      "진대법으로 빈민을 구제하였다|고구려||state",
+      "내신좌평, 내두좌평 등 6좌평의 관제를 마련하였다|백제||state",
+      "최고 행정 관서로 집사부가 설치되었다(나라/왕)|신라/진덕여왕||state_king",
+      "철이 많이 생산되어 낙랑, 왜 등에 수출하였다|가야||state",
+      "복신과 도침이 부여풍을 왕으로 추대하였다|백제(부흥운동)||state",
+      "박, 석, 김의 3성이 교대로 왕위를 계승하였다|신라||state",
+      "우경을 장려하였다(나라/왕)|신라/지증왕||state_king",
+      "김해와 고령 일대를 중심으로 나라를 세웠다|가야||state",
+      "왕명으로 거칠부가 『국사』를 편찬하였다(나라/왕)|신라/진흥왕||state_king",
+      "벽돌무덤에서 왕과 왕비의 지석, 석수 등이 출토되었다|백제(무령왕릉)||state",
+      "연개소문이 정변을 일으켜 권력을 장악하였다|고구려||state",
+      "건원이라는 독자적인 연호를 사용하였다(나라/왕)|신라/법흥왕||state_king",
+      "곡물을 대여하고 이자를 받은 내용을 좌관대식기에 남겼다|백제||state",
+      "서안평을 점령하여 영토를 확장하였다(나라/왕)|고구려/미천왕||state_king",
+      "원광 스님이 수나라 걸사표와 세속 5계를 지었다|신라||state",
+      "송산리 고분, 능산리 고분|백제||state",
+      "돌을 벽돌 모양으로 다듬어 쌓은 분황사 모전 석탑(나라/왕)|신라/선덕여왕||state_king",
+      "부여 능산리에서 출토된 금동대향로|백제||state",
+      "자장의 건의로 황룡사 9층 목탑을 건립하였다(나라/왕)|신라/선덕여왕||state_king",
+      "금마저에 미륵사를 창건하였다(나라/왕)|백제/무왕||state_king",
+      "1층 탑신에 당의 장수 소정방의 명으로 새긴 글이 있다|백제(정림사지 5층 석탑)||state"
+    ]
+  ],
+  [
+    "nam_buk_guk",
+    "통일신라·발해",
+    "Ⅱ. [남북국 시대: 통일신라와 발해] 왕·인물·국가·문화",
+    [
+      "태조 왕건에 의해 경주의 사심관으로 임명되었다|경순왕(김부)||king",
+      "국학을 설치하여 유학을 보급하였다|신문왕||king",
+      "최치원이 시무책 10여 조를 건의하였다|진성여왕||king",
+      "관료전을 지급하고 녹읍을 폐지하였다|신문왕||king",
+      "청해진을 중심으로 해상 무역을 전개하였다|장보고||person",
+      "삼국 통일의 위업을 달성하였다|문무왕||king",
+      "광평성을 비롯한 정치 기구를 마련하였다|궁예||person",
+      "관리 선발을 위해 독서삼품과를 시행하였다|원성왕||king",
+      "백성에게 정전이 지급되었다|성덕왕||king",
+      "고구려, 백제, 말갈족을 포함한 중앙군(9서당)을 만들었다|신문왕||king",
+      "원종과 애노가 사벌주에서 봉기하였다|진성여왕||king",
+      "지방관을 감찰하기 위해 외사정을 파견하였다|문무왕||king",
+      "오월에 사신을 보내고 검교태보의 관직을 받았다|견훤||person",
+      "산둥반도에 적산 법화원을 창건하였다|장보고||person",
+      "김흠돌 등 진골 귀족 세력이 숙청되었다|신문왕||king",
+      "각간 대공이 반란을 일으켰다|혜공왕||king",
+      "수덕만세, 정개 등의 연호를 사용하였다|궁예||person",
+      "헌덕왕 때 김주원 추대 불발 이후 웅천주에서 반란을 일으켰다|김헌창||person",
+      "북원의 반란 세력 우두머리 양길의 부하였다|궁예||person",
+      "특산품으로 솔빈부의 말이 유명하였다|발해||state",
+      "5경 15부 62주의 지방 행정 제도를 마련하였다|발해||state",
+      "군사 조직으로 9서당 10정을 편성하였다|통일신라||state",
+      "대조영이 천문령에서 당의 군대를 격파하였다|발해||state",
+      "울산항을 통해 아라비아 상인들과 교류하였다|통일신라||state",
+      "장문휴가 자사 위준이 관할하는 당의 등주를 공격하였다|발해||state",
+      "서적 관리, 주요 문서 작성 등을 위해 문적원을 두었다|발해||state",
+      "산둥반도와 장강 하류에 신라방·신라소·신라원이 형성되었다|통일신라||state",
+      "최고 교육 기관으로 주자감을 설립하였다|발해||state",
+      "수도 금성에 서시와 남시를 설치하였다|통일신라||state",
+      "전국에 9주 5소경을 설치하였다|통일신라||state",
+      "인안, 대흥, 건흥 등 독자적인 연호를 사용하였다|발해||state",
+      "6두품 출신 유학생들이 당의 빈공과에 응시하였다|통일신라||state",
+      "당항성, 영암이 국제 무역항으로 번성하였다|통일신라||state",
+      "관리 감찰 업무를 하는 중정대가 있었다|발해||state",
+      "상수리 제도를 시행하여 지방 호족 세력을 견제하였다|통일신라||state",
+      "거란도, 영주도, 신라도 등 5도를 통해 주변국과 교역하였다|발해||state",
+      "집사부를 비롯한 14부를 설치하였다|통일신라||state",
+      "정당성의 대내상이 국정을 총괄하였다|발해||state",
+      "좌사정과 우사정이 6부를 둘로 나누어 관할하였다|발해||state",
+      "문왕 때 수도를 중경에서 이곳으로 옮기고 주자감을 설치하였다|상경 용천부(발해)||place",
+      "선왕 때 최대 영토를 확보하여 중국으로부터 이 호칭으로 불렸다|해동성국(발해)||era_name",
+      "내부에서 세계 최고(最古) 목판 인쇄물인 무구정광대다라니경이 발견되었다|불국사 3층 석탑(석가탑)||culture",
+      "일본 정창원(쇼소인)에서 발견되었고 4개 촌락의 인구·토지·가축 현황이 기록되었다|신라 민정문서(촌락문서)||culture",
+      "무애가를 지어 불교 대중화에 기여하였다(인물)|원효||person",
+      "아버지(문무왕)의 은혜에 감사하는 뜻으로 감은사를 완공하였다|신문왕||king",
+      "외교 문서인 청방인문표를 작성하였다(인물)|강수||person",
+      "진성여왕 때 위홍과 대구화상이 편찬한 향가 모음집|삼대목||book",
+      "토황소격문을 지어 당에서 문장가로서 이름을 떨쳤다|최치원||person",
+      "화엄일승법계도를 지어 화엄 사상을 정리하였다|의상||person",
+      "인도 구법 순례기인 왕오천축국전을 남겼다(인물)|혜초||person",
+      "한자의 음과 훈을 빌려 우리말을 표기한 이두를 정리하였다|설총||person",
+      "화엄종 본찰인 영주 부석사를 건립하였다(인물)|의상||person",
+      "범일이 9산 선문 중 하나인 사굴산문을 개창하였다(종파)|선종||religion",
+      "국왕에게 도덕 정치를 조언하는 내용의 화왕계를 저술하였다|설총||person",
+      "현세의 고난에서 구제받고자 하는 관음 신앙을 강조하였다|의상||person",
+      "모든 진리는 한마음에서 나온다는 일심 사상과 화쟁 사상을 주장하였다|원효||person",
+      "[순서] 통일신라 주요 사건 순서대로 번호를 적어보세요|④ → ⑤ → ⑥ → ③ → ② → ①|① 신라 멸망(경순왕 귀부);;② 견훤의 경애왕 습격;;③ 원종과 애노의 난;;④ 기벌포 전투 승리;;⑤ 김헌창의 난;;⑥ 장보고 청해진 설치|seq",
+      "[순서] 삼국 통일 주요 사건 순서대로 번호를 적어보세요|① → ⑤ → ⑧ → ⑥ → ④ → ③ → ⑩ → ② → ⑨ → ⑦|① 대가야 정복;;② 고구려 멸망;;③ 백제 멸망;;④ 계백 황산벌 전투;;⑤ 을지문덕의 살수대첩;;⑥ 나당연합군 결성;;⑦ 매소성·기벌포 전투;;⑧ 연개소문 정변;;⑨ 안승 보덕국왕으로 임명;;⑩ 부여풍을 왕으로 추대|seq",
+      "[순서] 백제·신라 한강~나당동맹 순서대로 번호를 적어보세요|③ → ① → ⑧ → ⑥ → ② → ⑤ → ④ → ⑦|① 사비 천도;;② 관산성 전투;;③ 성왕 즉위;;④ 대야성 전투;;⑤ 대가야 멸망;;⑥ 신라 진흥왕 한강 하류지역 차지;;⑦ 김춘추 나당 동맹 결성;;⑧ 백제·신라 한강 유역 수복|seq",
+      "[순서] 신라 말~후삼국 통일 전체 순서대로 번호를 적어보세요|④ → ⑦ → ② → ⑨ → ⑤ → ⑩ → ③ → ① → ⑧ → ⑥|① 신라 멸망(경순왕 투항);;② 장보고의 난;;③ 고창 전투;;④ 혜공왕 피살;;⑤ 견훤 경애왕 습격;;⑥ 고려 후삼국 통일;;⑦ 김헌창의 난;;⑧ 일리천 전투;;⑨ 원종과 애노의 난;;⑩ 공산 전투|seq",
+      "견훤의 경주 습격 이후 왕건과 견훤이 대구 팔공산 일대에서 맞붙어 고려 장수 신숭겸이 전사한 전투|공산 전투||event",
+      "왕건이 안동 지역에서 견훤에게 대승을 거두며 후삼국 통일의 주도권을 잡은 전투|고창 전투||event",
+      "왕건이 후백제 신검의 군대를 격파하고 후삼국 통일을 완성한 전투|일리천 전투||event",
+      "전국에 9산 선문(9산문)이 형성되고 승려의 사리를 모신 승탑이 유행하였다|통일신라||state",
+      "녹읍을 부활시키고 김대성의 발원으로 불국사와 석굴암 창건이 시작되었다|경덕왕||king",
+      "당의 등주를 공격하도록 장문휴를 파견하고 인안 연호를 사용한 발해의 왕|발해 무왕||king",
+      "대흥 연호를 사용하고 수도를 상경으로 옮겼으며 신라도를 개설한 발해의 왕|발해 문왕||king",
+      "건흥 연호를 사용하고 5경 15부 62주를 정비하여 해동성국이라 불린 발해의 왕|발해 선왕||king",
+      "태백산 남쪽 동모산에 진국을 세우고 천문령에서 당군을 격파한 발해의 건국자|대조영(고왕)||king"
+    ]
+  ],
+  [
+    "goryeo",
+    "고려 시대",
+    "Ⅲ. [고려 시대] 정치·대외항쟁·사회·경제·문화",
+    [
+      "광덕, 준풍 등의 독자적 연호가 사용되었다|광종||king",
+      "정계와 계백료서를 지어 관리가 지켜야 할 규범을 제시하였다|태조 왕건||king",
+      "전국에 12목을 설치하고 지방관을 파견하였다|성종||king",
+      "거란의 2차 침입으로 나주로 몽진하였다|현종||king",
+      "최승로의 시무 28조를 받아들여 통치 체제를 정비하였다|성종||king",
+      "시정 전시과 제도를 마련하여 관리에게 토지를 지급하였다|경종||king",
+      "후대 왕들이 지켜야 할 훈요 10조를 남겼다|태조 왕건||king",
+      "노비안검법을 시행하여 호족 세력을 견제하였다|광종||king",
+      "흑창을 확대 개편하여 의창을 설치하였다|성종||king",
+      "거란 침입을 불력으로 격퇴하고자 초조대장경 조판이 시작되었다|현종||king",
+      "빈민을 구제하는 기금인 제위보를 설치하였다|광종||king",
+      "외척 왕규의 난이 일어났다|혜종||king",
+      "빈민 구제 기관인 흑창이 처음 설치되었다|태조 왕건||king",
+      "쌍기의 건의를 받아들여 과거제를 실시하였다|광종||king",
+      "강조의 정변으로 왕위에 올랐다|현종||king",
+      "개경에 최고 교육기관인 국자감이 설치되었다|성종||king",
+      "개국 공신에게 인품과 공로에 따라 역분전을 지급하였다|태조 왕건||king",
+      "기인 제도와 사심관 제도를 실시하여 호족 세력을 견제하였다|태조 왕건||king",
+      "관학을 진흥하고자 장학 재단인 양현고를 설치하였다|예종||king",
+      "주전도감에서 해동통보를 발행하였다|숙종||king",
+      "척준경과 함께 반란을 일으켜 궁궐을 불태웠다|이자겸||person",
+      "윤관을 보내 여진을 정벌하고 동북 9성을 개척하였다|예종||king",
+      "칭제 건원과 금국 정벌, 서경 천도를 주장하며 난을 일으켰다|묘청||person",
+      "여진 정벌을 위해 별무반을 창설하였다|숙종||king",
+      "묘청의 난을 진압하였고 기전체 역사서인 삼국사기를 편찬하였다|김부식||person",
+      "국자감에 전문 강좌인 7재를 개설하였다|예종||king",
+      "청연각과 보문각을 두어 학문 연구를 장려하였다|예종||king",
+      "문헌공도(9재 학당)를 설립하여 사학 유학 교육에 힘썼다|최충||person",
+      "정권 유지를 위해 금의 사대 요구를 수용하자고 주장하였다|이자겸||person",
+      "서적포를 설치하여 활자 인쇄와 출판을 담당하게 하였다|숙종||king",
+      "[순서] 무신정권기 사건 발생 순서대로 번호를 적어보세요|② → ① → ④ → ⑤ → ③|① 조위총의 난;;② 무신정변(정중부·이의방);;③ 배중손의 삼별초 진도 항쟁;;④ 경대승 집권;;⑤ 최충헌 집권(이의민 제거)|seq",
+      "동북면 병마사로서 정중부 등에 맞서 반무신난을 일으켰다|김보당||person",
+      "서경 유수로서 무신 정권에 반발하여 난을 일으켰다|조위총||person",
+      "최충헌의 사노비로서 개경에서 신분 해방을 도모하였다|만적||person",
+      "특수 행정 구역인 공주 명학소에서 봉기하였다|망이·망소이||person",
+      "운문(청도)과 초전(울주)을 중심으로 일어난 농민 봉기|김사미와 효심||person",
+      "최씨 무신 정권의 군사적 기반이었던 신변 경호 사병 기구는?|도방||org",
+      "최충헌이 설치한 최고 집정 기구로 국정을 총괄하고 봉사 10조를 올렸다|교정도감(최충헌)||org",
+      "몽골이 침략하자 최우는 이곳으로 도읍을 옮겨 항전하였다|강화도||place",
+      "최우는 인사 행정을 담당하는 기구로 자택에 이것을 설치하였다|정방||org",
+      "원의 요청으로 일본 원정을 위해 설치되었으며 내정 간섭 기구가 되었다|정동행성||org",
+      "매를 잡고 길러서 원에 바치기 위해 설치한 기구는?|응방||org",
+      "원에 공녀를 보내기 위해 설치한 기구는?|결혼도감||org",
+      "몽골풍이 유행하여 지배층을 중심으로 변발과 이것이 유행했다|호복||culture",
+      "충목왕 때 정치 개혁을 목표로 설치한 기구는?|정치도감||org",
+      "공민왕이 신돈을 등용하여 토지와 노비를 바로잡고자 설치한 기구는?|전민변정도감||org",
+      "공민왕은 이 사람을 비롯한 친원 권문세족을 숙청하였다|기철||person",
+      "공민왕은 이곳을 무력으로 공격하여 철령 이북의 땅을 수복하였다|쌍성총관부||place",
+      "충선왕이 원의 수도 연경에 세워 고려와 원의 학자들이 교류한 독서당|만권당||org",
+      "화통도감에서 화포를 제작하고 진포 대첩에서 왜구를 격퇴한 인물은?|최무선||person",
+      "고려 말 우왕 때 왜구의 근거지인 쓰시마섬(대마도)을 토벌한 인물은?|박위||person",
+      "홍산 대첩에서 왜구를 크게 격퇴한 인물은?|최영||person",
+      "최영은 명의 철령위 설치 요구에 반발해 이것을 추진하였다|요동 정벌||event",
+      "황산 대첩에서 왜구를 물리치고 위화도에서 회군하여 정권을 장악한 인물은?|이성계||person",
+      "공민왕은 홍건적의 2차 침입 때 개경이 함락되자 이곳으로 피란하였다|안동(복주)||place",
+      "[순서] 고려 말 사건 발생 순서대로 번호를 적어보세요|② → ④ → ① → ③|① 과전법 실시;;② 명의 철령위 설치 요구;;③ 조선 건국;;④ 위화도 회군|seq",
+      "좌별초, 우별초, 신의군으로 조직된 대몽 항쟁 부대는?|삼별초||army",
+      "별무반은 신기군, 신보군, 항마군으로 편성되었다(침입 민족)|여진||invasion",
+      "대장도감을 설치하여 팔만대장경(재조대장경)을 간행하였다|몽골 침입||invasion",
+      "황룡사 9층 목탑과 초조대장경이 소실되었다|몽골 침입||invasion",
+      "삼별초가 제주 항파두리성에서 김통정을 중심으로 항전하였다|몽골 침입||invasion",
+      "김윤후가 처인성에서 적장 살리타를 사살하였다|몽골 침입||invasion",
+      "송문주가 죽주성에서 적군을 격퇴하였다|몽골 침입||invasion",
+      "사신 저고여가 귀국길에 피살된 것이 침입의 구실이 되었다|몽골 침입||invasion",
+      "서희의 외교 담판으로 강동 6주를 획득하였다|거란 1차 침입||invasion",
+      "양규가 흥화진과 곽주성을 급습하여 고려 포로를 구출하였다|거란 2차 침입||invasion",
+      "강감찬이 귀주 대첩에서 크게 승리하고 개경에 나성을 축조하였다|거란 3차 침입||invasion",
+      "재추를 중심으로 국방·군사 문제를 논의한 고려의 독자 기구|도병마사(도평의사사)||org",
+      "관리들이 시전의 상행위를 감독하고 물가를 조절한 기구는?|경시서||org",
+      "병자에게 약을 지급하고 치료하는 고려의 의료 기관|혜민국||org",
+      "예성강 어구의 국제 무역항으로 아라비아 상인(대식국)과 교류하였다|벽란도||place",
+      "성종 때 주조된 우리나라 최초의 철전 화폐|건원중보||system",
+      "숙종 때 발행된 은으로 만든 병 모양의 고액 화폐|은병(활구)||system",
+      "어사대와 중서문하성의 낭사를 아울러 부르는 말로 서경권을 행사하였다|대간||org",
+      "지방관이 파견된 군현과 파견되지 않은 군현의 명칭|주현과 속현||system",
+      "5품 이상 고위 관리에게 세습이 허용된 토지|공음전||system",
+      "천태종을 개창하고 교관겸수를 제시하였다|의천||person",
+      "강진 만덕사에서 법화 신앙에 중점을 둔 백련결사를 이끌었다|요세||person",
+      "수선사 결사를 이끌고 정혜쌍수와 돈오점수를 강조하였다|지눌||person",
+      "선교양종을 통합하려 했으며 유불 일치설을 주장한 지눌의 제자|혜심||person",
+      "광종 때 보현십원가를 지어 불교 교리를 대중에게 전파하였다|균여||person",
+      "청주 흥덕사에서 간행된 현존 세계에서 가장 오래된 금속활자본|직지심체요절||book",
+      "역옹패설을 저술하였고 만권당에서 원의 문인들과 교유하였다|이제현||person",
+      "이규보가 저술하였으며 고구려 계승 의식을 강조한 영웅 서사시|동명왕편||book",
+      "성균관 대사성이 되어 정몽주 등 신진 사대부를 학관으로 천거하였다|이색||person",
+      "원 간섭기에 원에서 도입된 역법(곽수경 제작)|수시력||culture",
+      "각훈이 왕명으로 저술하였으며 우리나라 고승들의 전기를 기록하였다|해동고승전||book",
+      "일연이 불교사를 중심으로 저술하였으며 단군 신화와 민간설화가 수록되었다|삼국유사||book",
+      "이승휴가 저술하였으며 중국과 구별되는 자주적 역사 인식을 담았다|제왕운기||book",
+      "원 간섭기 때 이암이 고려에 소개한 원나라의 농서|농상집요||book",
+      "토속 신앙과 불교가 결합되어 개경과 서경에서 열린 국가적 행사|팔관회||culture",
+      "충렬왕 때 원에서 성리학을 최초로 고려에 소개한 인물|안향||person",
+      "고려 고종 때 대장도감에서 간행한 현존 최고(最古)의 의학서|향약구급방||book",
+      "[순서] 거란 침입 관련 사건 발생 순서대로 번호를 적어보세요|⑦ → ① → ④ → ② → ⑥ → ③ → ⑤|① 광군을 설치하였다;;② 강조가 정변을 일으켜 김치양을 제거하고 목종을 폐위하였다;;③ 강감찬이 흥화진 전투에서 승리하였다;;④ 서희의 활약으로 강동 6주를 획득하였다;;⑤ 강감찬의 건의로 개경에 나성을 축조하였다;;⑥ 양규가 곽주성을 급습하여 탈환하였다;;⑦ 선물 받은 낙타를 만부교에서 굶어 죽게 하였다|seq",
+      "5도에는 안찰사, 국경 지역인 양계에는 군사 지휘관인 이것을 파견하였다|병마사||org",
+      "경종 때 처음 마련되어 관리에게 전지와 시지를 지급한 고려의 토지 제도|전시과||system",
+      "무신집권기~원 간섭기에 부족한 녹봉을 보충하고자 경기 8현에 한정해 지급한 토지|녹과전||system",
+      "고려 말 경기에 한하여 설치되어 전·현직 관리에게 수조권을 지급한 토지 제도|과전법||system",
+      "고려 시대 일반 군현보다 무거운 세금을 부담하고 차별받던 특수 행정 구역 3곳|향·부곡·소||system",
+      "서적점, 다점, 주점 등 고려 정부가 직접 운영한 상점의 명칭|관영상점||system",
+      "고려 시대 관리 감찰 임무를 맡고 중서문하성 낭사와 함께 서경권을 행사한 기구|어사대||org",
+      "고려 시대 개경에 설치되어 환자 진료와 빈민 구휼을 담당한 국립 병원|동서대비원||org",
+      "고려 시대 재해가 발생했을 때 백성을 구호하기 위해 설치한 임시 기구|구제도감||org",
+      "신편제종교장총록을 편찬하고 주전도감 설치를 건의한 문벌귀족기 승려|의천||person",
+      "김부식이 기전체 형식으로 서술하고 신라를 상대·중대·하대로 구분한 역사서|삼국사기||book",
+      "원 간섭기 충렬왕 때 외국어 교육과 몽골어 통역을 관장하기 위해 설치한 기구|통문관||org",
+      "원의 요청으로 일본 원정(여몽 연합군)에 고려군을 이끌고 참여한 장수|김방경||person",
+      "원나라의 영향을 받아 개경에 세워졌으며 조선 세조 때 원각사지 10층 석탑에 영향을 준 석탑|경천사지 10층 석탑||culture",
+      "고려 인종 때 편찬되어 강화도에서 금속 활자로 인쇄된 것으로 기록된 예서|상정고금예문||book",
+      "거란의 침입에 대비하기 위해 고려 3대 정종 때 조직한 특수 군대|광군||army",
+      "임연이 원종을 폐위하고 즉위시킨 인물로 개경 환도 직전 무신 정권의 혼란을 보여준다|안경공 창||person"
+    ]
+  ],
+  [
+    "joseon_early",
+    "조선 전기",
+    "Ⅳ. [조선 전기] 통치 체제 정비·사화·대외 관계·민족 문화",
+    [
+      "현직 관리에게만 수조권을 지급하는 직전법을 실시하였다|세조||king",
+      "국가 기본 법전인 경국대전이 완성되어 반포되었다|성종||king",
+      "연분9등법과 전분6등법(공법)에 따라 전세를 거두었다|세종||king",
+      "반정 공신의 위훈 삭제를 주장한 조광조 일파를 제거한 기묘사화가 일어났다|중종||king",
+      "양재역 벽서 사건으로 이언적 등 사림이 화를 입었다|명종||king",
+      "불씨잡변을 지어 불교를 비판하였다|정도전||person",
+      "김종직의 조의제문을 구실로 사림을 탄압한 무오사화가 일어났다|연산군||king",
+      "이징옥이 함길도에서 반란을 일으켰다|단종||king",
+      "두만강 일대에 6진을 개척하였으며 계유정난 때 제거되었다|김종서||person",
+      "외척(대윤·소윤) 간의 권력 다툼으로 을사사화가 일어났다|명종||king",
+      "문하부를 폐지하고 낭사를 사간원으로 독립시켰다|태종||king",
+      "관청에서 직접 세금을 거두어 관리에게 나눠주는 관수관급제를 실시하였다|성종||king",
+      "폐비 윤씨 사사 사건을 빌미로 갑자사화가 일어났다|연산군||king",
+      "계해약조가 체결되어 일본과 교역하였으며 3포를 개방하였다|세종||king",
+      "재상 중심의 정치를 강조한 조선경국전을 저술하였다|정도전||person",
+      "유자광의 고변을 계기로 남이 장군을 처형하였다|예종||king",
+      "수조권이 세습되던 수신전과 휼양전이 폐지되었다|세조||king",
+      "단종의 복위를 꾀한 성삼문 등 사육신을 처형하였다|세조||king",
+      "이종무가 왜구의 근거지인 쓰시마섬(대마도)을 토벌하였다|세종||king",
+      "소학의 보급과 현량과 실시, 소격서 폐지를 주장하였다|조광조||person",
+      "삼포왜란 이후 국방 문제를 논의하기 위한 임시 기구로 비변사가 처음 설치되었다|중종||king",
+      "왕권 강화를 위해 6조 직계제를 처음으로 실시하였다|태종||king",
+      "길주를 근거지로 이시애의 난이 일어났다|세조||king",
+      "여진족 회유를 위해 경성과 경원에 무역소를 설치하였다|세종||king",
+      "무오사화, 갑자사화 등 폭정으로 중종반정에 의해 폐위되었다|연산군||king",
+      "최윤덕을 보내 압록강 일대 4군을 개척하였다|세종||king",
+      "왕의 비서 기관으로 도승지가 수장이었으며 은대·후원이라 불렸다|승정원||org",
+      "왕명 출납과 함께 반역죄 등 강상죄를 다룬 특별 사법 기구|의금부||org",
+      "국방을 위해 임시로 설치되었다가 임진왜란 이후 최고 기구화되었다|비변사||org",
+      "국왕에게 경서와 역사를 강론하는 경연을 주관하였으며 옥당이라 불렸다|홍문관||org",
+      "최고 교육기관으로 대사성이 수장이었으며 문묘와 명륜당을 두었다|성균관||org",
+      "대사헌을 수장으로 하고 백관의 규찰과 풍속 교정을 담당하였다|사헌부||org",
+      "수도 한성의 행정과 치안, 토지 가옥 문서를 담당하였다|한성부||org",
+      "역사서(실록)를 편찬하고 사고에 보관하는 일을 맡았다|춘추관||org",
+      "사헌부, 사간원, 홍문관을 합쳐 부르는 언론 3기구 명칭|삼사||org",
+      "정조가 왕권 강화를 위해 설치한 왕실 도서관 겸 학문 연구 기관|규장각||org",
+      "세종 때 학문 연구를 수행하도록 설치되었다가 세조 때 폐지되었다|집현전||org",
+      "사대교린에 관한 외교 문서를 작성하기 위해 설치되었다|승문원||org",
+      "유향소를 통제하기 위해 수도 한성에 설치한 연락 기구|경재소||org",
+      "명나라에 정기적으로 파견한 사절단(하정사, 성절사, 천추사)|조천사||org",
+      "지방 수령을 보좌하며 향리를 감찰한 지방 사족들의 자치 기구|유향소(향청)||org",
+      "부·목·군·현에 설치된 지방 관립 중등 교육 기관|향교||org",
+      "세종 때 한양을 기준으로 천체 운동을 계산한 자주적 역법서|칠정산||book",
+      "허준이 우리 실정에 맞게 동아시아 의학을 집대성한 의서(광해군)|동의보감||book",
+      "태종 때 설치되어 계미자 등 금속 활자를 주조한 관청|주자소||org",
+      "서거정 등이 고조선부터 고려 말까지의 역사를 정리한 편년체 통사(성종)|동국통감||book",
+      "주세붕이 풍기 군수로 부임하여 안향을 모시고 세운 최초의 서원|백운동 서원(소수서원)||org",
+      "명종 때 기근에 대비하여 도토리·나무껍질 조리법을 담은 구황서|구황촬요||book",
+      "성리학의 개념을 도식으로 설명한 성학십도를 지어 선조에게 올렸다|이황||person",
+      "성학집요를 지어 국왕과 신하의 도리를 설명하고 동호문답을 저술하였다|이이||person",
+      "신숙주가 일본의 지리와 풍속을 기록하여 편찬한 책(성종)|해동제국기||book",
+      "세종 때 유교 윤리 보급을 위해 효자·충신·열녀 이야기를 그림과 함께 편찬|삼강행실도||book",
+      "임진왜란 중 훈련도감의 무예 교본으로 한교가 편찬하였다|무예제보||book",
+      "정초, 변효문 등이 우리 풍토에 맞는 농법을 정리한 최초의 농서(세종)|농사직설||book",
+      "성현 등이 조선 초기 음악 이론과 악기 제작법을 집대성한 책(성종)|악학궤범||book",
+      "기대승과 8년간 사단칠정 논쟁을 벌였으며 예안 향약을 시행한 학자|이황||person",
+      "사헌부와 사간원을 합쳐 부르는 명칭으로 5품 이하 관리 임명에 대한 서경권을 행사하였다|양사||org",
+      "조선 지방 수령을 보좌하면서 향촌의 행정 실무를 담당한 계층|향리||org",
+      "고려의 동서대비원을 태종 때 개칭하여 도성 내 유랑민 구제와 질병 치료를 맡긴 기구|동서활인서||org",
+      "세조 때 각 도의 주요 거점에 진을 두고 독자적으로 방어하도록 개편한 군사 체제|진관 체제||system",
+      "한성에 설치하여 왜인(일본)의 숙박과 제한적 무역을 허용한 관청|동평관||org",
+      "태종 때 제작된 현존 동양에서 가장 오래된 세계 지도|혼일강리역대국도지도||book",
+      "세종 때 국산 약재와 치료 방법을 정리하여 간행한 자주적 의학서|향약집성방||book",
+      "세조 때 불교 경전을 한글로 번역하고 간행하기 위해 설치한 기구|간경도감||org",
+      "성종 때 국가의 각종 의례를 정비하여 완성한 의례서|국조오례의||book",
+      "태조 때 고구려 천문도를 바탕으로 돌에 새겨 제작한 천문도|천상열차분야지도||culture",
+      "태종 때 사섬서에서 발행한 조선 초기의 종이 화폐|저화||system",
+      "역대 국왕과 왕비의 신주가 모셔져 있으며 유네스코 세계유산에 등재된 건물|종묘||culture",
+      "안견이 안평대군의 꿈 이야기를 바탕으로 그린 조선 전기 대표 산수화|몽유도원도||culture",
+      "강희안이 선비의 고고한 내면 세계를 표현한 조선 전기 문인화|고사관수도||culture",
+      "세종 때 백성이나 아전이 수령·관찰사 등 상급 관리를 고소하지 못하게 한 법|부민고소금지법||system"
+    ]
+  ],
+  [
+    "joseon_late",
+    "조선 후기",
+    "Ⅳ. [조선 후기] 왜란과 호란·붕당과 탕평·수취체제·실학과 서민문화",
+    [
+      "후금이 침략하여 인조가 강화도로 피란하였다(전쟁)|정묘호란||event",
+      "백두산정계비를 세워 청과의 국경을 확정하였다(왕)|숙종||king",
+      "자의 대비의 복상 문제로 두 차례 예송이 일어났다(왕)|현종||king",
+      "국왕의 친위부대인 장용영이 창설되었다(왕)|정조||king",
+      "이조 전랑 임명을 둘러싸고 김효원과 심의겸이 대립하여 사림이 분화되었다(왕)|선조||king",
+      "목호룡의 고변으로 신임사화가 일어나 노론이 숙청되었다(왕)|경종||king",
+      "서북민에 대한 차별과 수탈이 원인이 되어 가산 다복동에서 발생하였다|홍경래의 난(순조)||event",
+      "어영청을 중심으로 송시열, 이완 등을 등용해 북벌을 추진하였다(왕)|효종||king",
+      "정여립 모반 사건을 빌미로 기축옥사가 일어났다(왕)|선조||king",
+      "이괄의 난이 일어나 인조가 공주(공산성)로 피란하였다|인조||king",
+      "삼정의 문란을 시정하고자 삼정이정청을 설치하였다(왕)|철종||king",
+      "임진왜란 초기 동래부사 송상현과 부산진 첨사 정발이 항전하였다|선조(임진왜란)||king",
+      "균역법 실시로 부족해진 재정을 보충하기 위해 부유층에게 징수하였다|선무군관포(영조)||system",
+      "임진왜란 때 신립 장군이 배수진을 치고 싸웠으나 패배한 전투|충주 탄금대 전투||event",
+      "대동법 실시로 관청에 물품을 조달하는 특권 어용 상인이 등장하였다|공인||system",
+      "경신환국, 기사환국, 갑술환국 등 세 차례 환국이 발생하였다(왕)|숙종||king",
+      "병자호란이 일어나 인조가 이곳으로 피란하여 47일간 항전하였다|남한산성||place",
+      "청의 요청으로 신유, 변급의 조총 부대를 흑룡강 일대에 파견한 사건(효종)|나선 정벌||event",
+      "임진왜란 때 포수, 사수, 살수의 삼수병으로 구성된 상비 중앙군|훈련도감||army",
+      "황사영이 청에 서양 군대 파견을 요청하려다 발각된 사건(순조, 신유박해)|황사영 백서 사건||event",
+      "정조가 사도세자의 묘(융릉)를 옮기고 건설한 계획 도시|수원 화성||place",
+      "영조가 공론에 따른 탕평을 위해 산림의 본거지인 이것을 대폭 정리하였다|서원||org",
+      "기유약조를 체결하여 임진왜란 이후 일본(쓰시마섬)과의 무역을 재개하였다|광해군||king",
+      "영조가 농민의 군포 부담을 1년 2필에서 1필로 줄여준 제도|균역법||system",
+      "인조 때 풍흉에 관계없이 전세를 토지 1결당 미곡 4~6두로 고정한 제도|영정법||system",
+      "진주에서 백낙신의 탐학에 맞서 유계춘을 중심으로 일어난 농민 봉기(철종)|진주 농민 봉기(임술 농민 봉기)||event",
+      "영창대군을 죽이고 인목대비를 유폐하는 폐모살제를 단행하였다|광해군||king",
+      "정조가 시전 상인의 금난전권을 폐지(육의전 제외)한 조치|신해통공||system",
+      "방납의 폐단을 시정하기 위해 집집마다 거두던 공물을 토지 결수에 따라 쌀·베·동전으로 징수한 법|대동법||system",
+      "신미양요 이후 흥선대원군이 통상 수교 거부 의지를 알리기 위해 전국에 세운 비석|척화비||culture",
+      "평양 대동강에 침입한 미국 상선 제너럴 셔먼호를 평양 감사 박규수가 불태운 사건|제너럴 셔먼호 사건||event",
+      "이인좌가 소론 과격파, 남인과 손잡고 청주성을 점령하며 일으킨 난(영조)|이인좌의 난||event",
+      "만동묘와 함께 임진왜란 때 조선을 도운 명의 신종을 제사 지내기 위해 창덕궁에 설치(숙종)|대보단||culture",
+      "서얼 출신으로 정조 때 규장각 검서관에 기용된 인물들(이덕무, 유득공, 박제가)|규장각 검서관||org",
+      "금석과안록을 저술하여 북한산비가 진흥왕 순수비임을 고증하고 추사체를 창안하였다|김정희||person",
+      "임진왜란 이후 일본 에도 막부의 요청으로 파견한 외교 사절단|통신사||org",
+      "병자호란 이후 청에 정기적으로 파견한 사절단 명칭|연행사||org",
+      "정선이 우리나라의 산천(인왕제색도, 금강전도)을 직접 보고 사실적으로 그린 화풍|진경산수화||culture",
+      "신윤복, 김홍도 등이 서민과 양반의 일상생활을 그린 그림|풍속화||culture",
+      "이익이 성호사설을 짓고 한전론과 나라를 좀먹는 6가지 폐단(6좀)을 제시하였다|이익||person",
+      "홍대용이 의산문답을 통해 지전설과 무한우주론을 주장하였다|홍대용||person",
+      "유득공이 발해고를 저술하여 통일신라와 발해를 남북국으로 처음 규정하였다|유득공||person",
+      "정약용이 기기도설을 참고하여 수원 화성 축조에 설계한 기구|거중기||culture",
+      "정약전이 흑산도 유배 중 어류를 조사하여 저술한 어류학서|자산어보||book",
+      "박지원이 청에 다녀와 저술한 기행문으로 수레와 선박, 화폐 이용을 강조하였다|열하일기||book",
+      "정약용이 지방관의 올바른 통치 규범을 정리하여 저술한 책|목민심서||book",
+      "정조 때 이덕무, 박제가, 백동수 등이 왕명으로 편찬한 무예 훈련 교범|무예도보통지||book",
+      "김장생이 예학을 조선 현실에 맞게 정리하여 저술한 예서|가례집람||book",
+      "김정호가 20리마다 눈금을 표시하여 목판으로 제작한 전국 지도|대동여지도||book",
+      "보부상이 장시를 돌아다니며 물품을 유통하였다(고려 vs 조선후기)|조선 후기||era_compare",
+      "자본력으로 물품을 독점 매점매석하는 도고가 출현하였다(고려 vs 조선후기)|조선 후기||era_compare",
+      "서적점, 다점, 주점 등의 관영 상점을 운영하였다(고려 vs 조선후기)|고려||era_compare",
+      "감자, 고구마 등을 구황작물로 재배하였다(고려 vs 조선후기)|조선 후기||era_compare",
+      "모내기법(이앙법)이 전국적으로 보급되어 광작이 유행하였다(고려 vs 조선후기)|조선 후기||era_compare",
+      "수공업에서 선대제가 성행하고 광산에서 덕대가 활동하였다(고려 vs 조선후기)|조선 후기||era_compare",
+      "송상(개성상인)이 전국에 지점인 송방을 설치하였다(고려 vs 조선후기)|조선 후기||era_compare",
+      "상평통보가 전국적으로 유통되어 전황이 발생하기도 하였다(고려 vs 조선후기)|조선 후기||era_compare",
+      "중강개시, 책문후시 등을 통해 청과 무역하였다(고려 vs 조선후기)|조선 후기||era_compare",
+      "납속책과 공명첩 발급으로 양반 수가 급증하고 신분제가 동요하였다(고려 vs 조선후기)|조선 후기||era_compare",
+      "향, 부곡, 소라는 특수 행정 구역이 존재하였다(고려 vs 조선후기)|고려||era_compare",
+      "천민의 신분 해방 운동인 만적의 난이 일어났다(고려 vs 조선후기)|고려||era_compare",
+      "서얼이 집단 상소(통청 운동)를 통해 관직 진출 제한 철폐를 요구하였다(고려 vs 조선후기)|조선 후기||era_compare",
+      "한글 소설과 사설시조, 판소리, 탈춤 등 서민 문화가 발달하였다(고려 vs 조선후기)|조선 후기||era_compare",
+      "정감록 등 비기·도참사상과 미륵 신앙, 동학이 유포되었다(고려 vs 조선후기)|조선 후기||era_compare",
+      "안동 김씨, 풍양 조씨 등 소수 외척 가문이 비변사를 장악한 정치 형태|세도 정치||system",
+      "흥선대원군이 양반에게도 군포를 징수하기 위해 실시한 제도|호포제||system",
+      "흥선대원군이 환곡의 폐단을 시정하기 위해 면 단위로 설치한 기구|사창제||system",
+      "흥선대원군이 경복궁 중건 비용을 마련하기 위해 발행한 고액 화폐|당백전||system",
+      "흥선대원군이 왕권 강화를 위해 폐지·축소한 국정 최고 기구|비변사||org",
+      "흥선대원군이 군무를 총괄하게 하기 위해 부활시킨 군사 기구|삼군부||org",
+      "병인양요 때 프랑스군을 문수산성에서 막아낸 장수|한성근||person",
+      "병인양요 때 정족산성에서 프랑스군을 격퇴한 장수|양헌수||person",
+      "신미양요 때 광성보 전투에서 미군에 맞서 분전하다 전사한 장수|어재연||person",
+      "초계문신제를 시행하여 젊은 문신들을 직접 재교육하였다(왕)|정조||king",
+      "강홍립이 명·후금 사이의 사르후 전투에 참전하여 중립 외교를 펼쳤다(왕)|광해군||king",
+      "부산에 초량 왜관을 설치하여 일본과 교역하였다(왕)|숙종||king",
+      "수도 방어를 위해 금위영을 설치하여 5군영 체제를 완성하였다(왕)|숙종||king",
+      "한성 방어를 위하여 총융청과 수어청을 창설하였다(왕)|인조||king",
+      "각 궁방과 중앙 관서의 공노비 6만여 명을 해방하였다(왕)|순조||king",
+      "붕당의 폐해를 경계하기 위해 탕평비를 건립하고 청계천을 정비하였다(왕)|영조||king",
+      "윤지충 등이 어머니의 유교식 제사를 거부하여 처형된 신해박해가 일어났다(왕)|정조||king",
+      "임진왜란 때 길주에서 의병을 이끌고 북관대첩을 승리로 이끈 인물|정문부||person",
+      "임진왜란 때 진주성에서 일본군을 크게 물리친 3대 대첩의 장수|김시민||person",
+      "임진왜란 때 행주산성에서 일본군을 크게 물리친 3대 대첩의 장수|권율||person",
+      "임진왜란 때 이장손이 개발하여 활용된 시한 폭탄 형태의 조선 무기|비격진천뢰||culture",
+      "임진왜란 당시 훈련도감 설치와 대공수미법을 건의하고 『징비록』을 저술한 재상|류성룡||person",
+      "정묘호란 때 정봉수와 이립이 의병을 이끌고 끝까지 항전한 산성|용골산성||place",
+      "병자호란 때 김준룡이 청군을 상대로 승리를 거둔 전투|광교산 전투||event",
+      "병자호란 때 남한산성에서 화의에 반대하며 끝까지 항전을 주장한 척화파 대표 인물|김상헌||person",
+      "효종 때 명에 대한 의리를 내세운 기축봉사를 올리고 기해예송에서 기년설을 주장한 서인 거두|송시열||person",
+      "균역법 시행으로 부족해진 재정을 보충하기 위해 토지 1결당 쌀 2두씩 부과한 세금|결작||system",
+      "영조 때 역대 문물제도를 정비하여 국가 주도로 편찬한 백과사전식 문헌|동국문헌비고||book",
+      "영조 때 통치 체제를 정비하기 위해 경국대전을 보완하여 편찬한 법전|속대전||book",
+      "정조 때 속대전을 보완하여 편찬한 조선 후기 대표 법전|대전통편||book",
+      "서자 출신으로 규장각 검서관에 기용되었으며 『북학의』를 저술해 청의 문물 수용을 주장한 실학자|박제가||person",
+      "『양반전』·『허생전』·『호질』을 지어 양반의 허례와 무능을 풍자한 실학자|박지원||person",
+      "양명학을 깊이 연구하여 강화학파를 형성한 조선 후기 학자|정제두||person",
+      "최초로 100리 척을 사용하여 과학적인 전국 지도 『동국지도』를 제작한 인물|정상기||person",
+      "유형원이 신분에 따라 농지를 차등 분배하는 균전론을 제시하며 저술한 책|반계수록||book",
+      "안정복이 마한 정통론 등 우리 역사의 독자적 정통론을 담아 저술한 역사서|동사강목||book",
+      "이중환이 각 지역의 풍수지리와 인심, 선비가 살 만한 조건을 기록한 인문 지리지|택리지||book",
+      "이수광이 편찬한 우리나라 최초의 백과사전으로 천주실의를 조선에 소개하였다|지봉유설||book",
+      "이긍익이 기사본말체 형식으로 조선의 역사를 객관적으로 서술한 역사서|연려실기술||book",
+      "조선 말 왕조 교체를 예언하며 민중 사이에 널리 유포된 예언서|정감록||book",
+      "정약용이 마을 단위의 공동 경작과 노동량에 따른 분배를 주장한 토지 개혁론|여전론||system",
+      "중인들이 시사를 조직하여 작품 활동을 하였다(고려 vs 조선후기)|조선 후기||era_compare",
+      "고추, 담배 등이 상품 작물로 널리 재배되었다(고려 vs 조선후기)|조선 후기||era_compare",
+      "설점수세제의 시행으로 민간의 광산 개발이 허용되었다(고려 vs 조선후기)|조선 후기||era_compare",
+      "까치와 호랑이를 소재로 민화가 유행하고 구향과 신향의 싸움인 향전이 일어났다(고려 vs 조선후기)|조선 후기||era_compare",
+      "환자 치료와 빈민 구제를 위해 수도에 동서대비원을 두었다(고려 vs 조선후기)|고려||era_compare",
+      "빈민을 구휼하는 제위보와 구제도감을 운영하였다(고려 vs 조선후기)|고려||era_compare",
+      "관리에게 녹과전을 지급하고 은병과 건원중보를 발행하였다(고려 vs 조선후기)|고려||era_compare",
+      "소를 이용한 깊이갈이가 일반화되고 벽란도를 통해 아라비아 상인과 무역하였다(고려 vs 조선후기)|고려||era_compare"
+    ]
+  ],
+  [
+    "modern_open",
+    "근대 개항기",
+    "Ⅴ. [근대 개항기] 조약 체결·개화 운동·동학·독립협회·국권 수호",
+    [
+      "조선이 외국과 맺은 최초의 근대적 조약이자 불평등 조약(1876)|강화도 조약(조일수호조규)||treaty",
+      "운요호가 강화도와 영종도를 공격한 사건이 체결 계기가 되었다|강화도 조약||treaty",
+      "청국 상인의 내지 통상권과 치외법권을 허용한 규정(1882)|조청 상민 수륙 무역 장정||treaty",
+      "부산 외에 원산과 인천을 개항하는 근거가 되었다|강화도 조약||treaty",
+      "양곡의 무제한 유출과 무관세 조항이 포함된 부속 조약|조일 무역 규칙||treaty",
+      "체결 이후 민영익 등 보빙사가 미국에 파견되었다|조미 수호 통상 조약||treaty",
+      "거중 조정 조항과 관세 부과, 최혜국 대우를 최초로 규정하였다|조미 수호 통상 조약||treaty",
+      "방곡령 선포 조항(1개월 전 통보)과 관세 규정이 반영되었다|조일 통상 장정(개정, 1883)||treaty",
+      "천주교 포교 허용의 간접적 근거가 된 서양 국가와의 조약|조프 수호 통상 조약||treaty",
+      "구식 군인에 대한 차별과 밀린 급료(선혜청) 문제가 원인이 되어 일어났다|임오군란||event",
+      "우정총국 개국 축하연에서 김옥균 등 급진 개화파가 정변을 일으켰다|갑신정변||event",
+      "강화도 조약 이후 일본인 교관을 초빙하여 신식 군대로 창설된 부대|별기군||army",
+      "개항 이후 개화 정책을 총괄하기 위해 1880년 설치한 기구|통리기무아문||org",
+      "러시아 남하 견제를 구실로 영국이 거문도를 불법 점령한 사건(1885~1887)|거문도 사건||event",
+      "임오군란 전개 과정에서 청군에 의해 톈진으로 납치된 인물|흥선대원군||person",
+      "일본 공사관 경비를 구실로 일본군이 한성에 주둔하게 된 조약|제물포 조약||treaty",
+      "일본에 암행어사 형태로 비밀리에 파견된 시찰단(1881)|조사 시찰단(신사유람단)||org",
+      "임오군란 이후 청에서 파견한 외교 고문과 재정 고문|마젠창, 묄렌도르프||person_group",
+      "청의 톈진 기기국에 파견되어 근대 무기 제조 기술을 습득하고 기기창을 세운 사절단|영선사||org",
+      "갑신정변 이후 조선이 일본에 배상금을 지불하고 공사관 신축비를 부담한 조약|한성 조약||treaty",
+      "청과 일본이 조선 파병 시 상호 사전 통보하기로 맺은 조약|톈진 조약||treaty",
+      "고부 군수 조병갑의 탐학과 만석보 수세 강요로 전봉준 등이 일으킨 봉기|고부 농민 봉기||event",
+      "동학농민군이 전주성 함락 후 정부와 전주 화약을 맺고 전라도 53주에 설치한 자치 기구|집강소||org",
+      "동학농민운동 당시 정부가 독자적 개혁을 추진하기 위해 설치한 기구|교정청||org",
+      "[순서] 동학농민운동 전개 순서대로 번호를 적어보세요|② → ⑦ → ⑧ → ⑤ → ⑥ → ① → ④ → ③ → ⑨|① 전주성 함락;;② 최제우 처형;;③ 남북접 논산 집결;;④ 일본군 경복궁 점령;;⑤ 안핵사 이용태 파견;;⑥ 황토현·황룡촌 전투 승리;;⑦ 교조 신원 운동(삼례·보은 집회);;⑧ 조병갑의 탐학;;⑨ 공주 우금치 전투 패배|seq",
+      "고종이 교육입국조서를 반포하고 한성사범학교를 설립하였다|2차 갑오개혁||reform",
+      "군국기무처를 설치하여 신분제(공사 노비법)를 폐지하고 과부 재가를 허용하였다|1차 갑오개혁||reform",
+      "고종이 황제로 즉위한 후 구본신참을 원칙으로 추진한 개혁|광무개혁||reform",
+      "태양력을 사용하고 건양 연호와 단발령, 종두법을 시행하였다|을미개혁||reform",
+      "홍범 14조를 반포하고 지방 제도를 8도에서 23부로 개편, 재판소를 설치하였다|2차 갑오개혁||reform",
+      "원수부를 설치하여 황제가 군통수권을 장악하고 지계아문에서 지계를 발급하였다|광무개혁||reform",
+      "과거제를 폐지하고 은본위 화폐 제도와 재정 일원화(탁지아문)를 단행하였다|1차 갑오개혁||reform",
+      "독립협회가 관민공동회에서 채택하여 고종에게 건의한 6개 국정 개혁안|헌의 6조||treaty",
+      "독립협회가 만민공동회를 열어 러시아의 조차 요구를 저지한 부산의 섬|절영도||place",
+      "독립협회가 이것의 개편을 통해 근대적 의회를 설립하고자 하였다|중추원||org",
+      "서재필 등이 청 사신을 맞이하던 영은문 자리에 건립한 자주독립 상징물|독립문||culture",
+      "일제의 황무지 개간권 요구를 철회시킨 애국 계몽 단체|보안회||org",
+      "고종의 강제 퇴위 반대 운동을 전개하다 통감부에 의해 해산된 단체|대한자강회||org",
+      "군대 해산 직후 이인영, 허위 등을 중심으로 조직되어 서울 진공 작전을 펼친 연합 의병|13도 창의군||army",
+      "네덜란드 헤이그 만국 평화 회의에 고종이 파견한 특사 3인|이상설, 이준, 이위종||person_group",
+      "서상돈, 김광제 등이 대구에서 시작하여 대한매일신보 등이 후원한 국권 회복 운동|국채보상운동||event",
+      "을사늑약으로 외교권을 박탈하고 일제가 설치한 통치 기구|통감부||org",
+      "안창호, 양기탁 등이 비밀결사로 조직하여 대성학교·오산학교·태극서관을 운영한 단체|신민회||org",
+      "대한제국이 전제 황권을 명문화하여 1899년 반포한 헌법적 문서|대한국 국제||treaty",
+      "일제가 한국의 토지와 자원을 수탈하기 위해 1908년 설립한 식민 착취 회사|동양척식주식회사||org",
+      "안중근이 하얼빈역에서 사살한 초대 통감|이토 히로부미||person",
+      "나철, 오기호 등이 을사오적을 처단하기 위해 조직한 의열 단체|자신회||org",
+      "일제가 날조하여 신민회 국내 조직을 와해시킨 사건(1911)|105인 사건||event",
+      "러일 전쟁 발발 직후 일제가 군사 기지 사용권을 강탈하기 위해 체결한 조약|한일의정서||treaty",
+      "러일 전쟁 중 외국인 고문(메가타, 스티븐스) 용빙을 강제한 조약|제1차 한일 협약||treaty",
+      "고종 강제 퇴위와 군대 해산, 차관 정치를 규정한 조약(1907)|한일신협약(정미7조약)||treaty",
+      "대한제국의 사법권과 감옥 사무를 박탈한 각서(1909)|기유각서||treaty",
+      "1883년 함경도 덕원 주민과 관민이 합심해 세운 최초의 근대식 사립 학교|원산학사||org",
+      "1883년 설치된 근대식 인쇄소로 최초의 신문인 한성순보를 발행한 기구|박문국||org",
+      "1886년 고종이 헐버트 등을 초빙해 세운 최초의 관립 근대 교육 기관|육영공원||org",
+      "서재필이 창간한 최초의 순한글 및 영문판 민간 신문|독립신문||news",
+      "1899년 개통된 우리나라 최초의 철도 노선|경인선(노량진~제물포)||culture",
+      "1898년 서울 북촌 여성들이 찬양회를 조직하며 발표한 최초의 여성 권리 선언문|여권통문||treaty",
+      "최익현이 태인에서 봉기하여 쓰시마섬에서 단식 끝에 순국한 의병|을사의병||army",
+      "장지연이 시일야방성대곡을 게재하여 을사늑약을 규탄한 국한문 혼용 신문|황성신문||news",
+      "이종일이 창간하여 순한글로 발행된 서민·부녀자 대상 신문|제국신문||news",
+      "영국인 베델과 양기탁이 함께 발행하여 국채보상운동과 의병 활동을 보도한 신문|대한매일신보||news",
+      "손병희 등 천도교에서 발행한 기관지 신문|만세보||news",
+      "광무개혁 시기 설립된 서양식 국립 병원(제중원 이후)|광제원||org",
+      "애국 계몽 운동과 언론을 탄압하기 위해 통감부가 제정한 악법|보안법·신문지법||treaty",
+      "[순서] 개항기 주요 사건 발생 순서대로 번호를 적어보세요|⑦ → ① → ④ → ② → ⑥ → ③ → ⑤|① 강화도 조약;;② 갑오개혁;;③ 을사늑약;;④ 갑신정변;;⑤ 국채보상운동;;⑥ 독립신문 창간;;⑦ 병인양요|seq",
+      "고종이 아관파천 이후 경운궁으로 환궁하여 선포한 국호와 연호|대한제국, 광무||era_name",
+      "순종 즉위 후 사용된 대한제국의 마지막 연호|융희||era_name",
+      "흥선대원군이 통치 체제를 정비하기 위해 편찬한 법전|대전회통||book",
+      "병인양요 당시 프랑스군에 의해 조선왕조의궤 등 귀중한 도서가 약탈당한 곳|외규장각||place",
+      "신미양요의 배경이 되었으며 흥선대원군의 아버지 남연군 묘 도굴을 시도한 독일 상인|오페르트||person",
+      "[순서] 흥선대원군 집권기 대외 사건 발생 순서대로 번호를 적어보세요|④ → ① → ③ → ② → ⑥ → ⑤|① 제너럴 셔먼호 사건;;② 오페르트 도굴 사건;;③ 병인양요;;④ 병인박해;;⑤ 척화비 건립;;⑥ 신미양요|seq",
+      "통상 지역에서 100리 이내 영국 인민의 자유로운 여행을 허용한 서양과의 조약(1883)|조영 통상 조약||treaty",
+      "강화도 조약 체결에 반대하며 지부복궐척화의소에서 왜양일체론을 주장한 인물|최익현||person",
+      "김홍집이 조선책략을 들여오자 미국과의 수교에 반대하며 영남 만인소를 올린 인물|이만손||person",
+      "통리기무아문 주도하에 기존 5군영을 개편하여 만든 2영 부대|무위영, 장어영||army",
+      "조미 수호 통상 조약 체결 이후 답례로 민영익·홍영식 등이 미국에 파견된 사절단|보빙사||org",
+      "강화도 조약 체결 이후 일본에 파견된 사절단(1차 김기수, 2차 김홍집, 3차 박영효)|수신사||org",
+      "거문도 사건을 계기로 유길준과 독일 영사 부들러가 열강의 대립을 피하고자 주장한 외교론|조선 중립화론||system",
+      "백정 출신으로 관민 공동회에서 연설하여 민권과 평등 의식을 드러낸 인물|박성춘||person",
+      "을미개혁 때 군제를 개편하여 중앙과 지방에 설치한 부대|친위대와 진위대||army",
+      "제1차 한일 협약으로 파견된 재정 고문 메가타 주도로 백동화를 일본 제일은행권으로 교환한 사업|화폐 정리 사업||system",
+      "대한제국 수립 후 시전 상인들이 상권 수호를 위해 조직한 단체(1898)|황국중앙총상회||org",
+      "보안회가 활동하던 시기 일본의 토지 침탈에 맞서 개간 사업을 위해 설립된 회사(1904)|농광회사||org",
+      "러시아가 압록강 하구의 이곳 조차를 요구하여 러일 전쟁의 배경이 된 사건(1903)|용암포 사건||event",
+      "대한제국 시기 간도 지역 한인을 보호하기 위해 간도 관리사로 파견된 인물|이범윤||person",
+      "군대 해산 명령에 항거하여 자결함으로써 정미의병의 도화선이 된 시위대 대대장|박승환||person",
+      "미국 샌프란시스코에서 친일 외교 고문 스티븐스를 처단한 인물들|장인환, 전명운||person_group",
+      "[순서] 을미사변~105인 사건 국권 침탈 과정 순서대로 번호를 적어보세요|⑪ → ⑤ → ⑫ → ② → ⑨ → ① → ④ → ⑥ → ⑦ → ③ → ⑩ → ⑧|① 제1차 한일협약 체결;;② 용암포 사건;;③ 동양척식주식회사 설립;;④ 을사늑약;;⑤ 을미개혁;;⑥ 대한자강회 설립;;⑦ 군대 강제 해산;;⑧ 105인 사건;;⑨ 러일전쟁 발발;;⑩ 기유각서;;⑪ 을미사변;;⑫ 대한국 국제 반포|seq",
+      "1883년 박문국에서 순한문으로 열흘마다 발행한 우리나라 최초의 근대 신문|한성순보||news",
+      "1886년 최초의 상업 광고가 게재되었으며 국한문 혼용으로 발행된 신문|한성주보||news",
+      "영선사(김윤식)가 청에서 돌아온 후 세운 근대식 무기 제조 공장(1883)|기기창||org",
+      "갑신정변 이후 알렌의 건의로 세워진 우리나라 최초의 서양식 병원|광혜원(제중원)||org",
+      "1899년 한성전기회사에서 서대문~청량리 구간에 최초로 개통한 근대 교통수단|전차||culture",
+      "신소설 은세계와 치악산이 공연된 우리나라 최초의 서양식 극장(1908)|원각사||culture",
+      "대한제국의 황궁(경운궁)이자 광복 후 제1차 미소 공동 위원회가 개최된 궁궐|덕수궁||place",
+      "근대적 우편 제도를 시작하였으며 개국 축하연에서 갑신정변이 일어난 관청|우정총국||org",
+      "1907년 주시경, 지석영 등이 국어 연구와 표기법 정리를 위해 설립한 기구|국문연구소||org"
+    ]
+  ],
+  [
+    "japanese_rule",
+    "일제강점기",
+    "Ⅵ. [일제강점기] 식민 통치·국내외 민족 운동·무장 투쟁·문화 수호",
+    [
+      "황국 신민 서사 암송과 궁성요배, 신사 참배가 강요되었다(시기)|1930년대 중반 이후(민족말살통치)||era_jp",
+      "헌병 경찰 제도가 실시되고 조선 태형령이 적용되었다(시기)|1910년대(무단통치)||era_jp",
+      "회사령이 허가제에서 신고제로 바뀌고 일본 상품 관세가 폐지되었다(시기)|1920년대(문화통치)||era_jp",
+      "산미 증식 계획이 실시되어 수리조합비 부담과 소작쟁의가 급증하였다(시기)|1920년대||era_jp",
+      "국가 총동원법이 제정되어 인적·물적 자원 수탈이 본격화되었다(시기)|1930년대 중반 이후||era_jp",
+      "토지 조사 사업이 실시되어 기한부 신고제가 적용되었다(시기)|1910년대||era_jp",
+      "사회주의 확산을 막기 위해 치안 유지법이 제정되었다(시기)|1920년대(1925)||era_jp",
+      "민립대학 설립 운동을 무마하기 위해 경성제국대학이 설립되었다(시기)|1920년대||era_jp",
+      "관리와 교원이 제복을 입고 칼을 차는 제복 대검제가 시행되었다(시기)|1910년대||era_jp",
+      "애국반을 조직하여 일상생활을 통제하고 미곡 공출과 배급제를 실시하였다(시기)|1930년대 중반 이후||era_jp",
+      "시정 5주년을 기념하여 경복궁에서 조선 물산 공진회가 개최되었다(시기)|1910년대(1915)||era_jp",
+      "사상범을 재판 없이 수용소에 격리하는 조선사상범예방구금령이 제정되었다(시기)|1930년대 중반 이후(1941)||era_jp",
+      "순종의 인산일을 기회로 학생들과 사회주의·민족주의 세력이 연대한 만세 운동|6·10 만세 운동||event",
+      "대한민국 임시정부와 한국독립당이 건국 강령의 기초로 삼은 조소앙의 사상|삼균주의||system",
+      "광주 학생 항일 운동 당시 진상 조사단을 파견하여 민중대회를 기획한 단체|신간회||org",
+      "'내 살림 내 것으로'라는 구호 아래 조만식 등이 평양에서 시작한 운동|물산 장려 운동||event",
+      "안희제가 부산에 설립하여 대한민국 임시정부 등에 독립운동 자금을 지원한 기업|백산상회||org",
+      "정우회 선언을 계기로 비타협적 민족주의자와 사회주의자가 연합해 결성한 단체(1927)|신간회||org",
+      "대한민국 임시 정부 수립과 문화 통치로의 전환 계기가 된 거족적 만세 운동|3·1 운동||event",
+      "1924년 결성된 전국 단위의 노동·농민 운동 총연맹 단체|조선노농총동맹||org",
+      "동아일보 주도로 전개된 농촌 계몽 및 문맹 퇴치 운동|브나로드 운동||event",
+      "신간회의 자매단체로 결성된 좌우 합작 여성 운동 단체|근우회||org",
+      "평양 평원고무공장 여공으로서 을밀대 지붕 위에서 고공 농성을 벌인 인물|강주룡||person",
+      "백정에 대한 사회적 차별 철폐를 요구하며 진주에서 조직된 단체(1923)|조선형평사(형평 운동)||org",
+      "전남 신안 암태도 소작인들이 고율의 소작료 인하를 요구하며 승리한 쟁의|암태도 소작 쟁의||event",
+      "라이징선 석유 회사에서 한국인 노동자 구타 사건을 계기로 일어난 최대 노동 쟁의(1929)|원산 총파업||event",
+      "이상재 등이 '한민족 1천만 명이 한 사람당 1원씩' 모금하자며 전개한 운동|민립대학 설립 운동||event",
+      "조선총독부가 농촌 경제 안정과 자력갱생을 명목으로 1932년부터 추진한 관제 운동|농촌 진흥 운동||event",
+      "3·1 운동 전개 과정에서 일제가 화성 주민들을 학살하고 교회를 불태운 사건|제암리 학살 사건||event",
+      "대한민국 임시정부가 국내외 연락과 자금 조달을 위해 운영한 비밀 행정 조직|연통제와 교통국||system",
+      "민족을 역사 서술의 중심에 둔 『독사신론』과 『조선상고사』를 저술한 역사가|신채호||person",
+      "나철이 단군 신앙을 기반으로 창시하였으며 북간도에서 중광단을 결성한 종교|대종교||religion",
+      "한글 맞춤법 통일안과 표준어를 제정하고 우리말 큰사전 편찬을 추진한 학회|조선어학회||org",
+      "만세보를 발행하고 제2의 3·1운동, 어린이 운동(방정환) 등을 전개한 종교|천도교||religion",
+      "『조선사회경제사』를 저술하여 일제의 식민사학(정체성론)을 반박한 사회경제사학자|백남운||person",
+      "북간도에서 의민단을 조직하여 항일 무장 투쟁에 참여한 종교|천주교||religion",
+      "1920년대 일본 도쿄 한인 유학생들이 조직하여 근대극 보급에 기여한 극단|토월회||org",
+      "사찰령 폐지 운동과 『조선불교유신론』을 통해 불교 대중화·근대화를 주장한 인물|한용운||person",
+      "1926년 단성사에서 개봉한 영화 『아리랑』의 시나리오·연출·주연을 맡은 영화인|나운규||person",
+      "1921년 조직되어 『한글』 잡지 간행과 가갸날(한글날)을 제정한 단체|조선어연구회||org",
+      "이병도, 손진태 등이 문헌 고증을 중시하는 실증주의 사학을 표방하며 세운 학회|진단학회||org",
+      "김구가 상하이에서 조직하여 이봉창·윤봉길 의거를 단행한 단체|한인애국단||org",
+      "이회영 등 신민회 인사들이 이주하여 경학사와 신흥무관학교를 세운 지역|서간도(삼원보)||place",
+      "김원봉이 중국 우한에서 결성한 중국 관내 최초의 한인 무장 부대|조선의용대||army",
+      "박상진이 대구에서 조직하여 군자금 모집과 친일파 처단을 전개한 비밀결사|대한광복회||org",
+      "권업회와 대한광복군정부가 조직되었으며 1937년 중앙아시아로 강제 이주당한 지역|연해주||place",
+      "고종의 밀명을 받아 임병찬이 조직하고 국권 반환 요구서를 제출하려 한 복벽주의 단체|독립의군부||org",
+      "박용만이 하와이에서 창설하여 군사 훈련을 실시한 독립군 양성 부대|대조선국민군단||army",
+      "지청천을 총사령관으로 충칭에서 창설되어 인도·미얀마 전선과 국내 진공 작전을 전개한 부대|한국광복군||army",
+      "김원봉이 만주 길림에서 조직하고 신채호의 조선혁명선언을 행동 지침으로 삼은 단체|의열단||org",
+      "서전서숙, 명동학교가 설립되고 북로군정서 등이 활약한 지역|북간도||place",
+      "양세봉 사령관이 이끌며 영릉가·흥경성 전투에서 승리한 남만주 독립군 부대|조선혁명군||army",
+      "지청천 사령관이 이끌며 중국 호로군과 연합해 쌍성보·대전자령 전투에서 승리한 북만주 부대|한국독립군||army",
+      "1919년 도쿄 유학생(조선청년독립단)들이 발표한 독립 선언서|2·8 독립 선언||event",
+      "숭무학교가 세워지고 에네켄 농장 한인들이 독립자금을 모은 지역|멕시코||place",
+      "홍범도의 대한독립군과 김좌진의 북로군정서 등이 연합해 대승을 거둔 전투|청산리 대첩||event",
+      "조소앙이 1919년 만주에서 발표한 최초의 독립 선언서|무오 독립 선언(대한독립선언서)||event",
+      "안창호가 미국 샌프란시스코에서 창립한 무실역행 이념의 민족 수양 단체|흥사단||org",
+      "안창호, 박용만 등이 미국에서 장인환·전명운 의거 후 통합해 결성한 단체|대한인국민회||org",
+      "[순서] 1920년대 무장 독립 전쟁 순서대로 번호를 적어보세요|① → ② → ③ → ④ → ⑤ → ⑥|① 봉오동 전투;;② 청산리 대첩;;③ 간도 참변;;④ 자유시 참변;;⑤ 3부(참의·정의·신민부) 결성;;⑥ 미쓰야 협정|seq",
+      "나석주가 동양척식주식회사와 식산은행에 폭탄을 투척한 소속 단체|의열단||org",
+      "유관순 등이 아우내 장터에서 만세 시위를 주도하고 순국한 운동|3·1 운동||event",
+      "조만식, 안재홍 등이 일제 패망 직전 건국을 준비하며 국내에서 결성한 지하 조직|조선건국동맹||org",
+      "민족주의 역사학자 정인보, 안재홍 등이 정약용 서거 99주년을 계기로 전개한 운동|조선학 운동||event",
+      "유연수, 조문기 등이 일제의 아시아 민족 분격 대회를 저지하고자 일으킨 부민관 폭파 의거 단체|대한애국청년당||org",
+      "자작회, 토산 애용 부인회 등이 물산 장려 운동을 전개하였다(시기)|1920년대||era_jp",
+      "을축년 대홍수로 경성에 큰 피해가 발생하였다(시기)|1920년대(1925)||era_jp",
+      "전시 통제 체제 속에서 여성들에게 몸뻬 착용이 강요되었다(시기)|1930년대 중반 이후||era_jp",
+      "일제가 1932년부터 남부 지방에 면화, 북부 지방에 양모를 강요한 식민 경제 정책|남면북양 정책||system",
+      "대한민국 임시정부가 독립운동 방략을 논의하고자 상하이에서 개최한 회의(창조파 vs 개조파)|국민대표회의||event",
+      "성진회와 각 학교 독서회에 의해 전국적인 시위와 동맹 휴학으로 확산된 항일 운동(1929)|광주 학생 항일 운동||event",
+      "대한민국 임시정부 산하로 만주에 편성되어 무장 투쟁을 펼친 직할 군사 조직|육군 주만 참의부||army",
+      "신한청년당이 파리 강화 회의에 김규식을 파견하고 대동단결선언을 발표한 지역|상하이||place",
+      "호놀룰루 사탕수수 농장이 있고 한자로 '포와'라고 불리며 첫 공식 이민이 이루어진 지역|하와이||place",
+      "군사 훈련을 위해 김원봉 등이 난징에 설립한 의열단 간부 양성 기관|조선 혁명 간부 학교||org",
+      "한인애국단 단원으로 상하이 홍커우 공원에서 일본군 수뇌부에 폭탄을 투척한 인물|윤봉길||person",
+      "한인애국단 단원으로 도쿄에서 일왕이 탄 마차에 폭탄을 투척한 인물|이봉창||person",
+      "의열단 단원으로 부산 경찰서에 폭탄을 투척하는 의거를 일으킨 인물|박재혁||person",
+      "『유교구신론』·『한국통사』·『한국독립운동지혈사』를 저술하고 임시정부 2대 대통령을 역임한 역사가|박은식||person",
+      "박중빈을 중심으로 새생활 운동과 저축 운동을 펼친 신흥 종교|원불교||religion",
+      "민족의 얼을 강조하고 정약용의 저서를 모은 『여유당전서』를 발간한 역사가|정인보||person",
+      "일장기를 삭제한 손기정 사진을 싣고 브나로드 운동을 주도한 신문사|동아일보||news",
+      "조선총독부가 식민사관에 입각해 조선사를 편찬하기 위해 조직한 관변 기구|조선사편수회||org",
+      "배재 학당 등을 세워 신학문을 보급하고 3·1 운동에 참여한 종교|개신교(기독교)||religion",
+      "아리랑, 임자 없는 나룻배, 춘향전 등을 상영한 우리나라 최초의 상설 영화관|단성사||culture",
+      "브나로드 운동을 소재로 심훈이 집필한 농촌 계몽 소설|상록수||book",
+      "[순서] 일제강점기 조선 교육령 변천 순서대로 번호를 적어보세요|③ → ① → ②|① 조선·일본 동일 교육 및 조선어·역사 교육 축소;;② 소학교를 국민학교로 변경;;③ 초등(보통학교) 교육 4년으로 축소|seq",
+      "김좌진이 중광단을 중심으로 조직하여 청산리에서 일본군과 교전한 북간도 독립군 부대|북로군정서군||army",
+      "홍범도가 이끌며 봉오동 전투에서 일본군을 크게 격퇴한 독립군 부대|대한독립군||army",
+      "만주 군벌과 일제가 만주 지역 독립군을 체포·인도하기로 체결한 협정(1925)|미쓰야 협정||treaty"
+    ]
+  ],
+  [
+    "liberation",
+    "광복·정부수립",
+    "Ⅶ-1. [광복과 통일 정부 수립 노력] 81회 중요 핵심 선지",
+    [
+      "여운형을 중심으로 광복 직전(1944) 결성되어 건국준비위원회의 전신이 된 국내 지하 조직|조선건국동맹||org",
+      "광복 직후 여운형·안재홍 등이 치안 유지와 건국 준비를 위해 결성하고 조선 인민 공화국을 선포한 단체|조선건국준비위원회||org",
+      "1945년 12월 한반도 임시 민주 정부 수립과 최고 5년간의 신탁 통치를 결정한 국제 회의|모스크바 3국 외상 회의||event",
+      "이승만이 남한만의 단독 정부 수립을 주장하며 발표한 발언(1946.6)|정읍 발언||event",
+      "여운형·김규식 등 중도 세력이 통일 임시 정부 수립을 위해 구성하고 7원칙을 발표한 기구|좌우합작위원회||org",
+      "모스크바 3국 외상 회의 결정에 따라 임시 정부 수립을 논의하기 위해 덕수궁에서 열린 회의|미소 공동 위원회||event",
+      "송진우·김성수 등이 창당한 해방 정국의 대표적 우익 정당(1945.9)|한국민주당||org",
+      "유엔 소총회의 남한 단독 총선거 결정에 반대하여 김구·김규식이 평양에 참석한 회담(1948.4)|남북 협상||event",
+      "남한만의 단독 선거에 반대하는 무장대와 토벌대 간 무력 충돌이 발생해 2025년 유네스코 세계기록유산에 등재된 사건|제주 4·3 사건||event",
+      "제주 4·3 사건 진압 출동 명령을 거부한 군대가 여수·순천 지역을 점령하며 일어난 사건(1948)|여수·순천 10·19 사건||event",
+      "미군정이 동양 척식 주식회사가 소유하던 일본인 재산을 귀속시켜 관리한 기관|신한공사||org",
+      "유엔 한국 임시 위원단 감시하에 제헌 국회의원을 선출한 우리나라 최초의 보통 선거(1948)|5·10 총선거||event",
+      "5·10 총선거로 구성되어 임기 2년 동안 제헌 헌법·반민족 행위 처벌법·농지 개혁법을 제정한 국회|제헌 국회||org",
+      "[순서] 광복~대한민국 정부 수립 전개 순서대로 번호를 적어보세요|③ → ① → ⑤ → ② → ④ → ⑥|① 모스크바 3국 외상 회의;;② 좌우합작 7원칙 발표;;③ 광복 및 조선건국준비위원회 결성;;④ 남북 협상 및 제주 4·3 사건;;⑤ 이승만 정읍 발언;;⑥ 5·10 총선거 및 제헌 국회 구성|seq"
+    ]
+  ],
+  [
+    "contemporary",
+    "현대사",
+    "Ⅶ. [현대사] 대한민국 정부 수립·민주화 운동·경제 성장·남북 관계",
+    [
+      "경부고속도로 개통, 포항제철 준공, 새마을 운동이 시작되었다(정부)|박정희 정부||gov",
+      "유상 매수·유상 분배 원칙의 농지 개혁법이 제정·시행되었다(정부)|이승만 정부||gov",
+      "프로야구 출범, 야간 통행금지 해제, 교복 자율화가 시행되었다(정부)|전두환 정부||gov",
+      "금융실명제와 지방자치제 전면 실시, OECD 가입이 이루어졌다(정부)|김영삼 정부||gov",
+      "금 모으기 운동을 통해 외환 위기(IMF)를 조기에 극복하고 국민기초생활보장법을 제정하였다(정부)|김대중 정부||gov",
+      "호주제 폐지, KTX 개통, 한미 FTA 체결이 추진되었다(정부)|노무현 정부||gov",
+      "발췌 개헌(직선제)과 사사오입 개헌(초대 대통령 중임 제한 철폐)이 단행되었다(정부)|이승만 정부||gov",
+      "3선 개헌 반대 투쟁과 7·4 남북 공동 성명, 10월 유신이 선포되었다(정부)|박정희 정부||gov",
+      "제1차 경제개발 5개년 계획 추진과 한일 기본 조약 체결, 베트남 파병이 이루어졌다(정부)|박정희 정부||gov",
+      "YH 무역 여공 농성 사건과 부마 민주 항쟁이 일어났다(정부)|박정희 정부||gov",
+      "반민족행위특별조사위원회(반민특위)가 구성되어 친일파 처벌을 시도하였다|이승만 정부(제헌 국회)||gov",
+      "장면 내각이 출범하고 양원제 국회와 내각책임제가 실시되었다|윤보선·장면 정부(제2공화국)||gov",
+      "국가보위비상대책위원회(국보위)를 설치하고 삼청교육대를 운영하였다|전두환 정부||gov",
+      "88 서울 올림픽을 개최하고 북방 외교(소련·중국 수교)를 추진하였다|노태우 정부||gov",
+      "역사 바로 세우기를 통해 전두환·노태우 구속 및 조선총독부 건물을 철거하였다|김영삼 정부||gov",
+      "[순서] 6·25 전쟁 전개 순서대로 번호를 적어보세요|② → ① → ③ → ④ → ⑤|① 6·25 전쟁 발발;;② 애치슨 라인 발표;;③ 인천 상륙 작전 및 서울 수복;;④ 중국군 개입과 1·4 후퇴;;⑤ 정전 협정 체결(1953)|seq",
+      "3·15 부정선거와 김주열 학생 시신 발견을 계기로 일어난 민주화 운동|4·19 혁명||event",
+      "이승만 하야와 내각책임제 개헌을 이끌어냈으며 대학교수단 시위가 결정적 역할을 하였다|4·19 혁명||event",
+      "신군부의 비상계엄 확대에 맞서 시민군을 조직하고 계엄군에 항쟁하였다|5·18 광주 민주화 운동||event",
+      "기록물이 유네스코 세계기록유산으로 등재되었으며 신군부의 무력 진압에 저항한 운동|5·18 광주 민주화 운동||event",
+      "박종철 고문치사 사건과 4·13 호헌 조치 철폐, 이한열 최루탄 피격으로 확산된 운동|6월 민주 항쟁||event",
+      "호헌 철폐, 독재 타도를 외치며 6·29 민주화 선언(5년 단임 직선제 개헌)을 이끌어냈다|6월 민주 항쟁||event",
+      "한일 회담의 굴욕적 외교에 반대하며 학생과 시민들이 일으킨 시위(1964)|6·3 시위||event",
+      "평화시장 재단사로서 근로기준법 준수를 외치며 노동 운동의 도화선이 된 사건(1970)|전태일 분신 사건||event",
+      "장준하, 백기완 등이 유신 헌법 철폐를 요구하며 전개한 서명 운동(1973)|개헌 청원 100만 인 서명 운동||event",
+      "김대중, 윤보선 등이 명동성당에서 유신 철폐를 요구하며 발표한 선언(1976)|3·1 민주 구국 선언||event",
+      "자주·평화·민족대단결의 통일 3대 원칙을 천명한 최초의 남북 합의 문서(1972)|7·4 남북 공동 성명(박정희 정부)||treaty",
+      "남북 적십자 회담을 통해 분단 이후 최초로 이산가족 고향 방문단과 예술단 교환이 성사되었다(1985)|전두환 정부||gov",
+      "남북한 유엔 동시 가입과 남북 기본 합의서, 한반도 비핵화 공동 선언이 채택되었다(1991)|노태우 정부||gov",
+      "정주영의 소 떼 방북과 금강산 해로 관광이 시작되었다(1998)|김대중 정부||gov",
+      "분단 이후 최초의 남북 정상 회담을 개최하고 6·15 남북 공동 선언을 발표하였다(2000)|김대중 정부||gov",
+      "개성 공단 착공, 경의선·동해선 철도 연결, 이산가족 상봉 정례화가 추진되었다|김대중·노무현 정부||gov",
+      "제2차 남북 정상 회담을 개최하고 10·4 남북 정상 선언을 발표하였다(2007)|노무현 정부||gov",
+      "7·7 선언(민족 자존과 통일 번영을 위한 특별 선언)을 발표하였다(1988)|노태우 정부||gov",
+      "여운형과 안재홍이 광복 직후 치안 유지와 건국 준비를 위해 결성한 단체|조선건국준비위원회||org",
+      "제헌 헌법에 근거하여 일제가 남긴 토지와 기업체를 매각하기 위해 제정된 법|귀속 재산 처리법(이승만 정부)||system",
+      "미국의 원조 물자(밀가루, 설탕, 면화)를 가공하는 삼백 산업이 발달하였다|이승만 정부(1950년대)||gov",
+      "베트남 특수로 외화를 획득하고 중동 건설 붐과 중화학 공업 육성이 이루어졌다|박정희 정부(1970년대)||gov",
+      "3저 호황(저유가·저금리·저달러)에 힘입어 수출이 급증하고 무역 흑자를 달성하였다|전두환 정부(1980년대 후반)||gov",
+      "시드니 올림픽(2000) 개막식에서 남북 선수단이 한반도기를 들고 공동 입장하였다|김대중 정부||gov",
+      "진보당의 당수였던 조봉암이 처형되고 정부에 비판적인 경향신문이 폐간되었다(정부)|이승만 정부||gov",
+      "통일 주체 국민 회의에서 대통령을 선출하고 대통령 긴급 조치가 선포되었다(정부)|박정희 정부||gov",
+      "서울역~청량리역 간 서울 지하철 1호선이 개통되고 향토 예비군이 창설되었다(정부)|박정희 정부||gov",
+      "보도 지침으로 언론이 통제되고 서울에서 아시안 게임이 개최되었다(정부)|전두환 정부||gov",
+      "창당 한 달 만에 신한 민주당이 제1야당으로 돌풍을 일으켰다(정부)|전두환 정부||gov",
+      "군 내부 사조직인 하나회가 해체되고 전국 민주 노동조합 총연맹(민노총)이 창립되었다(정부)|김영삼 정부||gov",
+      "국민학교의 명칭이 초등학교로 변경되고 삼풍 백화점 붕괴 사고가 일어났다(정부)|김영삼 정부||gov",
+      "칠레와 최초의 자유 무역 협정(FTA)을 체결하고 노사정 위원회가 구성되었다(정부)|김대중 정부||gov",
+      "친일 반민족 행위 진상 규명 위원회가 출범하고 최초로 대통령이 군사 분계선을 도보로 통과하였다(정부)|노무현 정부||gov",
+      "서울 G20 정상 회의를 개최하고 다문화 가족 지원법을 시행하였다(정부)|이명박 정부||gov",
+      "평창 동계 올림픽에서 남북 단일팀을 구성하고 판문점에서 남북 정상 회담을 개최하였다(정부)|문재인 정부||gov",
+      "YH 무역 사건에서 이어진 야당 총재(김영삼)의 국회의원직 제명에 반발하여 일어난 항쟁(1979)|부마 민주 항쟁||event",
+      "6·25 전쟁 직후 한미 양국이 상호 군사 원조를 약속하며 체결한 조약(1953.10)|한미 상호 방위 조약||treaty",
+      "4·19 혁명으로 이승만 대통령이 하야한 직후 국정을 수습하기 위해 구성된 과도 정부|허정 과도 정부||gov",
+      "[순서] 6·25 전쟁~발췌 개헌~한미 상호 방위 조약 순서대로 번호를 적어보세요|④ → ③ → ① → ⑤ → ⑥ → ②|① 유엔군이 인천 상륙 작전을 전개하였다;;② 한미 상호 방위 조약이 체결되었다;;③ 북한군의 남침으로 시작되었다;;④ 애치슨 라인이 발표되었다;;⑤ 흥남에서 대규모 철수 작전이 전개되었다;;⑥ 비상계엄이 선포된 가운데 발췌 개헌이 통과되었다|seq"
+    ]
+  ],
+  [
+    "appendix_people",
+    "부록: 인물",
+    "Ⅷ-1. [부록: 역사 속 근현대 주요 인물 30인] 업적 조합으로 인물 찾기",
+    [
+      "박지원의 손자로 임술농민봉기 때 삼정이정청을 건의하고 제너럴 셔먼호 당시 평양 감사였으며 통상 개화론을 주장하였다|박규수||person",
+      "2차 수신사로 일본에 다녀와 『조선책략』을 국내에 도입했고 갑오개혁의 총책임자를 맡았다|김홍집||person",
+      "조사 시찰단과 보빙사에 참여했으며 우정총국 총판으로 김옥균과 함께 갑신정변을 단행하다 피살되었다|홍영식||person",
+      "박영효·홍영식 등과 함께 급진 개화파를 이끌며 갑신정변을 주도했고 훗날 상하이에서 자객에게 피살되었다|김옥균||person",
+      "보빙사에 참여해 『서유견문』과 국어 문법서 『대한문전』을 집필하고 조선 중립화론을 주장하였다|유길준||person",
+      "흥선대원군의 실정을 비판하고 지부복궐척화의소에서 왜양일체론을 주장했으며 전북 태인에서 을사의병을 일으켰다|최익현||person",
+      "육영공원 외국인 교사로 한글 교과서 『사민필지』를 집필하고 헤이그 특사 활동에 기여하였다|헐버트||person",
+      "갑신정변에 참여했고 귀국 후 『독립신문』 창간, 독립문 건립, 독립협회 활동을 주도하였다|서재필||person",
+      "양기탁 등과 『대한매일신보』를 발간해 국채보상운동과 의병을 지원했으며 사후 『배설 만사집』이 발행되었다|베델||person",
+      "하얼빈역에서 초대 통감 이토 히로부미를 사살하고 뤼순 감옥에서 『동양평화론』을 집필하다 순국하였다|안중근||person",
+      "대구에서 군대식 비밀결사 대한광복회를 조직해 공화주의를 표방하며 군자금 모금과 친일파 처단을 전개하였다|박상진||person",
+      "최익현과 함께 을사의병에 참여했고 고종의 밀지를 받아 복벽주의 단체 독립의군부를 조직해 국권 반환 요구서를 발송하려 했다|임병찬||person",
+      "오산학교 교장으로 활동했고 평양에서 물산 장려 운동을 주도했으며 신간회 평양 지회장을 지냈다|조만식||person",
+      "YMCA 전국연합회 회장, 조선민립대학기성회 조직을 주도했고 신간회 창립 회장을 역임하였다|이상재||person",
+      "헤이그 특사로 파견되었고 북간도에 서전서숙을 설립했으며 연해주에서 권업회와 대한광복군정부 정통령으로 활약하였다|이상설||person",
+      "신민회 조직과 대성학교 설립, 미국 샌프란시스코 대한인국민회·흥사단 창립, 임시정부 내무총장으로 활동하였다|안창호||person",
+      "대한매일신보에 『독사신론』을 연재하고 『조선상고사』와 의열단의 행동 지침인 『조선혁명선언』을 집필하였다|신채호||person",
+      "대한독립군 사령관으로 봉오동 전투와 청산리 전투에서 일본군을 격퇴하고 카자흐스탄에서 서거하였다|홍범도||person",
+      "북로군정서군 총사령관으로 홍범도 부대와 연합하여 청산리 대첩에서 큰 승리를 거두었다|김좌진||person",
+      "서간도 삼원보에 경학사와 신흥강습소를 설립했고 훗날 흑색 공포단을 조직하여 항일 투쟁을 전개하였다|이회영||person",
+      "의열단 조직, 조선혁명간부학교 설립, 민족혁명당 결성, 중국 우한에서 조선의용대를 창설하였다|김원봉||person",
+      "남만주 조선혁명군 총사령관으로 중국 의용군과 연합해 영릉가 전투와 흥경성 전투에서 승리하였다|양세봉||person",
+      "신흥무관학교 교장, 북만주 한국독립군 총사령관, 충칭 한국광복군 총사령관과 제헌 국회의원을 역임하였다|지청천||person",
+      "『유교구신론』·『한국통사』·『한국독립운동지혈사』를 집필하고 대한민국 임시정부 제2대 대통령을 지냈다|박은식||person",
+      "『조선사회경제사』를 발간해 일제 식민사학의 정체성론을 반박하고 민립대학 설립 운동에 참여하였다|백남운||person",
+      "조선학 운동을 전개해 정약용의 저서를 모은 『여유당전서』를 발간하고 민족의 '얼'을 강조하였다|정인보||person",
+      "대한민국 임시정부 주석으로 한인애국단과 한국광복군을 이끌었고 광복 후 '삼천만 동포에게 읍고함'을 발표하며 남북 협상에 참여하였다|김구||person",
+      "파리 강화 회의 대표, 임시정부 부주석, 해방 후 좌우합작운동 주도와 평양 남북 협상에 참여하였다|김규식||person",
+      "신한청년당·조선건국동맹·조선건국준비위원회를 조직하고 김규식·안재홍 등과 좌우합작운동을 주도하였다|여운형||person",
+      "제헌 국회의원과 초대 농림부 장관을 지냈으나 이승만 정권의 진보당 사건으로 사형당하였다(2011년 무죄 선고)|조봉암||person"
+    ]
+  ],
+  [
+    "appendix_region",
+    "부록: 지역",
+    "Ⅷ-2. [부록: 역사 속 핵심 지역 26선] 사건·유물 조합으로 지역 찾기",
+    [
+      "암사동 선사 유적지(신석기), 석촌동 백제 돌무지무덤, 진흥왕 북한산비, 아차산성, 경강상인이 활동한 지역|서울||place",
+      "고인돌, 마니산 참성단, 대몽 항쟁 수도, 정제두 양명학파, 병인·신미양요, 1876년 최초의 근대 조약이 체결된 지역|강화||place",
+      "석장리 구석기 유적, 백제 웅진 수도, 송산리 고분(무령왕릉), 망이·망소이의 난(명학소), 인조 이괄의 난 피란, 우금치 전투 지역|공주||place",
+      "송국리 청동기 유적, 백제 사비 수도, 부소산성(낙화암), 능산리 고분(금동대향로), 정림사지 5층 석탑이 있는 지역|부여||place",
+      "중원 고구려비(장수왕), 통일신라 중원경, 고려 다인철소 대몽 항쟁, 임진왜란 신립 탄금대 전투가 일어난 지역|충주||place",
+      "통일신라 촌락문서(서원경), 고려 흥덕사(직지심체요절), 청원 두루봉 동굴(구석기)이 있는 지역|청주||place",
+      "백제 무왕 미륵사지 석탑, 고구려 부흥운동 안승의 보덕국 거점, 고려 왕궁리 5층 석탑이 있는 지역|익산||place",
+      "견훤 후백제의 수도(완산주)이자 동학농민군이 점령 후 정부와 화약을 맺은 전북 지역|전주||place",
+      "왕건의 점령지이자 거란 2차 침입 당시 고려 현종이 피란(몽진)한 전남 지역|나주||place",
+      "고려 요세의 백련결사(만덕사), 고려 청자 가마터, 정약용의 유배지(다산초당)가 있는 지역|강진||place",
+      "고려 지눌이 수선사 결사(송광사)를 이끌며 불교 개혁 운동을 전개한 전남 지역|순천||place",
+      "통일신라 장보고가 청해진을 설치하고 해상 무역을 전개한 전남 지역|완도||place",
+      "신라 의상이 건립한 부석사(무량수전·소조여래좌상)와 주세붕이 세운 최초의 서원(소수서원)이 있는 지역|영주||place",
+      "왕건과 견훤의 공산 전투, 국채보상운동 발원지, 박상진 대한광복회 결성, 2·28 민주 운동이 일어난 지역|대구||place",
+      "왕건과 견훤의 고창 전투, 홍건적 침입 때 공민왕 피난지, 봉정사 극락전, 이황의 도산서원이 있는 지역|안동||place",
+      "반구천 암각화가 있고 통일신라 시대 아라비아 상인들과 교류한 국제 무역항이 있던 지역|울산||place",
+      "조선 후기 내상 활동, 6·25 임시 수도·발췌 개헌, 의열단 박재혁 경찰서 의거, 부마 민주 항쟁이 일어난 지역|부산||place",
+      "신라 천년 수도이자 최제우가 동학을 창시한 경북 지역|경주||place",
+      "임진왜란 3대 대첩(김시민), 철종 임술농민봉기(유계춘), 일제강점기 조선형평사(형평 운동)가 일어난 지역|진주||place",
+      "고산리 신석기 유적, 삼별초 항파두리성 항쟁, 원 간섭기 탐라총관부, 4·3 사건, 조선 후기 김만덕이 활동한 지역|제주||place",
+      "장수왕 천도 후 고구려 수도, 고려 서경(묘청·조위총의 난), 제너럴 셔먼호, 대성학교, 조만식 물산장려운동, 강주룡 고공 농성 지역|평양||place",
+      "고려의 수도이자 현종 때 나성이 축조되었고 조선 후기 송상이 활동하며 현대에 남북 합작 공업 지구가 조성된 지역|개성||place",
+      "거란 1차 침입 강동 6주, 흥화진 전투, 임진왜란 선조 피란지, 조선 후기 만상이 대청 무역으로 성장한 지역|의주||place",
+      "강화도 조약으로 개항되었으며 1883년 최초의 근대식 사립 학교 설립과 1929년 최대 규모 노동 총파업이 일어난 지역|원산||place",
+      "순조 때 홍경래의 난(1811)의 거점이었으며 신민회 이승훈이 오산학교를 설립한 평안도 지역|정주||place",
+      "후고구려(태봉) 궁예가 송악에서 도읍을 옮겨 수도로 삼았던 강원도 지역|철원||place"
+    ]
+  ]
 ];
 
+    const TYPE_LABELS = {"era_pre": "선사 시대", "era_jp": "일제강점기 시기", "era_compare": "시대 구분", "state": "국가", "state_pair": "국가 2개", "state_king": "나라 / 왕", "king": "왕", "person": "인물", "person_group": "인물 묶음", "org": "기구·단체", "army": "군대·부대", "system": "제도·정책", "event": "사건·운동", "invasion": "대외 항쟁", "reform": "근대 개혁", "treaty": "조약·문서", "news": "근대 신문", "book": "서적·기록", "culture": "문화·유산", "place": "지역·장소", "religion": "종교·종파", "gov": "역대 정부", "era_name": "국호·연호", "seq": "순서 배열"};
+    const KILLER_GROUPS_BY_SEC = {"prehistoric": [["구석기", "신석기", "청동기", "철기"]], "gojoseon": [["고조선", "부여", "고구려", "옥저", "동예", "삼한"], ["옥저, 동예", "부여, 고구려", "고조선, 부여", "고구려, 삼한"]], "goguryeo": [["미천왕", "고국원왕", "소수림왕", "광개토대왕", "장수왕", "영양왕"], ["연개소문", "안승", "을지문덕", "검모잠"]], "baekje": [["고이왕", "근초고왕", "개로왕", "문주왕", "무령왕", "성왕", "무왕", "의자왕"], ["복신, 도침, 흑치상지", "안승, 검모잠, 고연무", "계백, 성충, 흥수", "이사부, 거칠부, 김무력"]], "silla": [["내물 마립간", "지증왕", "법흥왕", "진흥왕", "선덕여왕", "진덕여왕"]], "samguk_find": [["고구려", "백제", "신라", "가야"], ["고구려/미천왕", "백제/근초고왕", "백제/무왕", "신라/지증왕", "신라/법흥왕", "신라/진흥왕", "신라/선덕여왕", "신라/진덕여왕"]], "nam_buk_guk": [["통일신라", "발해", "후백제", "후고구려(태봉)"], ["무열왕", "문무왕", "신문왕", "성덕왕", "혜공왕", "원성왕", "진성여왕", "경순왕"], ["원효", "의상", "혜초", "자장", "원광"], ["강수", "설총", "최치원", "김대문"], ["장보고", "김헌창", "궁예", "견훤"], ["선종", "교종", "화엄종", "법상종"], ["상경 용천부", "중경 현덕부", "동경 용원부", "서경 압록부"], ["해동성국", "동방예의지국", "대진국", "해동공자"], ["불국사 3층 석탑", "신라 민정문서", "불국사 다보탑", "화엄사 사사자 삼층석탑"], ["삼대목", "화랑세기", "계원필경", "왕오천축국전"], ["공산 전투", "고창 전투", "일리천 전투", "기벌포 전투"], ["경덕왕", "신문왕", "성덕왕", "혜공왕", "원성왕"], ["대조영", "발해 무왕", "발해 문왕", "발해 선왕"]], "goryeo": [["태조 왕건", "혜종", "광종", "경종", "성종", "현종"], ["숙종", "예종", "인종", "공민왕", "성종", "현종"], ["이자겸", "묘청", "김부식", "최충"], ["김보당", "조위총", "만적", "망이·망소이", "김사미와 효심"], ["최무선", "박위", "최영", "이성계", "기철"], ["의천", "지눌", "요세", "혜심", "균여"], ["이제현", "이색", "안향", "정몽주"], ["도방", "교정도감", "정방", "서방", "중방"], ["정동행성", "응방", "결혼도감", "정치도감", "전민변정도감", "만권당"], ["도병마사", "식목도감", "대간", "경시서", "혜민국"], ["삼별초", "별무반", "2군 6위", "주진군"], ["거란 1차 침입", "거란 2차 침입", "거란 3차 침입", "여진", "몽골 침입"], ["요동 정벌", "위화도 회군", "쌍성총관부 수복", "동북 9성 개척"], ["강화도", "쌍성총관부", "안동", "벽란도"], ["건원중보", "은병", "해동통보", "공음전", "주현과 속현"], ["삼국유사", "제왕운기", "동명왕편", "해동고승전", "직지심체요절", "농상집요", "향약구급방"], ["호복", "수시력", "팔관회", "연등회"], ["전시과", "녹과전", "과전법", "공음전"], ["병마사", "안찰사", "어사대", "대간"], ["동서대비원", "혜민국", "구제도감", "제위보"], ["향·부곡·소", "주현과 속현", "관영상점", "공음전"], ["광군", "별무반", "삼별초", "2군 6위"], ["통문관", "정동행성", "응방", "결혼도감"], ["김방경", "김윤후", "박서", "송문주"], ["안경공 창", "최충헌", "김보당", "조위총"], ["경천사지 10층 석탑", "월정사 8각 9층 석탑", "수시력", "팔관회"], ["삼국사기", "삼국유사", "제왕운기", "상정고금예문"]], "joseon_early": [["태종", "세종", "단종", "세조", "예종", "성종"], ["연산군", "중종", "명종", "성종", "세조"], ["정도전", "김종서", "조광조", "이황", "이이"], ["승정원", "의금부", "비변사", "홍문관", "사헌부", "삼사", "춘추관", "한성부"], ["집현전", "규장각", "성균관", "향교", "백운동 서원"], ["유향소", "경재소", "승문원", "주자소", "조천사"], ["칠정산", "농사직설", "삼강행실도", "동국통감", "해동제국기", "악학궤범", "동의보감", "구황촬요", "무예제보"], ["양사", "삼사", "사헌부", "홍문관"], ["향리", "유향소", "경재소", "향교"], ["동서활인서", "동평관", "간경도감", "주자소"], ["진관 체제", "저화", "부민고소금지법", "과전법"], ["혼일강리역대국도지도", "향약집성방", "국조오례의", "동국통감", "농사직설"], ["천상열차분야지도", "종묘", "몽유도원도", "고사관수도"]], "joseon_late": [["통일신라", "고려", "조선 전기", "조선 후기"], ["선조", "광해군", "인조", "효종", "현종", "숙종"], ["숙종", "경종", "영조", "정조", "순조", "철종"], ["이익", "홍대용", "유득공", "김정희", "박지원", "정약용"], ["한성근", "양헌수", "어재연", "박규수"], ["정묘호란", "병자호란", "충주 탄금대 전투", "나선 정벌"], ["이인좌의 난", "홍경래의 난", "진주 농민 봉기", "황사영 백서 사건", "제너럴 셔먼호 사건"], ["영정법", "대동법", "균역법", "선무군관포", "신해통공", "호포제", "사창제", "당백전", "공인", "세도 정치"], ["훈련도감", "어영청", "총융청", "장용영"], ["서원", "규장각 검서관", "통신사", "연행사", "비변사", "삼군부"], ["남한산성", "수원 화성", "강화도", "공산성"], ["자산어보", "열하일기", "목민심서", "무예도보통지", "가례집람", "대동여지도"], ["진경산수화", "풍속화", "거중기", "척화비", "대보단"], ["정문부", "김시민", "권율", "류성룡", "김상헌", "송시열"], ["박제가", "박지원", "정제두", "정상기", "이익", "홍대용", "유득공"], ["광교산 전투", "충주 탄금대 전투", "정묘호란", "병자호란", "나선 정벌"], ["용골산성", "남한산성", "수원 화성", "공산성"], ["결작", "선무군관포", "균역법", "대동법", "영정법", "여전론"], ["비격진천뢰", "거중기", "척화비", "대보단"], ["동국문헌비고", "속대전", "대전통편", "반계수록", "동사강목", "택리지", "지봉유설", "연려실기술", "정감록"]], "modern_open": [["강화도 조약", "조일 무역 규칙", "조미 수호 통상 조약", "조청 상민 수륙 무역 장정", "조일 통상 장정", "조프 수호 통상 조약"], ["제물포 조약", "한성 조약", "톈진 조약", "조청 상민 수륙 무역 장정"], ["한일의정서", "제1차 한일 협약", "을사늑약", "한일신협약", "기유각서"], ["헌의 6조", "대한국 국제", "여권통문", "보안법·신문지법"], ["1차 갑오개혁", "2차 갑오개혁", "을미개혁", "광무개혁"], ["임오군란", "갑신정변", "거문도 사건", "고부 농민 봉기", "국채보상운동", "105인 사건"], ["독립신문", "황성신문", "제국신문", "대한매일신보", "만세보"], ["별기군", "을미의병", "을사의병", "13도 창의군"], ["보안회", "대한자강회", "신민회", "자신회", "독립협회"], ["통리기무아문", "조사 시찰단", "영선사", "박문국", "원산학사", "육영공원", "광제원"], ["집강소", "교정청", "중추원", "통감부", "동양척식주식회사"], ["흥선대원군", "이토 히로부미", "김옥균", "안중근"], ["마젠창, 묄렌도르프", "메가타, 스티븐스", "이상설, 이준, 이위종", "안창호, 양기탁, 신채호"], ["절영도", "거문도", "강화도", "독도"], ["독립문", "경인선", "경부선", "제중원"], ["대한제국, 광무", "융희", "건양", "개국"], ["대전회통", "속대전", "대전통편", "경국대전"], ["외규장각", "덕수궁", "절영도", "거문도"], ["오페르트", "최익현", "이만손", "박성춘", "이범윤", "박승환", "흥선대원군", "이토 히로부미"], ["조영 통상 조약", "조프 수호 통상 조약", "조미 수호 통상 조약", "조일 통상 장정"], ["무위영, 장어영", "별기군", "친위대와 진위대", "13도 창의군", "을사의병"], ["보빙사", "수신사", "조사 시찰단", "영선사"], ["조선 중립화론", "화폐 정리 사업", "방곡령", "구본신참"], ["황국중앙총상회", "농광회사", "보안회", "대한자강회", "신민회"], ["용암포 사건", "거문도 사건", "임오군란", "갑신정변", "105인 사건"], ["장인환, 전명운", "이상설, 이준, 이위종", "마젠창, 묄렌도르프", "메가타, 스티븐스"], ["한성순보", "한성주보", "독립신문", "황성신문", "제국신문", "대한매일신보", "만세보"], ["기기창", "광혜원", "우정총국", "국문연구소", "박문국", "원산학사", "육영공원", "광제원"], ["전차", "경인선", "원각사", "독립문"]], "japanese_rule": [["1900년대", "1910년대", "1920년대", "1930년대 중반 이후"], ["한국독립군", "한국광복군", "조선혁명군", "조선의용대", "대조선국민군단"], ["대한광복회", "독립의군부", "의열단", "한인애국단", "대한애국청년당"], ["신간회", "근우회", "조선형평사", "조선노농총동맹", "백산상회", "조선건국동맹"], ["조선어연구회", "조선어학회", "진단학회", "토월회"], ["흥사단", "대한인국민회", "신민회", "구미위원부"], ["무오 독립 선언", "2·8 독립 선언", "3·1 운동", "6·10 만세 운동", "제암리 학살 사건", "청산리 대첩"], ["물산 장려 운동", "민립대학 설립 운동", "브나로드 운동", "농촌 진흥 운동", "암태도 소작 쟁의", "원산 총파업", "조선학 운동"], ["신채호", "백남운", "박은식", "한용운", "나운규", "강주룡"], ["대종교", "천도교", "천주교", "불교", "개신교"], ["서간도", "북간도", "연해주", "멕시코"], ["삼균주의", "연통제와 교통국", "독립공채", "구미위원부"], ["남면북양 정책", "산미 증식 계획", "농촌 진흥 운동", "토지 조사 사업"], ["국민대표회의", "광주 학생 항일 운동", "6·10 만세 운동", "3·1 운동"], ["육군 주만 참의부", "북로군정서군", "대한독립군", "한국독립군", "조선혁명군", "조선의용대", "한국광복군"], ["상하이", "하와이", "서간도", "북간도", "연해주", "멕시코"], ["조선 혁명 간부 학교", "신흥무관학교", "조선사편수회", "진단학회", "조선어학회"], ["윤봉길", "이봉창", "박재혁", "안중근"], ["박은식", "신채호", "백남운", "정인보", "한용운"], ["원불교", "개신교", "대종교", "천도교", "천주교", "불교"], ["동아일보", "조선일보", "대한매일신보", "만세보"], ["단성사", "원각사", "미쓰코시 백화점", "경성 방송국"], ["상록수", "조선상고사", "한국통사", "조선사회경제사"], ["미쓰야 협정", "2·8 독립 선언", "무오 독립 선언", "조선 혁명 선언"]], "contemporary": [["이승만 정부", "윤보선·장면 정부", "박정희 정부", "전두환 정부", "노태우 정부", "김영삼 정부", "김대중 정부", "노무현 정부", "김대중·노무현 정부"], ["4·19 혁명", "6·3 시위", "전태일 분신 사건", "개헌 청원 100만 인 서명 운동", "3·1 민주 구국 선언", "5·18 광주 민주화 운동", "6월 민주 항쟁"], ["7·4 남북 공동 성명", "남북 기본 합의서", "6·15 남북 공동 선언", "10·4 남북 정상 선언"], ["조선건국준비위원회", "조선건국동맹", "반민특위", "좌우합작위원회"], ["귀속 재산 처리법", "농지 개혁법", "반민족 행위 처벌법", "금융실명제"], ["이승만 정부", "허정 과도 정부", "윤보선·장면 정부", "박정희 정부", "전두환 정부", "노태우 정부", "김영삼 정부", "김대중 정부", "노무현 정부", "이명박 정부", "문재인 정부"], ["부마 민주 항쟁", "4·19 혁명", "5·18 광주 민주화 운동", "6월 민주 항쟁", "6·3 시위"], ["한미 상호 방위 조약", "7·4 남북 공동 성명", "남북 기본 합의서", "6·15 남북 공동 선언"]], "liberation": [["조선건국동맹", "조선건국준비위원회", "좌우합작위원회", "한국민주당", "신한공사", "제헌 국회"], ["모스크바 3국 외상 회의", "미소 공동 위원회", "정읍 발언", "남북 협상"], ["제주 4·3 사건", "여수·순천 10·19 사건", "5·10 총선거", "남북 협상"]], "appendix_people": [["박규수", "김홍집", "홍영식", "김옥균", "유길준", "서재필"], ["최익현", "임병찬", "박상진", "안중근"], ["헐버트", "베델", "서재필", "유길준"], ["조만식", "이상재", "안창호", "이상설", "이회영"], ["신채호", "박은식", "백남운", "정인보"], ["홍범도", "김좌진", "양세봉", "지청천", "김원봉"], ["김구", "김규식", "여운형", "조봉암"]], "appendix_region": [["공주", "부여", "익산", "전주"], ["충주", "청주", "서울", "강화"], ["나주", "강진", "순천", "완도"], ["대구", "안동", "경주", "영주"], ["울산", "부산", "진주", "제주"], ["평양", "개성", "의주", "원산", "정주", "철원"]]};
+    const EXTRA_EXPLANATIONS = {"부여, 고구려": "부여와 고구려는 마가·우가 등 여러 '가(加)'와 제가 회의 등 연맹 왕국 체제를 갖추었다.", "고조선, 부여": "고조선과 부여는 만주·요령과 한반도 북부에서 일찍 성립한 고대 국가들이다.", "고구려, 삼한": "고구려는 5부족 연맹체(동맹), 삼한은 마한·진한·변한(천군과 소도)으로 발전하였다.", "미천왕": "고구려 왕으로 서안평을 점령하고 낙랑군·대방군을 축출하여 영토를 확장하였다.", "고국원왕": "고구려 왕으로 백제 근초고왕의 평양성 공격을 막다 전사하였다.", "영양왕": "고구려 왕으로 을지문덕의 살수 대첩을 통해 수나라의 대규모 침략을 격퇴하였다.", "을지문덕": "고구려 장군으로 수 양제의 침략 때 살수 대첩(612)에서 크게 승리하였다.", "검모잠": "고구려 멸망 후 한성(재령)에서 안승을 왕으로 추대하며 고구려 부흥 운동을 이끌었다.", "고이왕": "백제 왕으로 한강 유역을 장악하고 6좌평 16관등제와 관복 제도를 마련하였다.", "안승, 검모잠, 고연무": "고구려 멸망 이후 고구려 부흥 운동을 이끈 대표 인물들이다.", "계백, 성충, 흥수": "백제 의자왕 말기 나당 연합군에 맞서거나 국정을 보좌한 충신들이다.", "이사부, 거칠부, 김무력": "신라 지증왕~진흥왕 대 영토 확장과 국사 편찬에 활약한 인물들이다.", "내물 마립간": "신라 왕으로 김씨 왕위 세습을 확립하고 광개토대왕의 도움으로 왜구를 격퇴하였다.", "진덕여왕": "신라 여왕으로 최고 행정 기구인 집사부를 설치하고 나당 동맹 체결을 추진하였다.", "후백제": "견훤이 완산주(전주)를 도읍으로 건국한 후삼국 시대의 국가이다.", "후고구려(태봉)": "궁예가 송악·철원을 중심으로 건국하고 광평성 등을 설치한 국가이다.", "무열왕": "김춘추로, 당과 나당 동맹을 맺고 백제를 멸망시키며 최초의 진골 출신 왕이 되었다.", "자장": "선덕여왕 때 황룡사 9층 목탑 건립을 건의한 신라의 승려이다.", "원광": "신라 진평왕 때 세속 5계와 수나라에 보낸 걸사표를 지은 승려이다.", "김대문": "통일신라 진골 출신 학자로 화랑세기, 고승전, 계림잡전 등을 저술하였다.", "교종": "경전 연구와 교리 이해를 중시하며 진골 귀족층의 지지를 받은 불교 종파이다.", "화엄종": "의상이 개창하였으며 '하나가 곧 전체'라는 화엄 사상을 바탕으로 왕권 강화에 기여하였다.", "법상종": "진표가 중심으로 삼은 불교 종파로 미륵 신앙과 유식 사상을 강조하였다.", "중경 현덕부": "발해의 5경 중 하나로 문왕이 상경으로 옮기기 전 잠시 도읍으로 삼았던 곳이다.", "동경 용원부": "발해의 5경 중 하나로 일본으로 가는 교통로(일본도)의 거점이었다.", "서경 압록부": "발해의 5경 중 하나로 당으로 가는 교통로(조공도)의 거점이었다.", "동방예의지국": "중국에서 우리나라를 예의 바른 나라로 일컬어 부르던 전통적 호칭이다.", "대진국": "대조영이 처음 발해를 세웠을 때 사용한 초기 국호(진국)이다.", "해동공자": "고려 문종 때 사학 12도의 시초인 문헌공도를 세운 최충을 일컫는 별칭이다.", "불국사 다보탑": "불국사 대웅전 앞 석가탑과 마주 서 있는 화려하고 독창적인 석탑이다.", "화엄사 사사자 삼층석탑": "네 마리 사자가 탑신을 받치고 있는 통일신라 후기의 대표적인 이형 석탑이다.", "화랑세기": "통일신라 김대문이 화랑들의 전기를 모아 저술한 역사서이다.", "계원필경": "최치원이 당에서 지은 시와 글을 모아 귀국 후 편찬한 문집이다.", "왕오천축국전": "신라 승려 혜초가 인도와 중앙아시아를 순례하고 남긴 기행문이다.", "인종": "고려 왕으로 이자겸의 난과 묘청의 서경 천도 운동이 일어났다.", "공민왕": "고려 말 반원 자주 정책을 추진해 쌍성총관부를 수복하고 전민변정도감을 설치하였다.", "정몽주": "고려 말 온건파 신진 사대부로 선죽교에서 이방원 측에 피살되었다.", "서방": "최우가 문신들을 등용해 숙위와 정치 자문을 맡기기 위해 설치한 기구이다.", "중방": "상장군·대장군 등 무신들이 모여 회의하던 기구로 무신정변 초기 최고 권력 기구였다.", "식목도감": "고려의 법제와 격식을 제정·논의하던 재추 중심의 독자적 회의 기구이다.", "별무반": "고려 숙종 때 윤관의 건의로 여진 정벌을 위해 편성한 특수 부대(신기·신보·항마군)이다.", "2군 6위": "고려의 중앙군으로 왕실 호위(2군)와 수도 경비·국경 방어(6위)를 담당하였다.", "주진군": "고려의 지방군 중 북계와 동계(양계)에 상주하며 국경을 수비한 군대이다.", "위화도 회군": "1388년 이성계가 요동 정벌 도중 압록강 위화도에서 군대를 돌려 정권을 장악한 사건이다.", "쌍성총관부 수복": "공민왕이 유인우 등을 보내 원에 빼앗겼던 철령 이북의 영토를 되찾은 사건이다.", "동북 9성 개척": "고려 예종 때 윤관이 별무반을 이끌고 여진을 몰아낸 뒤 축조한 9개의 성이다.", "해동통보": "고려 숙종 때 주전도감에서 발행한 동전 화폐이다.", "연등회": "고려 시대 부처의 공덕을 기리며 연등을 켜고 복을 빌던 국가적 불교 행사이다.", "영조": "조선 후기 왕으로 탕평책, 균역법 실시, 서원 정리, 속대전 편찬을 추진하였다.", "순조": "조선 후기 왕으로 안동 김씨 세도 정치가 시작되고 신유박해와 홍경래의 난이 일어났다.", "박지원": "조선 후기 북학파 실학자로 『열하일기』를 저술하고 수레·선박·화폐 유통을 강조하였다.", "정약용": "조선 후기 실학 집대성자로 거중기 설계, 여전론 제시, 『목민심서』·『경세유표』를 저술하였다.", "박규수": "평양 감사로 제너럴 셔먼호 사건을 처리했고 훗날 초기 개화 사상 형성에 기여하였다.", "병자호란": "1636년 청 태종의 침략으로 인조가 남한산성에서 항전하다 삼전도에서 항복한 전쟁이다.", "어영청": "조선 후기 5군영 중 하나로 효종 때 북벌 운동의 핵심 부대로 육성되었다.", "총융청": "조선 인조 때 수도 외곽과 경기 북부(북한산성 일대) 방어를 위해 설치한 군영이다.", "장용영": "정조가 왕권 강화와 수원 화성 수비를 위해 창설한 국왕 친위 부대이다.", "공산성": "인조가 이괄의 난 때 피란했던 충남 공주의 산성(백제 웅진성)이다.", "통일신라": "삼국 통일 이후 9주 5소경·9서당 10정·민정문서·울산항 국제 무역 등이 발달한 시기이다.", "조선 전기": "과전법·직전법, 농사직설 편찬, 시전 상인 중심의 관영 수공업·억상 정책이 전개된 시기이다.", "을사늑약": "1905년 일제가 대한제국의 외교권을 박탈하고 통감부를 설치한 불평등 조약이다.", "을미의병": "1895년 을미사변과 단발령에 반발해 유인석·이소응 등 위정척사 계열 양반 유생이 일으킨 의병이다.", "독립협회": "1896년 서재필 등이 창립해 독립문 건립, 만민공동회, 헌의 6조 채택을 전개하였다.", "김옥균": "급진 개화파의 중심 인물로 1884년 우정총국 개국 축하연에서 갑신정변을 주도하였다.", "안중근": "1909년 중국 하얼빈역에서 초대 통감 이토 히로부미를 사살한 독립운동가이다.", "메가타, 스티븐스": "제1차 한일 협약(1904)으로 파견된 일본인 재정 고문(메가타)과 친일 미국인 외교 고문(스티븐스)이다.", "안창호, 양기탁, 신채호": "1907년 비밀결사 신민회를 결성해 실력 양성과 국외 독립운동 기지 건설을 추진한 인물들이다.", "거문도": "1885년 영국이 러시아 남하 견제를 구실로 2년간 불법 점령한 전남 여수의 섬이다.", "독도": "대한제국 칙령 제41호(1900)로 울도군 관할임이 명문화된 대한민국 고유 영토이다.", "경부선": "1905년 일제가 러일 전쟁 군수 물자 수송을 위해 서울~부산 간 개통한 철도이다.", "제중원": "1885년 알렌의 건의로 설립된 우리나라 최초의 근대식 서양 병원(광혜원)이다.", "건양": "을미개혁(1896) 당시 태양력 도입과 함께 제정되어 사용된 연호이다.", "개국": "1차 갑오개혁(1894) 당시 청의 연호를 폐지하고 조선 건국 원년을 기준으로 채택한 연호이다.", "1900년대": "을사늑약·한일신협약 등 일제의 국권 침탈과 의병·애국계몽운동이 전개된 시기(국권 피탈기)이다.", "1910년대": "무단통치기: 헌병 경찰제, 조선 태형령, 토지 조사 사업, 회사령(허가제)이 시행되었다.", "1920년대": "문화통치기: 보통 경찰제, 산미 증식 계획, 회사령 폐지(신고제), 치안 유지법(1925)이 시행되었다.", "1930년대 중반 이후": "민족말살통치기: 황국신민서사 암송, 신사 참배, 국가 총동원법, 미곡 공출제, 징용·징병이 강요되었다.", "구미위원부": "대한민국 임시정부가 미국 워싱턴에 설치하여 이승만을 중심으로 대미 외교와 독립공채 발행을 맡은 기구이다.", "박은식": "『한국통사』·『한국독립운동지혈사』를 저술하고 국혼(國魂)을 강조한 민족주의 역사학자이자 임시정부 2대 대통령이다.", "불교": "한용운이 『조선불교유신론』을 쓰고 사찰령 폐지 운동을 전개하는 등 민족 불교 수호에 힘썼다.", "개신교": "3·1 운동과 물산 장려 운동에 참여하고 일제 말기 신사 참배 거부 운동을 전개하였다.", "독립공채": "대한민국 임시정부가 독립운동 자금을 마련하기 위해 국내외 동포들에게 발행한 채권이다.", "남북 기본 합의서": "1991년 노태우 정부 시기 채택되어 남북 관계를 '통일을 지향하는 특수 관계'로 규정한 합의서이다.", "6·15 남북 공동 선언": "2000년 김대중 정부 최초의 남북 정상 회담에서 채택된 합의 문서로 개성공단·이산가족 상봉의 계기가 되었다.", "10·4 남북 정상 선언": "2007년 노무현 정부 제2차 남북 정상 회담에서 채택되어 서해 평화 협력 특별지대 등을 합의한 선언이다.", "반민특위": "1948년 제헌 국회가 친일 반민족 행위자를 조사·처벌하기 위해 설치한 특별 위원회이다.", "좌우합작위원회": "1946년 여운형·김규식 등 중도 세력이 통일 임시정부 수립을 목표로 좌우합작 7원칙을 발표한 기구이다.", "농지 개혁법": "1949년 이승만 정부에서 유상 매수·유상 분배 원칙(가구당 3정보 상한)으로 제정한 법령이다.", "반민족 행위 처벌법": "1948년 제헌 국회에서 친일파 청산과 반민특위 구성을 위해 제정한 법률이다.", "금융실명제": "1993년 김영삼 정부가 실명으로만 금융 거래를 하도록 전면 실시한 경제 개혁 조치이다.", "기벌포 전투": "676년 신라군이 당의 수군을 격파하며 나당 전쟁에서 최종 승리한 전투이다.", "안찰사": "고려 시대 일반 행정 구역인 5도에 파견되어 지방관을 감찰한 외관이다.", "월정사 8각 9층 석탑": "강원 평창에 있는 고려 전기의 대표적인 다각 다층 석탑(송나라 영향)이다.", "과전법": "고려 말(1391) 신진 사대부가 경기 지역 토지에 한해 전·현직 관리에게 수조권을 지급한 토지 제도이다.", "경국대전": "조선 성종 때 완성·반포된 조선의 기본 통치 법전이다.", "방곡령": "개정 조일 통상 장정(1883)에 근거해 1개월 전 사전 통보 후 곡물 유출을 일시 금지한 조치(함경도·황해도 시행)이다.", "구본신참": "대한제국 광무개혁의 기본 원칙으로 '옛 것을 근본으로 삼고 새 것을 참작한다'는 뜻이다.", "산미 증식 계획": "1920년대 일제가 일본의 식량 부족 해결을 위해 실시했으나 생산량보다 수탈량이 많아 조선 식량난이 심화되었다.", "토지 조사 사업": "1910년대 일제가 기한부 신고제를 적용해 미신고 토지와 공유지를 총독부 소유로 약탈한 사업이다.", "신흥무관학교": "신민회 이회영 등이 서간도 삼원보에 세운 신흥강습소가 발전한 독립군 양성 학교이다.", "조선일보": "1920년 문화통치 시기 동아일보와 함께 창간된 민간 신문으로 문자 보급 운동을 전개하였다.", "미쓰코시 백화점": "일제강점기 경성(서울)에 세워져 근대 소비 문화와 모던 걸·모던 보이를 상징한 백화점이다.", "경성 방송국": "1927년 일제강점기 우리나라 최초로 라디오 방송을 시작한 방송국이다.", "조선상고사": "신채호가 역사를 '아(我)와 비아(非我)의 투쟁'으로 정의하며 저술한 민족주의 역사서이다.", "한국통사": "박은식이 일제의 침략 과정을 서술하며 나라의 정신인 '국혼(國魂)'을 강조한 역사서이다.", "조선사회경제사": "백남운이 세계사의 보편적 발전 법칙에 따라 한국사를 서술해 일제의 정체성론을 반박한 저서이다.", "조선 혁명 선언": "1923년 신채호가 작성하여 의열단의 폭력·민중 직접 혁명 행동 지침이 된 선언문이다.", "제위보": "고려 광종 때 기금의 이자로 빈민을 구휼하기 위해 설치한 빈민 구제 기금이다.", "김윤후": "대몽 항쟁 시기 용인 처인성에서 몽골 장수 살리타를 사살하고 충주성 전투에서도 활약한 승장이다.", "박서": "몽골의 1차 침입 당시 귀주성에서 끝까지 저항하며 몽골군을 막아낸 고려 장수이다.", "송문주": "대몽 항쟁 시기 죽주성에서 몽골군의 공격을 격퇴한 고려의 방호별감이다.", "최충헌": "이의민을 제거하고 최씨 무신 정권을 열어 봉사 10조를 올리고 교정도감을 설치한 인물이다."};
+    const KEEP_PARENS = new Set([
+      "(국가 2개)", "(加)", "(나라/왕)", "(最古)", "(인물)", "(종파)",
+      "(침입 민족)", "(전쟁)", "(왕)", "(시기)", "(정부)"
+    ]);
 
-    // 🔹 여기서 id, category 자동 부여
-    const questionBank = rawQuestions.map((q, idx) => ({
-      id: idx + 1,
-      category: DEFAULT_CATEGORY,
-      ...q
+    function stripParen(str) {
+      return str.replace(/\s*\([^)]*\)/g, "").trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 2. 상태 관리 및 로컬 스토리지 연동
+    // =========================================================================
+    const studyData = COMPACT_DB.map(entry => ({
+      id: entry[0],
+      shortTitle: entry[1],
+      title: entry[2],
+      questions: entry[3].map((row, idx) => {
+        const parts = row.split("|");
+        const ans = parts[1];
+        return {
+          num: idx + 1,
+          q: parts[0],
+          a: ans,
+          base: stripParen(ans),
+          options: parts[2] ? parts[2].split(";;") : null,
+          type: parts[3] || "org"
+        };
+      })
     }));
 
-    // ===== 상태 관리 =====
-    let mode = "quiz"; // "quiz" or "recall"
-    let currentIndex = 0;
-    let filteredQuestions = [...questionBank];
-    let score = 0;
-    let correctCount = 0;
-    let answeredCount = 0;
-    let combo = 0;
-    let bestCombo = 0;
-    let wrongNote = [];
+    const TOTAL_COUNT = studyData.reduce((acc, c) => acc + c.questions.length, 0);
 
-    const categorySelect = document.getElementById("categorySelect");
-    const categoryChip = document.getElementById("categoryChip");
-    const questionTextEl = document.getElementById("questionText");
-    const optionsListEl = document.getElementById("optionsList");
-    const qIndexEl = document.getElementById("qIndex");
-    const feedbackEl = document.getElementById("feedback");
-    const checkBtn = document.getElementById("checkBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    const shuffleBtn = document.getElementById("shuffleBtn");
-    const statProgressEl = document.getElementById("statProgress");
-    const statCountEl = document.getElementById("statCount");
-    const statAccuracyEl = document.getElementById("statAccuracy");
-    const statScoreEl = document.getElementById("statScore");
-    const statComboEl = document.getElementById("statCombo");
-    const statBestComboEl = document.getElementById("statBestCombo");
-    const wrongListEl = document.getElementById("wrongList");
-    const modeQuizBtn = document.getElementById("modeQuiz");
-    const modeRecallBtn = document.getElementById("modeRecall");
-    const recallRow = document.getElementById("recallRow");
-    const recallInput = document.getElementById("recallInput");
-    const recallCheckBtn = document.getElementById("recallCheckBtn");
+    let studyMode = "all";       // 'all' | 'wrong' | 'star'
+    let viewMode = "list";       // 'list' | 'typing' | 'flashcard' | 'quiz'
+    let activeEra = "all";       // 'all' or cat.id
+    let statusFilter = "all";    // 'all' | 'ungraded' | 'wrong' | 'correct'
+    let searchQuery = "";
+    let isShuffled = false;
+    let globalChosung = false;
+    let autoHideHeader = true;
 
-    function shuffleArray(array) {
-      for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
+    let revealedSet = new Set();
+    let chosungSet = new Set();
+    let gradeMap = {};           // { qId: 'correct' | 'wrong' }
+    let streakMap = {};          // { qId: number }
+    let starSet = new Set();
+    let typingMap = {};          // { qId: { val, ok } }
+    let shuffleMap = {};
+
+    // 플래시카드 & 퀴즈 상태 (틀린 문제 즉시 재등장 큐 포함)
+    let deckIdx = 0;
+    let cardFlipped = false;
+    let quizSubMode = "basic";   // 'basic' | 'advanced'
+    let quizCombo = 0;
+    let quizAnswered = null;
+    let quizAnsweredIdx = null;
+    let quizRetryGap = null;
+    let quizQueue = [];
+    let quizPos = 0;
+    let quizQueueSignature = "";
+    let quizOptionsCache = { key: null, mode: "basic", isNegative: false, list: [] };
+
+    const KEY_GRADES = "hanneunggeom_2026_grades_v2";
+    const KEY_STREAKS = "hanneunggeom_2026_streaks_v1";
+    const KEY_STARS = "hanneunggeom_2026_stars_v1";
+    const KEY_THEME = "hanneunggeom_2026_theme";
+    const KEY_QSUB = "hanneunggeom_2026_quiz_submode";
+
+    function qIdOf(catId, num) {
+      return catId + "_" + num;
+    }
+
+    const CHOSUNG = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+    function toChosung(str) {
+      let out = "";
+      for (let i = 0; i < str.length; i++) {
+        const c = str.charCodeAt(i) - 44032;
+        if (c >= 0 && c < 11172) out += CHOSUNG[Math.floor(c / 588)];
+        else out += str.charAt(i);
       }
+      return out;
     }
 
-    function resetStats() {
-      score = 0;
-      correctCount = 0;
-      answeredCount = 0;
-      combo = 0;
-      bestCombo = 0;
-      wrongNote = [];
-      updateStats();
-      renderWrongList();
-    }
+    function checkTypingMatch(userStr, ansStr) {
+      if (!userStr || !userStr.trim()) return false;
+      const clean = s => s.toLowerCase().replace(/\s+/g, "").replace(/[『』「」"'\[\]·\-\.]/g, "");
+      const u = clean(userStr);
+      if (u === clean(ansStr)) return true;
 
-    // 🔹 카테고리는 이제 소아물리 하나라서 아주 단순화
-    function applyFilter() {
-      filteredQuestions = [...questionBank];
-      categoryChip.textContent = DEFAULT_CATEGORY;
-      shuffleArray(filteredQuestions);
-      currentIndex = 0;
-      resetStats();
-      renderQuestion();
-    }
+      const noParen = clean(ansStr.replace(/\([^)]*\)/g, ""));
+      if (noParen && u === noParen) return true;
 
-    function renderQuestion() {
-      if (filteredQuestions.length === 0) {
-        questionTextEl.textContent =
-          "해당 파트에 등록된 문제가 없습니다. questionBank에 문제를 추가해 주세요.";
-        optionsListEl.innerHTML = "";
-        qIndexEl.textContent = "문제 0 / 0";
-        feedbackEl.textContent = "";
-        checkBtn.disabled = true;
-        nextBtn.disabled = true;
-        return;
+      const m = ansStr.match(/\(([^)]+)\)/);
+      if (m && clean(m[1]) === u) return true;
+
+      if (ansStr.indexOf("→") !== -1) {
+        const cMap = {"①":"1","②":"2","③":"3","④":"4","⑤":"5","⑥":"6","⑦":"7","⑧":"8","⑨":"9","⑩":"10","⑪":"11","⑫":"12"};
+        const norm = str => {
+          let r = str;
+          Object.keys(cMap).forEach(k => { r = r.split(k).join(cMap[k]); });
+          return r.replace(/[^0-9]/g, "");
+        };
+        const uSeq = norm(userStr);
+        const aSeq = norm(ansStr);
+        if (uSeq.length >= 3 && uSeq === aSeq) return true;
       }
-      checkBtn.disabled = false;
-      const q = filteredQuestions[currentIndex];
-      qIndexEl.textContent = `문제 ${currentIndex + 1} / ${filteredQuestions.length}`;
-      questionTextEl.textContent = q.question;
-      feedbackEl.textContent = "";
-      feedbackEl.className = "";
-      nextBtn.disabled = true;
-      optionsListEl.innerHTML = "";
+      return false;
+    }
 
-      if (mode === "quiz") {
-        optionsListEl.style.display = "flex";
-        recallRow.style.display = "none";
-        q.options.forEach((opt, idx) => {
-          const li = document.createElement("li");
-          li.className = "option-item";
-          li.dataset.index = idx + 1;
-          li.innerHTML = `
-            <span class="option-label">${idx + 1}.</span>
-            <div class="option-text">
-              <label>
-                <input type="radio" name="option" value="${idx + 1}" />
-                ${opt}
-              </label>
-            </div>
-          `;
-          li.addEventListener("click", () => {
-            const radio = li.querySelector("input[type=radio]");
-            radio.checked = true;
+    function loadState() {
+      try {
+        const g = localStorage.getItem(KEY_GRADES);
+        if (g) gradeMap = JSON.parse(g);
+        const st = localStorage.getItem(KEY_STREAKS);
+        if (st) streakMap = JSON.parse(st);
+        const sr = localStorage.getItem(KEY_STARS);
+        if (sr) starSet = new Set(JSON.parse(sr));
+        const th = localStorage.getItem(KEY_THEME);
+        if (th === "light") {
+          document.body.classList.add("light");
+          document.getElementById("themeBtn").textContent = "🌙 다크";
+        }
+        const qs = localStorage.getItem(KEY_QSUB);
+        if (qs === "basic" || qs === "advanced") quizSubMode = qs;
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(KEY_GRADES, JSON.stringify(gradeMap));
+        localStorage.setItem(KEY_STREAKS, JSON.stringify(streakMap));
+        localStorage.setItem(KEY_STARS, JSON.stringify(Array.from(starSet)));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 3. 필터링 및 UI 렌더링
+    // =========================================================================
+    function getFilteredSections() {
+      const targetCats = activeEra === "all" ? studyData : studyData.filter(c => c.id === activeEra);
+      const qLower = searchQuery.trim().toLowerCase();
+
+      return targetCats.map(cat => {
+        let list = cat.questions.slice();
+
+        if (isShuffled && shuffleMap[cat.id]) {
+          const order = shuffleMap[cat.id];
+          list.sort((a, b) => order.indexOf(a.num) - order.indexOf(b.num));
+        }
+
+        if (studyMode === "wrong") {
+          list = list.filter(q => gradeMap[qIdOf(cat.id, q.num)] === "wrong");
+        } else if (studyMode === "star") {
+          list = list.filter(q => starSet.has(qIdOf(cat.id, q.num)));
+        } else {
+          if (statusFilter === "ungraded") list = list.filter(q => !gradeMap[qIdOf(cat.id, q.num)]);
+          else if (statusFilter === "wrong") list = list.filter(q => gradeMap[qIdOf(cat.id, q.num)] === "wrong");
+          else if (statusFilter === "correct") list = list.filter(q => gradeMap[qIdOf(cat.id, q.num)] === "correct");
+        }
+
+        if (qLower) {
+          list = list.filter(q => {
+            const inQ = q.q.toLowerCase().indexOf(qLower) !== -1;
+            const inA = q.a.toLowerCase().indexOf(qLower) !== -1;
+            const inOpt = q.options ? q.options.some(o => o.toLowerCase().indexOf(qLower) !== -1) : false;
+            return inQ || inA || inOpt;
           });
-          optionsListEl.appendChild(li);
-        });
-      } else {
-        // 암기모드
-        optionsListEl.style.display = "none";
-        recallRow.style.display = "flex";
-        recallInput.value = "";
-      }
+        }
+
+        return {
+          id: cat.id,
+          shortTitle: cat.shortTitle,
+          title: cat.title,
+          totalCount: cat.questions.length,
+          allQuestions: cat.questions,
+          filtered: list
+        };
+      }).filter(sec => sec.filtered.length > 0);
     }
 
-    function getSelectedOption() {
-      const radios = document.querySelectorAll("input[name='option']");
-      for (const r of radios) {
-        if (r.checked) return parseInt(r.value, 10);
+    function getFlatDeck() {
+      const secs = getFilteredSections();
+      const deck = [];
+      secs.forEach(sec => {
+        sec.filtered.forEach(item => {
+          deck.push({ sec, item, qId: qIdOf(sec.id, item.num) });
+        });
+      });
+      return deck;
+    }
+
+    function updateDashboardUI() {
+      let oCnt = 0, xCnt = 0;
+      Object.keys(gradeMap).forEach(k => {
+        if (gradeMap[k] === "correct") oCnt++;
+        else if (gradeMap[k] === "wrong") xCnt++;
+      });
+      const uCnt = Math.max(0, TOTAL_COUNT - oCnt - xCnt);
+      const sCnt = starSet.size;
+      const doneCnt = oCnt + xCnt;
+      const rate = Math.round((doneCnt / TOTAL_COUNT) * 100);
+
+      document.getElementById("totalCountBadge").textContent = "한능검 81회 완전판 · 총 " + TOTAL_COUNT + "문항";
+      document.getElementById("statO").textContent = oCnt;
+      document.getElementById("statX").textContent = xCnt;
+      document.getElementById("statS").textContent = sCnt;
+      document.getElementById("statU").textContent = uCnt;
+      document.getElementById("statRate").textContent = "진행률 " + rate + "% (" + doneCnt + "/" + TOTAL_COUNT + ")";
+
+      document.getElementById("barO").style.width = ((oCnt / TOTAL_COUNT) * 100) + "%";
+      document.getElementById("barX").style.width = ((xCnt / TOTAL_COUNT) * 100) + "%";
+
+      document.getElementById("badgeAll").textContent = TOTAL_COUNT;
+      document.getElementById("badgeWrong").textContent = xCnt;
+      document.getElementById("badgeStar").textContent = sCnt;
+      document.getElementById("quickWrongCount").textContent = xCnt;
+
+      // 탭 활성화 표시
+      document.getElementById("tabAll").className = "main-tab-btn" + (studyMode === "all" ? " active-all" : "");
+      document.getElementById("tabWrong").className = "main-tab-btn" + (studyMode === "wrong" ? " active-wrong" : "");
+      document.getElementById("tabStar").className = "main-tab-btn" + (studyMode === "star" ? " active-star" : "");
+
+      document.getElementById("wrongBanner").className = "mode-banner banner-wrong" + (studyMode === "wrong" ? "" : " is-hidden");
+      document.getElementById("starBanner").className = "mode-banner banner-star" + (studyMode === "star" ? "" : " is-hidden");
+      document.getElementById("statusFilterWrap").className = "toolbar-group" + (studyMode === "all" ? "" : " is-hidden");
+
+      // 4가지 학습방식 버튼
+      ["list", "typing", "flashcard", "quiz"].forEach(m => {
+        document.getElementById("vm_" + m).className = "method-btn" + (viewMode === m ? " active" : "");
+      });
+
+      // 상태 필터 버튼
+      ["all", "ungraded", "wrong", "correct"].forEach(sf => {
+        document.getElementById("sf_" + sf).className = "filter-pill" + (statusFilter === sf ? " active" : "");
+      });
+
+      // 초성 & 섞기 버튼
+      const chBtn = document.getElementById("chosungAllBtn");
+      chBtn.className = "btn-amber" + (globalChosung ? " on" : "");
+      chBtn.textContent = globalChosung ? "💡 초성 힌트 ON" : "💡 초성 힌트 OFF";
+
+      const shBtn = document.getElementById("shuffleBtn");
+      shBtn.textContent = isShuffled ? "🔀 원래 순서로" : "🔀 순서 섞기";
+    }
+
+    function renderEraTabs() {
+      const wrap = document.getElementById("eraTabsContainer");
+      let modeTotal = 0;
+
+      const tabs = studyData.map(cat => {
+        let cnt = cat.questions.length;
+        if (studyMode === "wrong") {
+          cnt = cat.questions.filter(q => gradeMap[qIdOf(cat.id, q.num)] === "wrong").length;
+        } else if (studyMode === "star") {
+          cnt = cat.questions.filter(q => starSet.has(qIdOf(cat.id, q.num))).length;
+        }
+        modeTotal += cnt;
+        return { id: cat.id, name: cat.shortTitle, count: cnt };
+      });
+
+      const firstTitle = studyMode === "wrong" ? "오답 전체" : (studyMode === "star" ? "별표 전체" : "전 시대 보기");
+      const allTabs = [{ id: "all", name: firstTitle, count: modeTotal }].concat(tabs);
+
+      wrap.innerHTML = allTabs.map(t => {
+        const isAct = activeEra === t.id;
+        const actCls = isAct ? (studyMode === "wrong" ? " active-wrong" : " active") : "";
+        return `<button class="era-btn${actCls}" onclick="selectEra('${t.id}')">${t.name} <span>(${t.count})</span></button>`;
+      }).join("");
+    }
+
+    function renderSingleQuestionHTML(sec, item) {
+      const qId = qIdOf(sec.id, item.num);
+      const isRev = revealedSet.has(qId);
+      const showHint = globalChosung || chosungSet.has(qId);
+      const grade = gradeMap[qId];
+      const streak = streakMap[qId] || 0;
+      const isStar = starSet.has(qId);
+      const hasOpt = item.options && item.options.length > 0;
+
+      let tagHTML = "";
+      if (grade === "correct") {
+        const sTxt = streak >= 3 ? "🔥" + streak + "회독" : (streak >= 2 ? "✓" + streak + "회독" : "맞음");
+        tagHTML = `<span class="status-tag tag-o">${sTxt}</span>`;
+      } else if (grade === "wrong") {
+        tagHTML = `<span class="status-tag tag-x">오답</span>`;
+      }
+
+      const optHTML = hasOpt ? `<div class="seq-options">${item.options.map(o => `<div>${o}</div>`).join("")}</div>` : "";
+
+      let rightHTML = "";
+      if (viewMode === "typing") {
+        const tInfo = typingMap[qId];
+        const inpCls = tInfo ? (tInfo.ok ? " correct" : " wrong") : "";
+        const ph = showHint ? "초성: " + toChosung(item.a) : (hasOpt ? "번호 순서 (예: 4132)" : "정답 입력 후 Enter");
+        const valEsc = tInfo ? tInfo.val.replace(/"/g, "&quot;") : "";
+        rightHTML = `
+          <div class="typing-row">
+            <input id="inp-${qId}" type="text" class="typing-input${inpCls}" value="${valEsc}" placeholder="${ph}" onkeydown="if(event.key==='Enter')submitTyping('${qId}')">
+            <button class="btn-primary" onclick="submitTyping('${qId}')">채점</button>
+            <button onclick="toggleOneChosung('${qId}', event)" title="초성 힌트">💡</button>
+            ${(isRev || tInfo) ? `<span style="font-size:12px;font-weight:900;color:var(--amber);">정답: ${item.a}</span>` : ""}
+          </div>
+        `;
+      } else {
+        let slotText = "👆 정답 보기";
+        let slotCls = "ans-slot";
+        if (isRev) {
+          slotText = item.a;
+          slotCls += " revealed";
+        } else if (showHint) {
+          slotText = "💡 " + toChosung(item.a);
+          slotCls += " hint-mode";
+        }
+
+        rightHTML = `
+          <div class="q-right">
+            <button onclick="toggleOneChosung('${qId}', event)" title="초성 힌트">💡</button>
+            <button class="${slotCls}" onclick="toggleAnswer('${qId}')">
+              <span>(</span>
+              <span style="flex:1;text-align:center;">${slotText}</span>
+              <span>)</span>
+            </button>
+            <div class="ox-group">
+              <button class="btn-o${grade === 'correct' ? ' active' : ''}" onclick="setGrade('${qId}','correct',event)">O 맞음</button>
+              <button class="btn-x${grade === 'wrong' ? ' active' : ''}" onclick="setGrade('${qId}','wrong',event)">X 틀림</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="q-left">
+          <button class="star-btn${isStar ? ' starred' : ''}" onclick="toggleStar('${qId}', event)">${isStar ? "★" : "☆"}</button>
+          <div class="q-text-wrap" onclick="toggleAnswer('${qId}')">
+            <div class="q-text">${tagHTML}<span class="q-num">(${item.num})</span>${item.q}</div>
+            ${optHTML}
+          </div>
+        </div>
+        ${rightHTML}
+      `;
+    }
+
+
+    // =========================================================================
+    // 3-B. 고난도 4지선다 퀴즈 엔진 (유형일치 + 킬러오답 + 스포일러마스킹 + 자동해설 + 즉시재등장)
+    // =========================================================================
+    function isConflictChoice(labelA, labelB) {
+      if (labelA === labelB) return true;
+      if (labelA.indexOf("정부") !== -1 && labelB.indexOf("정부") !== -1) {
+        const p1 = labelA.replace(" 정부", "").split("·");
+        const p2 = labelB.replace(" 정부", "").split("·");
+        if (p1.some(x => p2.indexOf(x) !== -1)) return true;
+      }
+      return false;
+    }
+
+    function shuffleArr(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildSeqChoices(ansStr) {
+      const tokens = ansStr.split("→").map(s => s.trim());
+      const choices = [ansStr];
+      let attempts = 0;
+      while (choices.length < 4 && attempts < 220) {
+        attempts++;
+        const arr = tokens.slice();
+        const swaps = attempts < 90 ? 1 : 2;
+        for (let s = 0; s < swaps; s++) {
+          const i = Math.floor(Math.random() * (arr.length - 1));
+          const j = (Math.random() < 0.72) ? (i + 1) : Math.min(arr.length - 1, i + 2);
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        const cand = arr.join(" → ");
+        if (choices.indexOf(cand) === -1) choices.push(cand);
+      }
+      return shuffleArr(choices);
+    }
+
+    function buildQuizChoices(sec, item) {
+      if (item.type === "seq") {
+        return buildSeqChoices(item.a);
+      }
+      const ansLabel = item.base;
+      const picked = [ansLabel];
+
+      function tryAdd(pool) {
+        const shuffled = shuffleArr(pool);
+        for (let i = 0; i < shuffled.length; i++) {
+          if (picked.length >= 4) break;
+          const cand = shuffled[i];
+          if (!picked.some(p => isConflictChoice(cand, p))) {
+            picked.push(cand);
+          }
+        }
+      }
+
+      // 1순위: 현재 시대 단원의 킬러 오답 짝꿍 그룹
+      const killerGroups = KILLER_GROUPS_BY_SEC[sec.id] || [];
+      killerGroups.forEach(grp => {
+        if (grp.indexOf(ansLabel) !== -1) {
+          tryAdd(grp);
+        }
+      });
+
+      // 2순위: 같은 시대 + 같은 유형
+      if (picked.length < 4) {
+        const sameTypeSet = Array.from(new Set(
+          sec.allQuestions.filter(q => q.type === item.type).map(q => q.base)
+        ));
+        tryAdd(sameTypeSet);
+      }
+
+      // 3순위: 전 시대 중 같은 유형
+      if (picked.length < 4) {
+        const crossSet = [];
+        studyData.forEach(c => {
+          c.questions.forEach(q => {
+            if (q.type === item.type && crossSet.indexOf(q.base) === -1) {
+              crossSet.push(q.base);
+            }
+          });
+        });
+        tryAdd(crossSet);
+      }
+
+      return shuffleArr(picked);
+    }
+
+    const KEEP_ADV_PARENS = new Set(["(加)", "(最古)", "(IMF)", "(OSS)", "(UN)", "(OECD)", "(FTA)"]);
+
+    function formatAdvancedStatement(raw, ownerBase) {
+      let s = String(raw || "").trim();
+      // 1. 스포일러 괄호 제거 (표준 약어·한자만 유지)
+      s = s.replace(/\([^)]*\)/g, tok => KEEP_ADV_PARENS.has(tok) ? tok : "");
+      // 2. 주체명 노출 및 어색한 표현 정제
+      s = s.replace(/^(무단통치기|문화통치기|민족말살통치기):\s*/, "");
+      s = s.replace(/^(이익|홍대용|유득공)이\s+/, "");
+      s = s.replace("이괄의 난이 일어나 인조가", "이괄의 난이 일어나 왕이");
+      s = s.replace("규장각 검서관에 기용된 인물들", "왕실 도서관 실무 관직에 기용된 인물들");
+      s = s.replace("장면 내각이 출범하고 ", "");
+      s = s.replace("부여와 고구려는 ", "").replace("고조선과 부여는 ", "");
+      if (ownerBase === "고구려, 삼한") {
+        s = "5부족 연맹체와 마한·진한·변한을 중심으로 연맹을 이루었다.";
+      }
+      if (ownerBase === "불교") {
+        s = s.replace("민족 불교 수호에 힘썼다", "사찰령 폐지 등 민족 종교 수호에 힘썼다");
+      }
+      s = s.replace("압록강 하구의 이곳 조차를", "압록강 하구 지역의 조차를");
+      // 3. 의문형 어미를 실전 선지 서술형으로 정제
+      s = s.replace(/기구는\?$/, "기구이다.");
+      s = s.replace(/인물은\?$/, "인물이다.");
+      s = s.replace(/부대는\?$/, "부대이다.");
+      s = s.replace(/3명은\?$/, "3명이다.");
+      s = s.replace(/\?$/, "이다.");
+      s = s.replace(/\s{2,}/g, " ").trim();
+      // 4. 서술형 마침표 통일
+      if (/다\.?$/.test(s)) {
+        s = s.replace(/\.+$/, "") + ".";
+      } else {
+        s = s.replace(/\.+$/, "") + "이다.";
+      }
+      return s;
+    }
+
+    function getAdvancedDistractorOwners(sec, item, needed) {
+      const ansLabel = item.base;
+      const owners = [];
+      function tryAdd(pool) {
+        const shuffled = shuffleArr(pool);
+        for (let i = 0; i < shuffled.length; i++) {
+          if (owners.length >= needed) break;
+          const cand = shuffled[i];
+          if (isConflictChoice(cand, ansLabel)) continue;
+          if (owners.some(o => isConflictChoice(cand, o))) continue;
+          owners.push(cand);
+        }
+      }
+      const killerGroups = KILLER_GROUPS_BY_SEC[sec.id] || [];
+      killerGroups.forEach(grp => {
+        if (grp.indexOf(ansLabel) !== -1) tryAdd(grp);
+      });
+      if (owners.length < needed) {
+        const sameType = Array.from(new Set(
+          sec.allQuestions.filter(q => q.type === item.type).map(q => q.base)
+        ));
+        tryAdd(sameType);
+      }
+      if (owners.length < needed) {
+        const cross = [];
+        studyData.forEach(c => {
+          c.questions.forEach(q => {
+            if (q.type === item.type && cross.indexOf(q.base) === -1) cross.push(q.base);
+          });
+        });
+        tryAdd(cross);
+      }
+      return owners;
+    }
+
+    function getAdvancedStatementForOwner(sec, ownerLabel, usedTexts) {
+      // 1순위: 현재 단원 DB 문장
+      const sameItems = shuffleArr(sec.allQuestions.filter(q => q.base === ownerLabel && q.type !== "seq"));
+      for (let i = 0; i < sameItems.length; i++) {
+        const txt = formatAdvancedStatement(sameItems[i].q, ownerLabel);
+        if (!usedTexts.has(txt)) return txt;
+      }
+      // 2순위: 내장 보충 해설 사전
+      if (EXTRA_EXPLANATIONS[sec.id + ":" + ownerLabel]) {
+        const txt = formatAdvancedStatement(EXTRA_EXPLANATIONS[sec.id + ":" + ownerLabel], ownerLabel);
+        if (!usedTexts.has(txt)) return txt;
+      }
+      if (EXTRA_EXPLANATIONS[ownerLabel]) {
+        const txt = formatAdvancedStatement(EXTRA_EXPLANATIONS[ownerLabel], ownerLabel);
+        if (!usedTexts.has(txt)) return txt;
+      }
+      // 3순위: 타 단원 DB 문장
+      for (let i = 0; i < studyData.length; i++) {
+        const c = studyData[i];
+        if (c.id === sec.id) continue;
+        const otherItems = shuffleArr(c.questions.filter(q => q.base === ownerLabel && q.type !== "seq"));
+        for (let j = 0; j < otherItems.length; j++) {
+          const txt = formatAdvancedStatement(otherItems[j].q, ownerLabel);
+          if (!usedTexts.has(txt)) return txt;
+        }
       }
       return null;
     }
 
-    function markOptions(correctIdx, chosenIdx) {
-      const items = optionsListEl.querySelectorAll(".option-item");
-      items.forEach((item) => {
-        const idx = parseInt(item.dataset.index, 10);
-        item.classList.remove("correct", "wrong");
-        if (idx === correctIdx) {
-          item.classList.add("correct");
-        }
-        if (chosenIdx && idx === chosenIdx && chosenIdx !== correctIdx) {
-          item.classList.add("wrong");
-        }
-      });
-    }
-
-    function addWrongNote(question, chosen) {
-      if (wrongNote.find((w) => w.id === question.id)) return;
-      wrongNote.push({
-        id: question.id,
-        category: question.category,
-        question: question.question,
-        correct: question.options ? question.options[question.answer - 1] : "",
-        explanation: question.explanation || "",
-        chosen
-      });
-      renderWrongList();
-    }
-
-    function renderWrongList() {
-      wrongListEl.innerHTML = "";
-      if (wrongNote.length === 0) {
-        wrongListEl.innerHTML =
-          '<div class="mini" style="margin-top:4px;">오답이 아직 없습니다. 틀린 문제들이 여기 쌓입니다.</div>';
-        return;
+    function buildAdvancedQuizData(sec, item) {
+      if (item.type === "seq") {
+        return { mode: "seq", isNegative: false, list: buildSeqChoices(item.a) };
       }
-      wrongNote.forEach((w, idx) => {
-        const div = document.createElement("div");
-        div.className = "wrong-item";
-        div.innerHTML = `
-          <div class="mini">#${idx + 1} · ${w.category}</div>
-          <div><strong>Q.</strong> ${w.question}</div>
-          <div><strong>정답:</strong> ${w.correct}</div>
-          <div class="mini"><strong>해설:</strong> ${w.explanation}</div>
-        `;
-        wrongListEl.appendChild(div);
-      });
-    }
+      const ansLabel = item.base;
+      const usedTexts = new Set();
+      const uniqueTrues = [];
 
-    function updateStats() {
-      const total = filteredQuestions.length || 1;
-      const progress = Math.round((currentIndex / total) * 100);
-      statProgressEl.textContent = `${progress}%`;
-      statCountEl.textContent = `${currentIndex} / ${total}문제`;
-      const accuracy =
-        answeredCount === 0
-          ? 0
-          : Math.round((correctCount / answeredCount) * 100);
-      statAccuracyEl.textContent = `${accuracy}%`;
-      statScoreEl.textContent = `${score}점`;
-      statComboEl.textContent = combo.toString();
-      statBestComboEl.textContent = `최고 ${bestCombo}연속`;
-    }
+      const curTxt = formatAdvancedStatement(item.q, ansLabel);
+      usedTexts.add(curTxt);
+      uniqueTrues.push(curTxt);
 
-    function checkQuizAnswer() {
-      const q = filteredQuestions[currentIndex];
-      const selected = getSelectedOption();
-      if (!selected) {
-        feedbackEl.textContent = "보기를 선택해줘!";
-        feedbackEl.className = "wrong";
-        return;
-      }
-      const isCorrect = selected === q.answer;
-      answeredCount++;
-      if (isCorrect) {
-        feedbackEl.textContent = "정답! 👍";
-        feedbackEl.className = "correct";
-        correctCount++;
-        combo++;
-        score += 5;
-        if (combo > bestCombo) bestCombo = combo;
-      } else {
-        feedbackEl.textContent = `오답 😢 정답은 ${q.answer}번: ${q.options[q.answer - 1]}`;
-        feedbackEl.className = "wrong";
-        score = Math.max(0, score - 1);
-        addWrongNote(q, q.options[selected - 1]);
-        combo = 0;
-      }
-      markOptions(q.answer, selected);
-      nextBtn.disabled = false;
-      updateStats();
-    }
-
-    function normalize(text) {
-      return text.toString().trim().replace(/\s+/g, "").toLowerCase();
-    }
-
-    function checkRecallAnswer() {
-      const q = filteredQuestions[currentIndex];
-      const userInput = normalize(recallInput.value);
-      if (!userInput) {
-        feedbackEl.textContent = "키워드를 하나 이상 적어줘!";
-        feedbackEl.className = "wrong";
-        return;
-      }
-      let keyList = [];
-      if (q.keywords && q.keywords.length > 0) {
-        keyList = q.keywords;
-      } else if (q.options && q.options[q.answer - 1]) {
-        keyList = q.options[q.answer - 1]
-          .split(/[\s·,()]+/)
-          .filter((w) => w.length >= 2);
-      }
-      const hit = keyList.some((k) =>
-        userInput.includes(normalize(k))
+      const siblings = shuffleArr(
+        sec.allQuestions.filter(q => q.base === ansLabel && q.num !== item.num && q.type !== "seq")
       );
-      answeredCount++;
-      if (hit) {
-        feedbackEl.textContent = "키워드 인정! 정답 처리 ✅";
-        feedbackEl.className = "correct";
-        correctCount++;
-        combo++;
-        score += 5;
-        if (combo > bestCombo) bestCombo = combo;
-      } else {
-        feedbackEl.textContent =
-          "핵심 키워드가 부족해… 해설 보고 다시 외우자 😢";
-        feedbackEl.className = "wrong";
-        addWrongNote(q, userInput);
-        combo = 0;
-        score = Math.max(0, score - 1);
-      }
-      updateStats();
-      nextBtn.disabled = false;
-    }
-
-    function gotoNext() {
-      if (currentIndex < filteredQuestions.length - 1) {
-        currentIndex++;
-        renderQuestion();
-        updateStats();
-      } else {
-        feedbackEl.textContent =
-          "모든 문제를 풀었어요! 🎉 문제를 더 추가하거나 다시 섞어서 복습해봐.";
-        feedbackEl.className = "correct";
-        nextBtn.disabled = true;
-      }
-    }
-
-    checkBtn.addEventListener("click", () => {
-      if (filteredQuestions.length === 0) {
-        feedbackEl.textContent =
-          "먼저 questionBank에 문제를 추가해야 합니다.";
-        feedbackEl.className = "wrong";
-        return;
-      }
-      if (mode === "quiz") {
-        checkQuizAnswer();
-      } else {
-        checkRecallAnswer();
-      }
-    });
-
-    nextBtn.addEventListener("click", () => {
-      gotoNext();
-    });
-
-    shuffleBtn.addEventListener("click", () => {
-      applyFilter();
-    });
-
-    categorySelect.addEventListener("change", () => {
-      applyFilter();
-    });
-
-    modeQuizBtn.addEventListener("click", () => {
-      mode = "quiz";
-      modeQuizBtn.classList.add("active");
-      modeRecallBtn.classList.remove("active");
-      recallRow.style.display = "none";
-      optionsListEl.style.display = "flex";
-      renderQuestion();
-    });
-
-    modeRecallBtn.addEventListener("click", () => {
-      mode = "recall";
-      modeRecallBtn.classList.add("active");
-      modeQuizBtn.classList.remove("active");
-      renderQuestion();
-    });
-
-    recallCheckBtn.addEventListener("click", () => {
-      if (filteredQuestions.length === 0) {
-        feedbackEl.textContent =
-          "먼저 questionBank에 문제를 추가해야 합니다.";
-        feedbackEl.className = "wrong";
-        return;
-      }
-      checkRecallAnswer();
-    });
-
-    if (recallInput) {
-      recallInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          if (filteredQuestions.length === 0) {
-            feedbackEl.textContent =
-              "먼저 questionBank에 문제를 추가해야 합니다.";
-            feedbackEl.className = "wrong";
-            return;
-          }
-          checkRecallAnswer();
+      siblings.forEach(s => {
+        const ft = formatAdvancedStatement(s.q, ansLabel);
+        if (!usedTexts.has(ft)) {
+          usedTexts.add(ft);
+          uniqueTrues.push(ft);
         }
+      });
+
+      // 같은 키워드 문장이 3개 이상일 때 약 35% 확률로 '옳지 않은 것은?' 출제
+      const canNegative = uniqueTrues.length >= 3;
+      const isNegative = canNegative && (Math.random() < 0.35);
+
+      if (isNegative) {
+        const chosenTrues = [uniqueTrues[0], uniqueTrues[1], uniqueTrues[2]];
+        const negUsed = new Set(chosenTrues);
+        const owners = getAdvancedDistractorOwners(sec, item, 6);
+        let impostor = null;
+        for (let i = 0; i < owners.length; i++) {
+          const txt = getAdvancedStatementForOwner(sec, owners[i], negUsed);
+          if (txt) {
+            impostor = { text: txt, owner: owners[i], isAnswer: true };
+            break;
+          }
+        }
+        if (impostor) {
+          const choices = chosenTrues.map(t => ({ text: t, owner: ansLabel, isAnswer: false }));
+          choices.push(impostor);
+          return { mode: "advanced", isNegative: true, list: shuffleArr(choices) };
+        }
+      }
+
+      // 기본 심화형: '옳은 것은?' (정답 1개 + 킬러 오답 문장 3개)
+      const posUsed = new Set([curTxt]);
+      const choices = [{ text: curTxt, owner: ansLabel, isAnswer: true }];
+      const owners = getAdvancedDistractorOwners(sec, item, 8);
+      for (let i = 0; i < owners.length; i++) {
+        if (choices.length >= 4) break;
+        const txt = getAdvancedStatementForOwner(sec, owners[i], posUsed);
+        if (txt) {
+          posUsed.add(txt);
+          choices.push({ text: txt, owner: owners[i], isAnswer: false });
+        }
+      }
+      return { mode: "advanced", isNegative: false, list: shuffleArr(choices) };
+    }
+
+    function buildAdvancedPromptHTML(item, isNegative) {
+      const kw = `<span class="adv-kw">${escapeHtml(item.base)}</span>`;
+      const ask = isNegative
+        ? `<span class="adv-not">옳지 않은</span> 것은?`
+        : `옳은 것은?`;
+      switch (item.type) {
+        case "king":
+          return `다음 중 ${kw} 재위 시기의 사실로 ${ask}`;
+        case "person":
+        case "person_group":
+          return `다음 중 ${kw}의 활동으로 ${ask}`;
+        case "gov":
+        case "state_king":
+          return `다음 중 ${kw} 시기의 사실로 ${ask}`;
+        case "era_pre":
+        case "era_jp":
+        case "era_compare":
+          return `다음 중 ${kw} 시기에 볼 수 있는 모습으로 ${ask}`;
+        case "place":
+          return `다음 중 ${kw} 지역과 관련된 역사적 사실로 ${ask}`;
+        default:
+          return `다음 중 ${kw}에 대한 설명으로 ${ask}`;
+      }
+    }
+
+    function maskQuizQuestionHTML(item, revealed) {
+      const q = item.q;
+      const base = item.base;
+      let hiddenCount = 0;
+
+      // Helper to check if a parenthetical is a spoiler
+      function isSpoilerParen(tok) {
+        if (tok === "(고려 vs 조선후기)") return true;
+        return !KEEP_PARENS.has(tok);
+      }
+
+      // Direct answer leak check
+      let leakWord = null;
+      if (base.length >= 2 && q.indexOf(base) !== -1 && ["고려", "조선 후기", "고구려", "백제", "신라"].indexOf(base) === -1) {
+        leakWord = base;
+      } else if (base === "윤보선·장면 정부" && q.indexOf("장면") !== -1) {
+        leakWord = "장면";
+      }
+
+      // Split by parentheticals to preserve exact text & safely escape HTML
+      const parts = q.split(/(\([^)]+\))/g);
+      let html = parts.map(part => {
+        if (!part) return "";
+        if (/^\([^)]+\)$/.test(part)) {
+          if (isSpoilerParen(part)) {
+            hiddenCount++;
+            if (revealed) {
+              return `<mark class="spoiler-reveal">${escapeHtml(part)}</mark>`;
+            }
+            return "";
+          }
+          return escapeHtml(part);
+        }
+        let seg = escapeHtml(part);
+        if (leakWord && part.indexOf(leakWord) !== -1) {
+          hiddenCount++;
+          const escLeak = escapeHtml(leakWord);
+          const rep = revealed
+            ? `<mark class="spoiler-reveal">${escLeak}</mark>`
+            : `<span class="masked-blank">?</span>`;
+          seg = seg.split(escLeak).join(rep);
+        }
+        return seg;
+      }).join("");
+
+      html = html.replace(/\s{2,}/g, " ").trim();
+      return { html, hiddenCount };
+    }
+
+    function cleanExplainLine(str) {
+      return str
+        .replace(/\s*\((고려 vs 조선후기|시기|정부|왕|인물|전쟁|종파|나라\/왕|국가 2개|침입 민족)\)\s*/g, "")
+        .trim();
+    }
+
+    function getDistractorExplanations(sec, label, excludeQ) {
+      // 일제강점기 시기처럼 명시적 요약이 있는 경우 우선
+      if (EXTRA_EXPLANATIONS[sec.id + ":" + label]) {
+        return [EXTRA_EXPLANATIONS[sec.id + ":" + label]];
+      }
+      if (sec.id === "japanese_rule" && EXTRA_EXPLANATIONS[label] && ["1900년대", "1910년대", "1920년대", "1930년대 중반 이후"].indexOf(label) !== -1) {
+        return [EXTRA_EXPLANATIONS[label]];
+      }
+
+      // 1순위: 현재 단원 DB에서 해당 키워드의 설명 추출
+      const sameMatches = sec.allQuestions
+        .filter(q => q.base === label && q.q !== excludeQ)
+        .map(q => cleanExplainLine(q.q));
+      if (sameMatches.length > 0) {
+        return sameMatches.slice(0, 2);
+      }
+
+      // 2순위: 내장 보충 해설 사전
+      if (EXTRA_EXPLANATIONS[label]) {
+        return [EXTRA_EXPLANATIONS[label]];
+      }
+
+      // 3순위: 타 단원 DB에서 검색
+      const crossMatches = [];
+      for (let i = 0; i < studyData.length; i++) {
+        const c = studyData[i];
+        if (c.id === sec.id) continue;
+        for (let j = 0; j < c.questions.length; j++) {
+          const qq = c.questions[j];
+          if (qq.base === label && qq.q !== excludeQ) {
+            crossMatches.push("[" + c.shortTitle + "] " + cleanExplainLine(qq.q));
+            if (crossMatches.length >= 2) break;
+          }
+        }
+        if (crossMatches.length >= 2) break;
+      }
+      return crossMatches;
+    }
+
+    function buildSeqOrderExplanation(item) {
+      if (!item.options || !item.options.length) return [];
+      const optMap = {};
+      item.options.forEach(o => {
+        const key = o.trim().charAt(0);
+        optMap[key] = o.trim();
+      });
+      return item.a.split("→").map((tok, idx) => {
+        const t = tok.trim();
+        return `${idx + 1}. ${optMap[t] || t}`;
       });
     }
 
-    // 🔹 초기 로딩
-    applyFilter();
-    updateStats();
-    renderWrongList();
+    function syncQuizQueue(forceReset) {
+      const sig = [studyMode, activeEra, statusFilter, isShuffled ? "1" : "0", searchQuery.trim().toLowerCase()].join("|");
+      if (forceReset || sig !== quizQueueSignature) {
+        const baseDeck = getFlatDeck();
+        quizQueue = baseDeck.map(entry => ({
+          sec: entry.sec,
+          item: entry.item,
+          qId: entry.qId,
+          isRetry: false,
+          retryCount: 0
+        }));
+        quizPos = 0;
+        quizAnswered = null;
+        quizAnsweredIdx = null;
+        quizRetryGap = null;
+        quizOptionsCache = { key: null, mode: "basic", isNegative: false, list: [] };
+        quizQueueSignature = sig;
+      }
+    }
+
+    function countPendingRetries() {
+      let c = 0;
+      for (let i = quizPos + 1; i < quizQueue.length; i++) {
+        if (quizQueue[i].isRetry) c++;
+      }
+      return c;
+    }
+
+    function renderStage(deck) {
+      const stage = document.getElementById("stageContainer");
+
+      if (viewMode === "flashcard") {
+        if (deck.length === 0) {
+          stage.className = "is-hidden";
+          return;
+        }
+        stage.className = "";
+        if (deckIdx >= deck.length) deckIdx = 0;
+        if (deckIdx < 0) deckIdx = deck.length - 1;
+
+        const cur = deck[deckIdx];
+        const { sec, item, qId } = cur;
+        const isStar = starSet.has(qId);
+        const showHint = globalChosung || chosungSet.has(qId);
+        const optHTML = item.options ? `<div class="seq-options" style="width:100%;text-align:left;margin-bottom:12px;">${item.options.map(o => `<div>${o}</div>`).join("")}</div>` : "";
+
+        stage.innerHTML = `
+          <div class="stage-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;font-weight:900;color:var(--amber);">${sec.shortTitle} #${item.num}</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:12px;font-weight:800;">${deckIdx + 1} / ${deck.length}</span>
+                <button onclick="toggleStar('${qId}', event)">${isStar ? "★ 별표됨" : "☆ 별표"}</button>
+              </div>
+            </div>
+            <div class="flash-body" onclick="flipCard()">
+              <div class="flash-q">${item.q}</div>
+              ${optHTML}
+              ${cardFlipped
+                ? `<div class="flash-a">${item.a}</div>`
+                : `<div style="font-size:13px;color:var(--text-muted);">${showHint ? "💡 초성: " + toChosung(item.a) : "👆 카드를 터치하면 정답이 나타납니다"}</div>`
+              }
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <button onclick="moveDeck(-1)">◀ 이전</button>
+              <div style="display:flex;gap:6px;">
+                <button style="background:var(--red);color:#fff;border-color:var(--red);padding:9px 14px;" onclick="gradeCardAndNext('${qId}','wrong')">✖ 몰랐음 (오답노트)</button>
+                <button style="background:var(--green);color:#fff;border-color:var(--green);padding:9px 14px;" onclick="gradeCardAndNext('${qId}','correct')">✔ 외웠음 (다음)</button>
+              </div>
+              <button onclick="moveDeck(1)">다음 ▶</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (viewMode === "quiz") {
+        syncQuizQueue(false);
+        if (quizQueue.length === 0) {
+          stage.className = "is-hidden";
+          return;
+        }
+        stage.className = "";
+        if (quizPos >= quizQueue.length) quizPos = 0;
+        if (quizPos < 0) quizPos = quizQueue.length - 1;
+
+        const cur = quizQueue[quizPos];
+        const { sec, item, qId, isRetry } = cur;
+        const isStar = starSet.has(qId);
+        const typeLabel = TYPE_LABELS[item.type] || "핵심";
+        const pendingRetries = countPendingRetries();
+        const isAdvEffective = (quizSubMode === "advanced") && (item.type !== "seq");
+        const cacheKey = qId + "@" + quizPos + "@" + quizSubMode;
+
+        if (quizOptionsCache.key !== cacheKey) {
+          if (isAdvEffective) {
+            const advData = buildAdvancedQuizData(sec, item);
+            quizOptionsCache = {
+              key: cacheKey,
+              mode: advData.mode,
+              isNegative: advData.isNegative,
+              list: advData.list
+            };
+          } else {
+            quizOptionsCache = {
+              key: cacheKey,
+              mode: item.type === "seq" ? "seq" : "basic",
+              isNegative: false,
+              list: buildQuizChoices(sec, item)
+            };
+          }
+        }
+
+        const subModeBarHTML = `
+          <div class="quiz-submode-bar">
+            <button class="quiz-submode-btn${quizSubMode === 'basic' ? ' active-basic' : ''}" onclick="setQuizSubMode('basic')">
+              🧩 기본 (설명 → 키워드)
+            </button>
+            <button class="quiz-submode-btn${quizSubMode === 'advanced' ? ' active-adv' : ''}" onclick="setQuizSubMode('advanced')">
+              🔥 심화 (키워드 → 선지 · 옳지 않은 것 포함)
+            </button>
+          </div>
+        `;
+
+        const answered = quizAnswered !== null;
+
+        // ===== 심화 모드 (키워드 -> 문장 선지) =====
+        if (quizOptionsCache.mode === "advanced") {
+          const isNeg = quizOptionsCache.isNegative;
+          const choices = quizOptionsCache.list;
+          const correctIdx = choices.findIndex(c => c.isAnswer);
+          const isCorrectPick = answered && (quizAnsweredIdx === correctIdx);
+          const promptHTML = buildAdvancedPromptHTML(item, isNeg);
+
+          const choicesHTML = choices.map((ch, idx) => {
+            let cls = "choice-btn adv-choice";
+            let pillHTML = "";
+            if (answered) {
+              if (ch.isAnswer) {
+                cls += " correct";
+                pillHTML = isNeg
+                  ? `<span class="adv-owner-pill">✔ 정답 (옳지 않음) · 실제: ${escapeHtml(ch.owner)}</span>`
+                  : `<span class="adv-owner-pill">✔ 정답 · ${escapeHtml(ch.owner)}</span>`;
+              } else {
+                if (idx === quizAnsweredIdx) cls += " wrong";
+                pillHTML = isNeg
+                  ? `<span class="adv-owner-pill">○ 옳은 설명 · ${escapeHtml(ch.owner)}</span>`
+                  : `<span class="adv-owner-pill">✖ 오답 · 실제: ${escapeHtml(ch.owner)}</span>`;
+              }
+            }
+            return `
+              <button class="${cls}" ${answered ? "disabled" : ""} onclick="pickQuizChoice('${qId}', ${idx})">
+                <div class="adv-choice-row">
+                  <span class="adv-choice-num">${idx + 1}.</span>
+                  <span>${escapeHtml(ch.text)}</span>
+                </div>
+                ${pillHTML}
+              </button>
+            `;
+          }).join("");
+
+          let explainHTML = "";
+          if (answered) {
+            const correctChoiceObj = choices[correctIdx];
+            const pickedChoiceObj = choices[quizAnsweredIdx];
+            if (!isCorrectPick) {
+              const retryMsg = quizRetryGap !== null
+                ? (quizRetryGap <= 1
+                    ? "🔁 틀린 문제 즉시 재등장: 다음 문제로 바로 다시 출제됩니다!"
+                    : `🔁 틀린 문제 즉시 재등장: ${quizRetryGap - 1}문제 뒤에 한 번 더 출제됩니다!`)
+                : "🔁 이미 복습 대기열에 등록되어 곧 다시 출제됩니다.";
+
+              const correctTitle = isNeg
+                ? `✔ 정답 · ${correctIdx + 1}번 (실제: ${escapeHtml(correctChoiceObj.owner)})`
+                : `✔ 정답 · ${correctIdx + 1}번 (${escapeHtml(item.a)})`;
+              const wrongTitle = isNeg
+                ? `❌ 내가 고른 ${quizAnsweredIdx + 1}번은 [${escapeHtml(pickedChoiceObj.owner)}]의 옳은 설명입니다`
+                : `❌ 내가 고른 ${quizAnsweredIdx + 1}번의 정체 · [${escapeHtml(pickedChoiceObj.owner)}]`;
+
+              explainHTML = `
+                <div class="quiz-explain-box">
+                  <div class="explain-block exp-correct">
+                    <div class="explain-title" style="color:var(--green);">${correctTitle}</div>
+                    <div style="color:var(--text);font-size:12.5px;">${escapeHtml(correctChoiceObj.text)}</div>
+                  </div>
+                  <div class="explain-block exp-wrong">
+                    <div class="explain-title" style="color:var(--red);">${wrongTitle}</div>
+                    <div style="color:var(--text-muted);font-size:12.5px;">위 1~4번 선지 아래에 각 문장의 실제 주인이 모두 표시되었습니다.</div>
+                  </div>
+                  <div class="explain-block exp-retry">${retryMsg}</div>
+                </div>
+              `;
+            } else {
+              const retrySuccess = isRetry ? " 🎉 방금 틀린 문제 즉시 복습 성공!" : "";
+              const subDesc = isNeg
+                ? `${correctIdx + 1}번은 [${escapeHtml(correctChoiceObj.owner)}]의 설명이므로 옳지 않습니다.`
+                : `위 1~4번 선지에 각 문장의 실제 주인이 모두 공개되었습니다.`;
+              explainHTML = `
+                <div class="quiz-explain-box">
+                  <div class="explain-block exp-correct">
+                    <div class="explain-title" style="color:var(--green);">✔ 정답입니다! · ${correctIdx + 1}번${retrySuccess}</div>
+                    <div style="font-size:12px;color:var(--text-muted);">${subDesc}</div>
+                  </div>
+                </div>
+              `;
+            }
+          }
+
+          stage.innerHTML = `
+            <div class="stage-box">
+              ${subModeBarHTML}
+              <div class="quiz-meta-row">
+                <div class="quiz-badges">
+                  <span style="font-size:12px;font-weight:900;color:var(--green);">${sec.shortTitle} #${item.num}</span>
+                  <span class="q-badge q-badge-type">${typeLabel}</span>
+                  <span class="q-badge ${isNeg ? 'q-badge-neg' : 'q-badge-adv'}">${isNeg ? '⚠️ 옳지 않은 것 찾기' : '🔥 심화 실전형'}</span>
+                  ${isRetry ? `<span class="q-badge q-badge-retry">🔁 방금 틀린 문제 복습</span>` : ""}
+                  ${pendingRetries > 0 ? `<span class="q-badge q-badge-queue">복습대기 ${pendingRetries}</span>` : ""}
+                  <span style="font-size:12px;font-weight:800;color:var(--amber);">🔥 ${quizCombo}콤보</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="font-size:12px;font-weight:800;">${quizPos + 1} / ${quizQueue.length}</span>
+                  <button onclick="toggleStar('${qId}', event)" style="padding:4px 8px;">${isStar ? "★" : "☆"}</button>
+                </div>
+              </div>
+              <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px;font-size:15.5px;font-weight:800;margin-bottom:10px;line-height:1.55;word-break:keep-all;">
+                ${promptHTML}
+              </div>
+              <div class="quiz-choices adv-col">${choicesHTML}</div>
+              ${explainHTML}
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <button onclick="moveDeck(-1)">◀ 이전 문제</button>
+                ${answered
+                  ? `<button class="btn-primary" onclick="moveDeck(1)">다음 문제 ▶</button>`
+                  : `<span style="font-size:12px;color:var(--text-muted);">${isNeg ? '옳지 않은 선지 1개를 고르세요 (전 선지 자동 해부)' : '알맞은 선지를 고르세요 (정답 선택 후 4선지 전원 해부)'}</span>`
+                }
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // ===== 기본 모드 (설명 -> 키워드) 및 순서 배열 문항 =====
+        const correctChoice = item.type === "seq" ? item.a : item.base;
+        const isCorrectPick = answered && (quizAnswered === correctChoice);
+        const { html: qHTML, hiddenCount } = maskQuizQuestionHTML(item, answered);
+        const optHTML = item.options
+          ? `<div class="seq-options" style="width:100%;text-align:left;margin-top:10px;">${item.options.map(o => `<div>${escapeHtml(o)}</div>`).join("")}</div>`
+          : "";
+
+        const choicesHTML = quizOptionsCache.list.map((ch, idx) => {
+          let cls = "choice-btn";
+          if (answered) {
+            if (ch === correctChoice) cls += " correct";
+            else if (ch === quizAnswered) cls += " wrong";
+          }
+          return `<button class="${cls}" ${answered ? "disabled" : ""} onclick="pickQuizChoice('${qId}', ${idx})">${idx + 1}. ${escapeHtml(ch)}</button>`;
+        }).join("");
+
+        let explainHTML = "";
+        if (answered) {
+          if (!isCorrectPick) {
+            let correctDetailHTML = "";
+            if (item.type === "seq") {
+              const seqSteps = buildSeqOrderExplanation(item);
+              correctDetailHTML = `<ul class="explain-list">${seqSteps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`;
+            } else {
+              const extraCorrect = getDistractorExplanations(sec, correctChoice, item.q);
+              const bonusNote = (item.a !== correctChoice) ? ` <span style="color:var(--amber);font-size:12px;">(${escapeHtml(item.a)})</span>` : "";
+              correctDetailHTML = `
+                <div style="color:var(--text);font-size:12.5px;margin-top:2px;">${escapeHtml(cleanExplainLine(item.q))}${bonusNote}</div>
+                ${extraCorrect.length ? `<ul class="explain-list" style="margin-top:4px;">${extraCorrect.slice(0, 1).map(s => `<li>참고: ${escapeHtml(s)}</li>`).join("")}</ul>` : ""}
+              `;
+            }
+
+            let wrongDetailHTML = "";
+            if (item.type === "seq") {
+              wrongDetailHTML = `<div style="color:var(--text-muted);font-size:12.5px;">선택한 순서: ${escapeHtml(quizAnswered)} — 위 연대기 순서를 다시 확인해 보세요.</div>`;
+            } else {
+              const wrongLines = getDistractorExplanations(sec, quizAnswered, item.q);
+              wrongDetailHTML = wrongLines.length
+                ? `<ul class="explain-list">${wrongLines.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`
+                : `<div style="color:var(--text-muted);font-size:12.5px;">같은 유형의 다른 개념입니다.</div>`;
+            }
+
+            const retryMsg = quizRetryGap !== null
+              ? (quizRetryGap <= 1
+                  ? "🔁 틀린 문제 즉시 재등장: 다음 문제로 바로 다시 출제됩니다!"
+                  : `🔁 틀린 문제 즉시 재등장: ${quizRetryGap - 1}문제 뒤에 한 번 더 출제됩니다!`)
+              : "🔁 이미 복습 대기열에 등록되어 곧 다시 출제됩니다.";
+
+            explainHTML = `
+              <div class="quiz-explain-box">
+                <div class="explain-block exp-correct">
+                  <div class="explain-title" style="color:var(--green);">✔ 정답 · ${escapeHtml(item.a)}</div>
+                  ${correctDetailHTML}
+                </div>
+                <div class="explain-block exp-wrong">
+                  <div class="explain-title" style="color:var(--red);">❌ 내가 고른 [${escapeHtml(quizAnswered)}] 정체</div>
+                  ${wrongDetailHTML}
+                </div>
+                <div class="explain-block exp-retry">${retryMsg}</div>
+              </div>
+            `;
+          } else {
+            const retrySuccess = isRetry ? " 🎉 방금 틀린 문제 즉시 복습 성공!" : "";
+            explainHTML = `
+              <div class="quiz-explain-box">
+                <div class="explain-block exp-correct">
+                  <div class="explain-title" style="color:var(--green);">✔ 정답입니다! · ${escapeHtml(item.a)}${retrySuccess}</div>
+                  ${hiddenCount > 0 ? `<div style="font-size:12px;color:var(--text-muted);">숨겨졌던 원문 힌트가 위 문제에 노란색으로 공개되었습니다.</div>` : ""}
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        stage.innerHTML = `
+          <div class="stage-box">
+            ${subModeBarHTML}
+            <div class="quiz-meta-row">
+              <div class="quiz-badges">
+                <span style="font-size:12px;font-weight:900;color:var(--green);">${sec.shortTitle} #${item.num}</span>
+                <span class="q-badge q-badge-type">${typeLabel}</span>
+                ${(quizSubMode === 'advanced' && item.type === 'seq') ? `<span class="q-badge q-badge-adv">🔥 심화 · 순서 유지</span>` : ""}
+                ${isRetry ? `<span class="q-badge q-badge-retry">🔁 방금 틀린 문제 복습</span>` : ""}
+                ${pendingRetries > 0 ? `<span class="q-badge q-badge-queue">복습대기 ${pendingRetries}</span>` : ""}
+                ${hiddenCount > 0 ? `<span class="q-badge q-badge-mask">${answered ? "👁 원문 힌트 공개" : "🙈 스포일러 숨김"}</span>` : ""}
+                <span style="font-size:12px;font-weight:800;color:var(--amber);">🔥 ${quizCombo}콤보</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:12px;font-weight:800;">${quizPos + 1} / ${quizQueue.length}</span>
+                <button onclick="toggleStar('${qId}', event)" style="padding:4px 8px;">${isStar ? "★" : "☆"}</button>
+              </div>
+            </div>
+            <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px;font-size:15px;font-weight:800;margin-bottom:10px;line-height:1.55;word-break:keep-all;">
+              ${qHTML}
+              ${optHTML}
+            </div>
+            <div class="quiz-choices">${choicesHTML}</div>
+            ${explainHTML}
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <button onclick="moveDeck(-1)">◀ 이전 문제</button>
+              ${answered
+                ? `<button class="btn-primary" onclick="moveDeck(1)">다음 문제 ▶</button>`
+                : `<span style="font-size:12px;color:var(--text-muted);">알맞은 정답을 고르세요 (오답 시 자동 해설 & 즉시 재등장)</span>`
+              }
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderQuestionsList() {
+      const listEl = document.getElementById("questionsList");
+      const stageEl = document.getElementById("stageContainer");
+      const secs = getFilteredSections();
+      const deck = getFlatDeck();
+
+      // 전체 정답 버튼 텍스트 갱신
+      const allRev = deck.length > 0 && deck.every(d => revealedSet.has(d.qId));
+      document.getElementById("revealAllBtn").textContent = allRev ? "🙈 정답 전체 숨기기" : "👁 정답 전체 보기";
+
+      if (viewMode === "flashcard") {
+        if (deck.length > 0) {
+          listEl.className = "is-hidden";
+          renderStage(deck);
+          return;
+        }
+      } else if (viewMode === "quiz") {
+        syncQuizQueue(false);
+        if (quizQueue.length > 0) {
+          listEl.className = "is-hidden";
+          renderStage(deck);
+          return;
+        }
+      }
+      stageEl.className = "is-hidden";
+      listEl.className = "";
+
+      if (secs.length === 0) {
+        if (studyMode === "wrong") {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <h3 style="font-size:16px;margin-bottom:6px;">🎉 오답 노트에 등록된 틀린 문제가 없습니다!</h3>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">문제를 풀고 <strong>[X 틀림]</strong>을 체크하면 이곳에 시대별로 자동 분류됩니다.</p>
+              <button class="btn-primary" onclick="setStudyMode('all')">📚 전체 문제 학습하러 가기</button>
+            </div>
+          `;
+        } else if (studyMode === "star") {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <h3 style="font-size:16px;margin-bottom:6px;">★ 별표로 체크한 중요 선지가 없습니다.</h3>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">문제 왼쪽의 <strong>[☆]</strong> 버튼을 누르면 이곳에 따로 모아 복습할 수 있습니다.</p>
+              <button class="btn-primary" onclick="setStudyMode('all')">📚 전체 문제 보러 가기</button>
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <h3 style="font-size:16px;margin-bottom:6px;">검색 또는 필터 조건에 맞는 문제가 없습니다.</h3>
+              <button class="btn-primary" style="margin-top:10px;" onclick="resetFilters()">필터 초기화</button>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      listEl.innerHTML = secs.map(sec => {
+        const oCnt = sec.allQuestions.filter(q => gradeMap[qIdOf(sec.id, q.num)] === "correct").length;
+        const xCnt = sec.allQuestions.filter(q => gradeMap[qIdOf(sec.id, q.num)] === "wrong").length;
+
+        const cardsHTML = sec.filtered.map(item => {
+          const qId = qIdOf(sec.id, item.num);
+          const g = gradeMap[qId];
+          const rowCls = (item.options && item.options.length > 0) ? "" : " row-layout";
+          const gCls = g === "correct" ? " graded-o" : (g === "wrong" ? " graded-x" : "");
+          return `<div id="card-${qId}" class="q-card${rowCls}${gCls}">${renderSingleQuestionHTML(sec, item)}</div>`;
+        }).join("");
+
+        return `
+          <section class="era-section">
+            <div class="era-header">
+              <span class="era-title">${sec.title}</span>
+              <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;">
+                <span>O ${oCnt} · X ${xCnt} / 총 ${sec.totalCount}</span>
+                <button onclick="toggleSectionReveal('${sec.id}')">섹션 정답토글</button>
+              </div>
+            </div>
+            <div>${cardsHTML}</div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      updateDashboardUI();
+      renderEraTabs();
+      renderQuestionsList();
+    }
+
+    // =========================================================================
+    // 4. 인터랙션 핸들러
+    // =========================================================================
+    function toggleAnswer(qId) {
+      if (revealedSet.has(qId)) revealedSet.delete(qId);
+      else revealedSet.add(qId);
+      renderQuestionsList();
+    }
+
+    function setGrade(qId, target, ev) {
+      if (ev) ev.stopPropagation();
+      if (gradeMap[qId] === target) {
+        delete gradeMap[qId];
+      } else {
+        gradeMap[qId] = target;
+        if (target === "correct") streakMap[qId] = (streakMap[qId] || 0) + 1;
+        revealedSet.add(qId);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function toggleStar(qId, ev) {
+      if (ev) ev.stopPropagation();
+      if (starSet.has(qId)) starSet.delete(qId);
+      else starSet.add(qId);
+      saveState();
+      renderAll();
+    }
+
+    function toggleOneChosung(qId, ev) {
+      if (ev) ev.stopPropagation();
+      if (chosungSet.has(qId)) chosungSet.delete(qId);
+      else chosungSet.add(qId);
+      renderQuestionsList();
+    }
+
+    function toggleGlobalChosung() {
+      globalChosung = !globalChosung;
+      renderAll();
+    }
+
+    function setStudyMode(m) {
+      studyMode = m;
+      deckIdx = 0;
+      cardFlipped = false;
+      quizAnswered = null;
+      renderAll();
+      showStickyBar();
+    }
+
+    function toggleWrongQuick() {
+      setStudyMode(studyMode === "wrong" ? "all" : "wrong");
+    }
+
+    function setViewMode(vm) {
+      viewMode = vm;
+      deckIdx = 0;
+      cardFlipped = false;
+      quizAnswered = null;
+      quizAnsweredIdx = null;
+      quizRetryGap = null;
+      if (vm === "quiz") syncQuizQueue(true);
+      renderAll();
+    }
+
+    function selectEra(eraId) {
+      activeEra = eraId;
+      deckIdx = 0;
+      cardFlipped = false;
+      quizAnswered = null;
+      renderAll();
+    }
+
+    function setStatusFilter(sf) {
+      statusFilter = sf;
+      deckIdx = 0;
+      renderAll();
+    }
+
+    function toggleRevealAll() {
+      const deck = getFlatDeck();
+      const allRev = deck.length > 0 && deck.every(d => revealedSet.has(d.qId));
+      deck.forEach(d => {
+        if (allRev) revealedSet.delete(d.qId);
+        else revealedSet.add(d.qId);
+      });
+      renderQuestionsList();
+    }
+
+    function toggleSectionReveal(secId) {
+      const secs = getFilteredSections().filter(s => s.id === secId);
+      if (!secs.length) return;
+      const items = secs[0].filtered;
+      const allRev = items.every(i => revealedSet.has(qIdOf(secId, i.num)));
+      items.forEach(i => {
+        const id = qIdOf(secId, i.num);
+        if (allRev) revealedSet.delete(id);
+        else revealedSet.add(id);
+      });
+      renderQuestionsList();
+    }
+
+    function toggleShuffle() {
+      isShuffled = !isShuffled;
+      if (isShuffled) {
+        studyData.forEach(cat => {
+          shuffleMap[cat.id] = cat.questions.map(q => q.num).sort(() => Math.random() - 0.5);
+        });
+      }
+      deckIdx = 0;
+      quizQueueSignature = "";
+      renderAll();
+    }
+
+    function submitTyping(qId) {
+      const inp = document.getElementById("inp-" + qId);
+      if (!inp) return;
+      const val = inp.value;
+      const idx = qId.lastIndexOf("_");
+      const cId = qId.substring(0, idx);
+      const num = parseInt(qId.substring(idx + 1), 10);
+      const cat = studyData.find(c => c.id === cId);
+      const qObj = cat ? cat.questions.find(q => q.num === num) : null;
+      if (!qObj) return;
+
+      const ok = checkTypingMatch(val, qObj.a);
+      typingMap[qId] = { val, ok };
+      revealedSet.add(qId);
+      gradeMap[qId] = ok ? "correct" : "wrong";
+      if (ok) streakMap[qId] = (streakMap[qId] || 0) + 1;
+      saveState();
+      renderAll();
+    }
+
+    function flipCard() {
+      cardFlipped = !cardFlipped;
+      renderQuestionsList();
+    }
+
+    function setQuizSubMode(sub) {
+      if (quizSubMode === sub) return;
+      quizSubMode = sub;
+      quizAnswered = null;
+      quizAnsweredIdx = null;
+      quizRetryGap = null;
+      quizOptionsCache = { key: null, mode: sub, isNegative: false, list: [] };
+      try { localStorage.setItem(KEY_QSUB, sub); } catch (e) {}
+      renderQuestionsList();
+    }
+
+    function moveDeck(delta) {
+      if (viewMode === "quiz") {
+        if (!quizQueue.length) return;
+        quizPos = (quizPos + delta + quizQueue.length) % quizQueue.length;
+        quizAnswered = null;
+        quizAnsweredIdx = null;
+        quizRetryGap = null;
+        renderQuestionsList();
+        return;
+      }
+      const deck = getFlatDeck();
+      if (!deck.length) return;
+      deckIdx = (deckIdx + delta + deck.length) % deck.length;
+      cardFlipped = false;
+      quizAnswered = null;
+      quizAnsweredIdx = null;
+      renderQuestionsList();
+    }
+
+    function gradeCardAndNext(qId, target) {
+      gradeMap[qId] = target;
+      if (target === "correct") streakMap[qId] = (streakMap[qId] || 0) + 1;
+      saveState();
+      cardFlipped = false;
+      if (studyMode !== "wrong") deckIdx++;
+      renderAll();
+    }
+
+    function pickQuizChoice(qId, idx) {
+      if (quizAnswered !== null) return;
+      const cur = quizQueue[quizPos];
+      if (!cur || cur.qId !== qId) return;
+      const choiceItem = quizOptionsCache.list[idx];
+      if (choiceItem === undefined) return;
+
+      quizAnsweredIdx = idx;
+      quizRetryGap = null;
+
+      let isCorrect = false;
+      if (quizOptionsCache.mode === "advanced") {
+        quizAnswered = choiceItem.text;
+        isCorrect = !!choiceItem.isAnswer;
+      } else {
+        const qObj = cur.item;
+        const correctChoice = qObj.type === "seq" ? qObj.a : qObj.base;
+        quizAnswered = choiceItem;
+        isCorrect = (choiceItem === correctChoice);
+      }
+
+      if (isCorrect) {
+        quizCombo++;
+        gradeMap[qId] = "correct";
+        streakMap[qId] = (streakMap[qId] || 0) + 1;
+      } else {
+        quizCombo = 0;
+        gradeMap[qId] = "wrong";
+
+        // 틀린 문제 즉시 재등장: 3~4문제 뒤에 한 번 더 자동 삽입 (근처 중복 방지)
+        const alreadySoon = quizQueue
+          .slice(quizPos + 1, quizPos + 7)
+          .some(entry => entry.qId === qId);
+        if (!alreadySoon) {
+          const offset = Math.min(4, Math.max(1, quizQueue.length - quizPos));
+          const insertAt = Math.min(quizPos + offset, quizQueue.length);
+          quizQueue.splice(insertAt, 0, {
+            sec: cur.sec,
+            item: cur.item,
+            qId: cur.qId,
+            isRetry: true,
+            retryCount: (cur.retryCount || 0) + 1
+          });
+          quizRetryGap = insertAt - quizPos;
+        }
+      }
+      saveState();
+      renderAll();
+    }
+
+    function onSearchInput(val) {
+      searchQuery = val;
+      document.getElementById("searchClearBtn").className = "search-clear" + (val ? "" : " is-hidden");
+      renderQuestionsList();
+    }
+
+    function clearSearch() {
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchClearBtn").className = "search-clear is-hidden";
+      renderQuestionsList();
+    }
+
+    function resetFilters() {
+      studyMode = "all";
+      activeEra = "all";
+      statusFilter = "all";
+      clearSearch();
+      renderAll();
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light");
+      document.getElementById("themeBtn").textContent = isLight ? "🌙 다크" : "☀️ 라이트";
+      try { localStorage.setItem(KEY_THEME, isLight ? "light" : "dark"); } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. 스크롤 시 상단바 자동 숨김 (화면 가림 방지)
+    // =========================================================================
+    let lastScrollY = window.scrollY;
+    const stickyBar = document.getElementById("stickyBar");
+    const floatingBar = document.getElementById("floatingBar");
+
+    function showStickyBar() {
+      stickyBar.classList.remove("header-hidden");
+    }
+
+    function toggleAutoHide() {
+      autoHideHeader = !autoHideHeader;
+      document.getElementById("pinToggleBtn").textContent = autoHideHeader ? "📌 자동숨김 ON" : "📌 상단고정됨";
+      if (!autoHideHeader) showStickyBar();
+    }
+
+    window.addEventListener("scroll", () => {
+      const curY = window.scrollY;
+      const delta = curY - lastScrollY;
+
+      if (curY > 240) floatingBar.classList.remove("is-hidden");
+      else floatingBar.classList.add("is-hidden");
+
+      if (autoHideHeader) {
+        if (curY > 210 && delta > 9) {
+          stickyBar.classList.add("header-hidden");
+        } else if (delta < -7 || curY <= 150) {
+          stickyBar.classList.remove("header-hidden");
+        }
+      }
+      lastScrollY = curY;
+    }, { passive: true });
+
+    // =========================================================================
+    // 6. 시대별 취약 분석 모달 & 초기화 모달
+    // =========================================================================
+    function openAnalytics() {
+      const body = document.getElementById("analyticsBody");
+      body.innerHTML = studyData.map(cat => {
+        const tot = cat.questions.length;
+        const o = cat.questions.filter(q => gradeMap[qIdOf(cat.id, q.num)] === "correct").length;
+        const x = cat.questions.filter(q => gradeMap[qIdOf(cat.id, q.num)] === "wrong").length;
+        const pct = Math.round((o / tot) * 100);
+        return `
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:10px 12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;">
+              <strong>${cat.shortTitle} (암기율 ${pct}%)</strong>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="color:var(--green);">O ${o}</span>
+                <span style="color:var(--red);">X ${x}</span>
+                <span>/ ${tot}</span>
+                ${x > 0
+                  ? `<button style="background:var(--red);color:#fff;border:none;padding:3px 8px;font-size:11px;" onclick="jumpEraWrong('${cat.id}')">오답 ${x}개 풀기</button>`
+                  : `<button style="padding:3px 8px;font-size:11px;" onclick="jumpEraAll('${cat.id}')">이동</button>`
+                }
+              </div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill-o" style="width:${(o/tot)*100}%"></div>
+              <div class="progress-fill-x" style="width:${(x/tot)*100}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("analyticsModal").classList.remove("is-hidden");
+    }
+
+    function closeAnalytics() {
+      document.getElementById("analyticsModal").classList.add("is-hidden");
+    }
+
+    function jumpEraWrong(catId) {
+      closeAnalytics();
+      studyMode = "wrong";
+      activeEra = catId;
+      renderAll();
+    }
+
+    function jumpEraAll(catId) {
+      closeAnalytics();
+      studyMode = "all";
+      activeEra = catId;
+      renderAll();
+    }
+
+    function openResetModal() {
+      document.getElementById("resetModal").classList.remove("is-hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.add("is-hidden");
+    }
+
+    function confirmReset() {
+      gradeMap = {};
+      streakMap = {};
+      typingMap = {};
+      revealedSet.clear();
+      chosungSet.clear();
+      studyMode = "all";
+      statusFilter = "all";
+      quizQueueSignature = "";
+      quizAnswered = null;
+      quizAnsweredIdx = null;
+      quizRetryGap = null;
+      quizCombo = 0;
+      saveState();
+      closeResetModal();
+      renderAll();
+    }
+
+    // 초기화 실행
+    loadState();
+    renderAll();
   </script>
 </body>
 </html>
-
